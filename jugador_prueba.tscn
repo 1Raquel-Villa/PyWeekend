@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ciol880ov230e"]
+
+[ext_resource type="Texture2D" uid="uid://dsdwy533463c5" path="res://icon.svg" id="1_4ms1x"]
+[ext_resource type="Script" uid="uid://c3kuhrsnqi5ij" path="res://jugador_prueba.gd" id="1_gultt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(30, 31)
+
+[node name="jugadorPrueba" type="CharacterBody2D" unique_id=2109329900]
+motion_mode = 1
+script = ExtResource("1_gultt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=995481390]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_4ms1x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2098424457]
+shape = SubResource("RectangleShape2D_uj04i")

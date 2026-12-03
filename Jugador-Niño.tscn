@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://bo560cad5ba7s"]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=282545512]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+
+[node name="Jose" type="CharacterBody2D" unique_id=282545512]
+motion_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1554866191]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1910917752]
+shape = SubResource("RectangleShape2D_uj04i")

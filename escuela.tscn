@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://bb2qeagfdrmg4"]
+
+[ext_resource type="Texture2D" uid="uid://c85kdodw8wkgq" path="res://asset/escenarios/escuelaAbierta.jpeg" id="1_awtwk"]
+[ext_resource type="PackedScene" uid="uid://ciol880ov230e" path="res://jugador_prueba.tscn" id="2_7pst4"]
+[ext_resource type="Script" uid="uid://bc0r1cfebyqo3" path="res://porton.gd" id="3_jdjiw"]
+[ext_resource type="Texture2D" uid="uid://cohovalyp8km2" path="res://asset/escenarios/EscuelaCerrada.jpeg" id="4_oxlh1"]
+[ext_resource type="PackedScene" uid="uid://bp6wrwluvpnan" path="res://amigo.tscn" id="5_mt2cc"]
+[ext_resource type="Script" uid="uid://dcup1jqg8jn0w" path="res://dialogos.gd" id="6_dgm2e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(144, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
+size = Vector2(90, 30)
+
+[node name="escuela" type="Node2D" unique_id=1314491361]
+
+[node name="fondo" type="Sprite2D" parent="." unique_id=192329061]
+texture = ExtResource("1_awtwk")
+centered = false
+
+[node name="obstaculos" type="StaticBody2D" parent="." unique_id=182810282]
+
+[node name="edificio" type="CollisionPolygon2D" parent="obstaculos" unique_id=947245987]
+position = Vector2(492, 296)
+polygon = PackedVector2Array(-2, -1, 101, -3, 102, -41, 322, -40, 324, -1, 426, 0, 423, 175, 408, 174, 407, 195, 254, 197, 252, 205, 171, 205, 171, 198, 18, 197, 18, 174, 1, 173, 1, 17)
+
+[node name="bosque izquieda abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=1614896639]
+position = Vector2(243, 594)
+polygon = PackedVector2Array(-85, 12, -52, -51, -10, -127, 45, -183, -243, -190, -243, 12)
+
+[node name="bosque derecha abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=340586118]
+position = Vector2(1196, 590)
+polygon = PackedVector2Array(214, 17, 213, -83, 211, -222, -36, -193, 9, 16)
+
+[node name="paredIzquierda" type="CollisionPolygon2D" parent="obstaculos" unique_id=958126476]
+position = Vector2(3, 609)
+polygon = PackedVector2Array(23, -3, 644, -1, 650, 40, 465, 38, 467, 57, 349, 60, 351, 33, -2, 33, -2, -4)
+
+[node name="paredDerecha" type="CollisionPolygon2D" parent="obstaculos" unique_id=860342292]
+position = Vector2(1419, 611)
+polygon = PackedVector2Array(-4, -1, -665, -1, -665, 34, -541, 28, -541, 52, -484, 50, -484, 28, -452, 29, -453, 50, -398, 50, -395, 22, -380, 25, -380, 50, -360, 49, -361, 29, -122.992676, 29, -10, 29)
+
+[node name="bosqueArriba" type="CollisionPolygon2D" parent="obstaculos" unique_id=1597289102]
+position = Vector2(-10, 404)
+polygon = PackedVector2Array(6, -3, 296, 8, 502, -107, 606, -148, 824, -151, 1081, -77, 1174, -9, 1421, -39, 1421, -406, 8, -406)
+
+[node name="planta" type="CollisionPolygon2D" parent="obstaculos" unique_id=1619159524]
+position = Vector2(6.62088, 22.002441)
+scale = Vector2(0.9817707, 0.96052665)
+polygon = PackedVector2Array(392, 543, 484.20587, 542.40826, 484, 510, 394, 508)
+
+[node name="borde" type="CollisionPolygon2D" parent="obstaculos" unique_id=1494126413]
+position = Vector2(-392, 134)
+polygon = PackedVector2Array(391, 639, 396, 640, 395, 508, 389, 507)
+
+[node name="borde2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1688738872]
+position = Vector2(1015, 128)
+polygon = PackedVector2Array(392, 642, 398, 643, 395, 508, 389, 507, 389.802, 559.9365)
+
+[node name="borde3" type="CollisionPolygon2D" parent="obstaculos" unique_id=1942146501]
+position = Vector2(920, 196)
+polygon = PackedVector2Array(-926, 575, 490, 578, 490, 569, -926, 569)
+
+[node name="planta2" type="CollisionPolygon2D" parent="obstaculos" unique_id=16554710]
+position = Vector2(534, -88)
+polygon = PackedVector2Array(388, 552, 415, 552, 418, 462, 386, 459)
+
+[node name="planta3" type="CollisionPolygon2D" parent="obstaculos" unique_id=844484163]
+position = Vector2(641, -9)
+polygon = PackedVector2Array(388, 552, 403, 553, 405, 481, 389, 480)
+
+[node name="poste" type="CollisionPolygon2D" parent="obstaculos" unique_id=1122680938]
+polygon = PackedVector2Array(597, 754, 605, 754, 604, 728, 597, 726)
+
+[node name="poste4" type="CollisionPolygon2D" parent="obstaculos" unique_id=772215389]
+position = Vector2(-159, -268)
+polygon = PackedVector2Array(597, 754, 612, 752, 611, 700, 598, 702)
+
+[node name="poste3" type="CollisionPolygon2D" parent="obstaculos" unique_id=1894226720]
+position = Vector2(-235, -223)
+polygon = PackedVector2Array(597, 754, 605, 754, 603, 702, 598, 702)
+
+[node name="poste2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1522247986]
+position = Vector2(206, -1)
+polygon = PackedVector2Array(597, 754, 605, 754, 604, 728, 598, 729)
+
+[node name="spawnJugador" type="Marker2D" parent="." unique_id=1179605442]
+position = Vector2(704, 715)
+
+[node name="spawnAmigo2" type="Marker2D" parent="." unique_id=1827275265]
+position = Vector2(575, 560)
+
+[node name="spawnAmigo3" type="Marker2D" parent="." unique_id=92127140]
+position = Vector2(830, 560)
+
+[node name="jugadorPrueba" parent="." unique_id=2109329900 instance=ExtResource("2_7pst4")]
+position = Vector2(704, 715)
+
+[node name="Camera2D" type="Camera2D" parent="jugadorPrueba" unique_id=258322597]
+
+[node name="porton" type="Area2D" parent="." unique_id=1954475109]
+position = Vector2(704, 625)
+script = ExtResource("3_jdjiw")
+imagen_abierta = ExtResource("1_awtwk")
+imagen_cerrada = ExtResource("4_oxlh1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porton" unique_id=1360261671]
+position = Vector2(0, 22)
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="barrera" type="StaticBody2D" parent="porton" unique_id=1803964649]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porton/barrera" unique_id=1863319699]
+shape = SubResource("RectangleShape2D_p5viw")
+disabled = true
+
+[node name="mensaje" type="Label" parent="porton" unique_id=65402837]
+offset_left = -100.0
+offset_top = -110.0
+offset_right = 100.0
+offset_bottom = -80.0
+theme_override_font_sizes/font_size = 20
+text = "[E] Cerrar portón"
+horizontal_alignment = 1
+
+[node name="Amigo2" parent="." unique_id=361027000 node_paths=PackedStringArray("objetivo") instance=ExtResource("5_mt2cc")]
+position = Vector2(575, 560)
+nombre = "Amigo1"
+dialogo = "Ñaños confirmen ¿Nos fugamos de clases?"
+objetivo = NodePath("../jugadorPrueba")
+
+[node name="Amigo3" parent="." unique_id=1177206406 node_paths=PackedStringArray("objetivo") instance=ExtResource("5_mt2cc")]
+position = Vector2(830, 560)
+dialogo = "De una conozco una parte detras del cole para fugarnos al bosque"
+objetivo = NodePath("../Amigo2")
+
+[node name="dialogos" type="CanvasLayer" parent="." unique_id=1290749767]
+script = ExtResource("6_dgm2e")
+
+[node name="caja" type="Panel" parent="dialogos" unique_id=29433058]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -170.0
+offset_right = -30.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="nombre" type="Label" parent="dialogos/caja" unique_id=1953616033]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1072.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 24
+text = "Amigo1"
+
+[node name="texto" type="Label" parent="dialogos/caja" unique_id=192220450]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 1072.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 22
+text = "hola amigo2"
+autowrap_mode = 3
+
+[node name="continuar" type="Label" parent="dialogos/caja" unique_id=1778662704]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 220.0
+offset_bottom = 135.0
+text = "[E] Continuar"
+
+[node name="objetivos" type="Panel" parent="dialogos" unique_id=1477027256]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 105.0
+
+[node name="titulo" type="Label" parent="dialogos/objetivos" unique_id=1784504522]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 365.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 18
+text = "OBJETIVO ACTUAL"
+
+[node name="mision" type="Label" parent="dialogos/objetivos" unique_id=1776558234]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 40.0
+offset_right = 365.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 20
+text = "Habla con tus amigos"
