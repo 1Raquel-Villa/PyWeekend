@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://edne4vriwrhu"]
+
+[ext_resource type="Script" uid="uid://cftx72785dn30" path="res://Animaciones/iterable_sala.gd" id="1_3uqn1"]
+[ext_resource type="Texture2D" uid="uid://dcladp7hwr2jg" path="res://Escenas/Retrato familiar pixelado enmarcado (1).png" id="1_h1gnu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(94, 70)
+
+[node name="EstanteriaFoto" type="Area2D" unique_id=567554615]
+script = ExtResource("1_3uqn1")
+escala_grande = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=721380939]
+position = Vector2(-1, -2)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="RetratoFamiliarPixeladoEnmarcado(1)" type="Sprite2D" parent="." unique_id=728680390]
+position = Vector2(-5.9604645e-08, -1)
+scale = Vector2(0.062054206, 0.0597148)
+texture = ExtResource("1_h1gnu")
+
+[node name="CartelObservar" type="Label" parent="." unique_id=1089695603]
+anchors_preset = -1
+anchor_left = 0.098000005
+anchor_top = -0.36600003
+anchor_right = 0.845
+anchor_bottom = -0.142
+offset_left = -47.0
+offset_top = -62.0
+offset_right = 48.0
+offset_bottom = -39.0
+text = "[E] Observar"
+
+[node name="InterfazFoto" type="CanvasLayer" parent="." unique_id=541376956]
+visible = false
+
+[node name="FondoOscuro" type="ColorRect" parent="InterfazFoto" unique_id=1648020200]
+anchors_preset = -1
+anchor_left = -0.99500006
+anchor_top = -1.241
+anchor_right = 0.943
+anchor_bottom = 1.276
+offset_left = 0.2401123
+offset_top = -10.83197
+offset_right = 31.66394
+offset_bottom = 0.15197754
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6666667)
+
+[node name="TextureRect" type="TextureRect" parent="InterfazFoto" unique_id=563746445]
+anchors_preset = -1
+anchor_top = 0.003
+anchor_right = 0.002
+anchor_bottom = 0.003
+offset_left = -442.0
+offset_top = -297.944
+offset_right = 468.696
+offset_bottom = 306.056
+pivot_offset = Vector2(137.5, 81)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_h1gnu")
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dlfcxold0uf5i"]
+
+[ext_resource type="Texture2D" uid="uid://b2ku301o4chei" path="res://Personajes/Juego-Padre.png" id="1_fs2px"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_etths"]
+radius = 87.0
+height = 278.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqqqy"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(626, 313, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58521"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(939, 939, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjgw1"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(626, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j4j2"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(0, 0, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iba8j"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(626, 0, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmi3e"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(313, 939, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4a6k"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(313, 0, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b56gq"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(313, 313, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7317f"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(313, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_td5av"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(0, 313, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8o50g"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(0, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nfdf"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(0, 939, 313, 313)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqqqy")
+}],
+"loop": 1,
+"name": &"De frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58521")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjgw1")
+}],
+"loop": 1,
+"name": &"Movimiento Abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6j4j2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iba8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmi3e")
+}],
+"loop": 1,
+"name": &"Movimiento Arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4a6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b56gq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7317f")
+}],
+"loop": 1,
+"name": &"Movimiento Derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td5av")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8o50g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nfdf")
+}],
+"loop": 1,
+"name": &"Movimiento Izquierda",
+"speed": 5.0
+}]
+
+[node name="Padre" type="CharacterBody2D" unique_id=851800650]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=377907367]
+shape = SubResource("CapsuleShape2D_etths")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=99577903]
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"De frente"

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ikb5wxsw0gcg"]
+
+[ext_resource type="Script" uid="uid://dpmk0dm3gle8r" path="res://Animaciones/npc_padre.gd" id="1_0030n"]
+[ext_resource type="Texture2D" uid="uid://b2ku301o4chei" path="res://Personajes/Juego-Padre.png" id="1_wc28p"]
+[ext_resource type="Texture2D" uid="uid://b7gei2m822trr" path="res://personajes para dialogos/papa/80 sin título_20261202235008.png" id="2_iup4k"]
+[ext_resource type="Texture2D" uid="uid://djwdtl454e512" path="res://personajes para dialogos/papa/80 sin título_20261202235012.png" id="3_84db5"]
+[ext_resource type="Texture2D" uid="uid://ce13ncl45suqa" path="res://personajes para dialogos/niño/79 sin título_20261202234912.png" id="4_tokdf"]
+[ext_resource type="Texture2D" uid="uid://cpfee6t0heolb" path="res://personajes para dialogos/niño/79 sin título_20261202234917.png" id="5_0hj3m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(90, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
+size = Vector2(177, 283)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s7rlf"]
+font_size = 20
+shadow_size = 5
+shadow_color = Color(1, 1, 1, 0.3019608)
+
+[node name="NPC-Padre" type="StaticBody2D" unique_id=418779415]
+script = ExtResource("1_0030n")
+padre_normal = ExtResource("2_iup4k")
+padre_enojado = ExtResource("3_84db5")
+nino_normal = ExtResource("4_tokdf")
+nino_triste_o_molesto = ExtResource("5_0hj3m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1573626997]
+position = Vector2(3, 109)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="JuegoPadre" type="Sprite2D" parent="." unique_id=1765948422]
+position = Vector2(-3, 1)
+texture = ExtResource("1_wc28p")
+region_enabled = true
+region_rect = Rect2(687.0282, 331.04642, 186.81934, 286.02725)
+
+[node name="ZonaInteración" type="Area2D" parent="." unique_id=2127684988]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteración" unique_id=1943617652]
+position = Vector2(2, -4)
+shape = SubResource("RectangleShape2D_s7rlf")
+
+[node name="CartelHablar" type="Label" parent="ZonaInteración" unique_id=1490143167]
+visible = false
+offset_left = -50.0
+offset_top = -174.0
+offset_right = 46.0
+offset_bottom = -146.0
+text = "[V] Hablar"
+label_settings = SubResource("LabelSettings_s7rlf")

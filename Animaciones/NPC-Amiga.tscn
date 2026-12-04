@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dqht6rldgtfdv"]
+
+[ext_resource type="Texture2D" uid="uid://b8t24kbnytxv0" path="res://Personajes/Juego-Amiga (1).png" id="1_c4ipm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
+radius = 103.0
+height = 270.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1597953613]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=534004669]
+position = Vector2(4, -42)
+shape = SubResource("CapsuleShape2D_s7wsd")
+
+[node name="Amiga" type="Sprite2D" parent="." unique_id=1684138004]
+position = Vector2(11, -42)
+texture = ExtResource("1_c4ipm")
+region_enabled = true
+region_rect = Rect2(1004.1215, 330.345, 210.81598, 279.90683)

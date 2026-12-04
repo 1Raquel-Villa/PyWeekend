@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://eguvib7ka5ab"]
+
+[ext_resource type="PackedScene" uid="uid://bo560cad5ba7s" path="res://Animaciones/Jugador-Niño.tscn" id="1_0d2wr"]
+[ext_resource type="PackedScene" uid="uid://c0rhdrf48vm1q" path="res://Animaciones/Fondo Sala.tscn" id="1_bgojs"]
+[ext_resource type="PackedScene" uid="uid://edne4vriwrhu" path="res://Animaciones/Iterable Sala.tscn" id="3_aio1g"]
+[ext_resource type="PackedScene" uid="uid://ikb5wxsw0gcg" path="res://Animaciones/NPC-Padre.tscn" id="4_sbve1"]
+
+[node name="Juego" type="Node2D" unique_id=1678785963]
+
+[node name="Fondo Sala" parent="." unique_id=141656712 instance=ExtResource("1_bgojs")]
+position = Vector2(829, 609)
+
+[node name="EstanteriaFoto" parent="." unique_id=567554615 instance=ExtResource("3_aio1g")]
+position = Vector2(911, 259)
+
+[node name="Ninuo" parent="." unique_id=1109815488 instance=ExtResource("1_0d2wr")]
+position = Vector2(919, 650)
+
+[node name="Camera2D" type="Camera2D" parent="Ninuo" unique_id=1087635801]
+position = Vector2(2, -117)
+rotation_smoothing_enabled = true
+
+[node name="NPC-Padre" parent="." unique_id=418779415 instance=ExtResource("4_sbve1")]
+position = Vector2(550, 362)

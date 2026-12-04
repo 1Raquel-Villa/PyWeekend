@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://c0rhdrf48vm1q"]
+
+[ext_resource type="Texture2D" uid="uid://cxohm1jmuohsf" path="res://Escenas/Juego - Casa.png" id="1_cnecp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tqkrt"]
+size = Vector2(193.5, 263)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s7wsd"]
+radius = 112.0714
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hows8"]
+radius = 114.35471
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2s5uk"]
+radius = 94.13288
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhd3m"]
+size = Vector2(104.5, 210)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ql1a"]
+size = Vector2(664.1875, 109.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qn81"]
+size = Vector2(544.96875, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0bx8"]
+size = Vector2(309.5, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xh6j"]
+size = Vector2(1320, 194.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7a6fs"]
+size = Vector2(41, 1021.9375)
+
+[node name="Node2D" type="Node2D" unique_id=141656712]
+
+[node name="JuegoCasa" type="Sprite2D" parent="." unique_id=2112341196]
+position = Vector2(-162.00009, 7.4999695)
+scale = Vector2(1.5085226, 1.6419271)
+texture = ExtResource("1_cnecp")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2096468004]
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1464658985]
+position = Vector2(-464.75, 26)
+shape = SubResource("RectangleShape2D_tqkrt")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=1085797966]
+position = Vector2(-142, -7)
+shape = SubResource("CircleShape2D_s7wsd")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=2100806800]
+position = Vector2(338, -223)
+shape = SubResource("CircleShape2D_hows8")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" unique_id=1043583279]
+position = Vector2(-664, -222)
+shape = SubResource("CircleShape2D_2s5uk")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=1164903650]
+position = Vector2(411, 13)
+shape = SubResource("RectangleShape2D_uhd3m")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=2118126371]
+position = Vector2(-228.09375, 200)
+shape = SubResource("RectangleShape2D_1ql1a")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=494644548]
+position = Vector2(-549.96875, 505)
+shape = SubResource("RectangleShape2D_8qn81")
+one_way_collision = true
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=87685212]
+position = Vector2(237, 510)
+shape = SubResource("RectangleShape2D_8qn81")
+one_way_collision = true
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1342524447]
+position = Vector2(-165.25, 606)
+shape = SubResource("RectangleShape2D_r0bx8")
+one_way_collision = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=41191151]
+position = Vector2(-159, -500.25)
+shape = SubResource("RectangleShape2D_4xh6j")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1343535193]
+position = Vector2(-801, -16)
+shape = SubResource("RectangleShape2D_7a6fs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2146972790]
+position = Vector2(486, -8)
+shape = SubResource("RectangleShape2D_7a6fs")
+
+[node name="MarcoPuerta" type="Sprite2D" parent="." unique_id=85658119]
+
+[node name="JuegoCasa2" type="Sprite2D" parent="MarcoPuerta" unique_id=1807211234]
+z_index = 1
+position = Vector2(-161.00002, 409)
+scale = Vector2(1.5085226, 1.6209639)
+texture = ExtResource("1_cnecp")
+region_enabled = true
+region_rect = Rect2(634.98096, 613.72723, 139.33337, 25.87909)
+
+[node name="JuegoCasa3" type="Sprite2D" parent="MarcoPuerta" unique_id=541150378]
+z_index = 1
+position = Vector2(-255.00002, 510)
+scale = Vector2(1.5085226, 1.6209639)
+texture = ExtResource("1_cnecp")
+region_enabled = true
+region_rect = Rect2(633.881, 640.12726, 17.01892, 100.70184)
+
+[node name="JuegoCasa4" type="Sprite2D" parent="MarcoPuerta" unique_id=462996498]
+z_index = 1
+position = Vector2(-68.00001, 510)
+scale = Vector2(1.5085226, 1.6209639)
+texture = ExtResource("1_cnecp")
+region_enabled = true
+region_rect = Rect2(757.73395, 640.4, 17.01892, 100.70184)

@@ -1,57 +1,70 @@
 [gd_scene format=3 uid="uid://bo560cad5ba7s"]
 
-[ext_resource type="Texture2D" uid="uid://b48gfte5mjh1h" path="res://Personajes/Juego-Ninuo.png" id="1_x7evq"]
+[ext_resource type="Texture2D" uid="uid://b48gfte5mjh1h" path="res://Personajes/Juego-Ninuo.png" id="1_ltjyh"]
+[ext_resource type="Script" uid="uid://cicf3fd5mihdo" path="res://jugador_niño.gd" id="1_oagst"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dgtj0"]
-atlas = ExtResource("1_x7evq")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(150, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oagst"]
+atlas = ExtResource("1_ltjyh")
 region = Rect2(504, 264, 252, 264)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bmnjp"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(504, 528, 252, 264)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qm5h1"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(504, 792, 252, 264)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kwyvi"]
-atlas = ExtResource("1_x7evq")
-region = Rect2(504, 264, 252, 264)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_hxuxu"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(504, 0, 252, 264)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7p887"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(252, 792, 252, 264)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_owa4m"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(0, 0, 252, 264)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_01otv"]
-atlas = ExtResource("1_x7evq")
-region = Rect2(504, 264, 252, 264)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_71jj6"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(252, 264, 252, 264)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukatj"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(252, 528, 252, 264)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3rwua"]
-atlas = ExtResource("1_x7evq")
+atlas = ExtResource("1_ltjyh")
 region = Rect2(252, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvyes"]
+atlas = ExtResource("1_ltjyh")
+region = Rect2(0, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujjqw"]
+atlas = ExtResource("1_ltjyh")
+region = Rect2(0, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3mxl"]
+atlas = ExtResource("1_ltjyh")
+region = Rect2(0, 528, 252, 264)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dgtj0")
+"texture": SubResource("AtlasTexture_oagst")
+}],
+"loop": 1,
+"name": &"De frente",
+"speed": 5.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bmnjp")
 }, {
@@ -63,9 +76,6 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kwyvi")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hxuxu")
 }, {
@@ -81,9 +91,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_01otv")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_71jj6")
 }, {
 "duration": 1.0,
@@ -95,11 +102,31 @@ animations = [{
 "loop": 1,
 "name": &"Movimiento Derecha",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvyes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujjqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3mxl")
+}],
+"loop": 1,
+"name": &"Movimiento Izquierda",
+"speed": 5.0
 }]
 
 [node name="Ninuo" type="CharacterBody2D" unique_id=1109815488]
+script = ExtResource("1_oagst")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1962454313]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2111992192]
+position = Vector2(1, -95)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="Movimiento_Ninuo" type="AnimatedSprite2D" parent="." unique_id=1962454313]
+position = Vector2(-4.5, -88)
+scale = Vector2(0.9166667, 0.9166666)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
-animation = &"Movimiento Derecha"
-frame_progress = 0.90692747
+animation = &"De frente"
