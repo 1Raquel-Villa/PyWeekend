@@ -6,10 +6,6 @@
 radius = 87.0
 height = 278.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nqqqy"]
-atlas = ExtResource("1_fs2px")
-region = Rect2(626, 313, 313, 313)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_58521"]
 atlas = ExtResource("1_fs2px")
 region = Rect2(939, 939, 313, 313)
@@ -54,16 +50,12 @@ region = Rect2(0, 626, 313, 313)
 atlas = ExtResource("1_fs2px")
 region = Rect2(0, 939, 313, 313)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqqqy"]
+atlas = ExtResource("1_fs2px")
+region = Rect2(626, 313, 313, 313)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nqqqy")
-}],
-"loop": 1,
-"name": &"De frente",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_58521")
@@ -72,7 +64,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_cjgw1")
 }],
 "loop": 1,
-"name": &"Movimiento Abajo",
+"name": &"Padre-Abajo",
 "speed": 5.0
 }, {
 "frames": [{
@@ -86,7 +78,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_fmi3e")
 }],
 "loop": 1,
-"name": &"Movimiento Arriba",
+"name": &"Padre-Arriba",
 "speed": 5.0
 }, {
 "frames": [{
@@ -100,7 +92,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_7317f")
 }],
 "loop": 1,
-"name": &"Movimiento Derecha",
+"name": &"Padre-Derecha",
 "speed": 5.0
 }, {
 "frames": [{
@@ -114,7 +106,15 @@ animations = [{
 "texture": SubResource("AtlasTexture_4nfdf")
 }],
 "loop": 1,
-"name": &"Movimiento Izquierda",
+"name": &"Padre-Izquierda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqqqy")
+}],
+"loop": 1,
+"name": &"Padre-frente",
 "speed": 5.0
 }]
 
@@ -125,4 +125,5 @@ shape = SubResource("CapsuleShape2D_etths")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=99577903]
 sprite_frames = SubResource("SpriteFrames_s7wsd")
-animation = &"De frente"
+animation = &"Padre-frente"
+frame_progress = 0.71699107

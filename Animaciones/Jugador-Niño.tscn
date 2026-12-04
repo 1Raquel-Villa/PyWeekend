@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bo560cad5ba7s"]
 
 [ext_resource type="Texture2D" uid="uid://b48gfte5mjh1h" path="res://Personajes/Juego-Ninuo.png" id="1_ltjyh"]
-[ext_resource type="Script" uid="uid://cicf3fd5mihdo" path="res://jugador_niño.gd" id="1_oagst"]
+[ext_resource type="Script" uid="uid://cicf3fd5mihdo" path="res://Animaciones/jugador_niño.gd" id="1_oagst"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(150, 182)
