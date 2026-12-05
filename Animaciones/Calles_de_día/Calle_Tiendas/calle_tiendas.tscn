@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c3126wdckp3qt"]
 
-[ext_resource type="PackedScene" uid="uid://bo560cad5ba7s" path="res://Animaciones/Jugador-Niño.tscn" id="1_g674o"]
+[ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="1_g674o"]
 [ext_resource type="Texture2D" uid="uid://crvdna2blmrto" path="res://Animaciones/Calles_de_día/Calle_Tiendas/Calle2_tiendas.jpeg" id="2_icwmx"]
-[ext_resource type="Script" uid="uid://ccae0kls57k7e" path="res://Animaciones/Calles_de_día/Calle_Tiendas/salida_derecha.gd" id="3_3f1qa"]
+[ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="3_iyh8b"]
 [ext_resource type="Script" uid="uid://b2jqha0y25cp6" path="res://Animaciones/Calles_de_día/Calle_Tiendas/salida_izquierda_escuela.gd" id="4_x617d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kgah6"]
@@ -99,7 +99,8 @@ position = Vector2(1146, 326)
 shape = SubResource("RectangleShape2D_kjdka")
 
 [node name="SalidaDerecha" type="Area2D" parent="." unique_id=1416262050]
-script = ExtResource("3_3f1qa")
+script = ExtResource("3_iyh8b")
+punto_llegada = "desde_tiendas"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaDerecha" unique_id=1337740507]
 position = Vector2(1142.5, 391.5)

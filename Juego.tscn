@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://eguvib7ka5ab"]
 
-[ext_resource type="PackedScene" path="res://Animaciones/Jugador-Niño.tscn" id="1_0d2wr"]
+[ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="1_0d2wr"]
 [ext_resource type="PackedScene" uid="uid://c0rhdrf48vm1q" path="res://Animaciones/Fondo Sala.tscn" id="1_bgojs"]
 [ext_resource type="PackedScene" uid="uid://edne4vriwrhu" path="res://Animaciones/Iterable Sala.tscn" id="3_aio1g"]
 [ext_resource type="PackedScene" uid="uid://ikb5wxsw0gcg" path="res://Animaciones/NPC-Padre.tscn" id="4_sbve1"]
@@ -30,7 +30,7 @@ position = Vector2(550, 362)
 [node name="PuertaSalida" type="Area2D" parent="." unique_id=1993366550]
 position = Vector2(664, 1194)
 script = ExtResource("5_5q1ir")
-escena_destino = "uid://c3126wdckp3qt"
+escena_destino = "uid://cajgkkj20ytow"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaSalida" unique_id=2066238184]
 position = Vector2(3, 4)

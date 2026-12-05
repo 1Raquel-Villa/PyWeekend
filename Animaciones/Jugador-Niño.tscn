@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vbgt6rv0t0k6"]
 
 [ext_resource type="Texture2D" uid="uid://b48gfte5mjh1h" path="res://Personajes/Juego-Ninuo.png" id="1_ltjyh"]
-[ext_resource type="Script" uid="uid://0tt8hp65457u" path="res://Global.gd" id="1_oagst"]
+[ext_resource type="Script" uid="uid://4ft6gwxvvjhb" path="res://Animaciones/Jugador-Niño.gd" id="3_suoe6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(150, 182)
@@ -119,7 +119,7 @@ animations = [{
 }]
 
 [node name="Ninuo" type="CharacterBody2D" unique_id=1109815488]
-script = ExtResource("1_oagst")
+script = ExtResource("3_suoe6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2111992192]
 position = Vector2(1, -95)
