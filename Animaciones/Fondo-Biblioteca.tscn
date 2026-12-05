@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://3thww8b6hk2c"]
+
+[ext_resource type="Texture2D" uid="uid://dji4akwlo6kyv" path="res://Escenas/Juego - Biblio.Dentro.jpeg" id="1_gu43e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(170, 919.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aivqg"]
+size = Vector2(170, 919.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ix7ub"]
+size = Vector2(1039, 206.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cvp5"]
+size = Vector2(103, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eon44"]
+size = Vector2(103, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lk4kx"]
+size = Vector2(206.5, 127)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jlxw"]
+size = Vector2(206.5, 25.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lh607"]
+size = Vector2(434.125, 228.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jttvi"]
+size = Vector2(266.125, 114)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gu43e"]
+size = Vector2(221.0625, 43)
+
+[node name="Biblioteca" type="Node2D" unique_id=2135141072]
+
+[node name="JuegoBiblio_dentro" type="Sprite2D" parent="." unique_id=265233161]
+position = Vector2(234, 58)
+scale = Vector2(0.9036458, 0.8984375)
+texture = ExtResource("1_gu43e")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1934448886]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2618387]
+position = Vector2(-373, 59.25)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1348328281]
+position = Vector2(840, 54)
+shape = SubResource("RectangleShape2D_aivqg")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1549194231]
+position = Vector2(234.5, -302.375)
+shape = SubResource("RectangleShape2D_ix7ub")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1858342581]
+position = Vector2(-203.5, 4)
+shape = SubResource("RectangleShape2D_0cvp5")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1620155456]
+position = Vector2(-231, 196)
+shape = SubResource("RectangleShape2D_eon44")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=707496252]
+position = Vector2(92.75, 49.5)
+shape = SubResource("RectangleShape2D_lk4kx")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=931122967]
+position = Vector2(356, 48)
+shape = SubResource("RectangleShape2D_lk4kx")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=262118565]
+position = Vector2(91, -27)
+shape = SubResource("RectangleShape2D_3jlxw")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=591060591]
+position = Vector2(353, -28)
+shape = SubResource("RectangleShape2D_3jlxw")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=1042800321]
+position = Vector2(-110, 401)
+shape = SubResource("RectangleShape2D_lh607")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=575465689]
+position = Vector2(535.0625, 399.25)
+shape = SubResource("RectangleShape2D_lh607")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" unique_id=2113748864]
+position = Vector2(635.0625, 160)
+shape = SubResource("RectangleShape2D_jttvi")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="StaticBody2D" unique_id=1158923060]
+position = Vector2(219, 494.5)
+shape = SubResource("RectangleShape2D_gu43e")
+
+[node name="Puertas" type="Sprite2D" parent="." unique_id=1303231783]
+
+[node name="Izquierda" type="Sprite2D" parent="Puertas" unique_id=453927833]
+z_index = 1
+texture = ExtResource("1_gu43e")
+region_enabled = true
+region_rect = Rect2(627.3638, 846.1818, 23.006104, 140.90912)
+
+[node name="Derecha" type="Sprite2D" parent="Puertas" unique_id=908582065]
+z_index = 1
+texture = ExtResource("1_gu43e")
+region_enabled = true
+region_rect = Rect2(841.7228, 847.95337, 23.006104, 140.90912)
