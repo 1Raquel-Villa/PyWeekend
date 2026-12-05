@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://eguvib7ka5ab"]
 
-[ext_resource type="PackedScene" uid="uid://bo560cad5ba7s" path="res://Animaciones/Jugador-Niño.tscn" id="1_0d2wr"]
+[ext_resource type="PackedScene" path="res://Animaciones/Jugador-Niño.tscn" id="1_0d2wr"]
 [ext_resource type="PackedScene" uid="uid://c0rhdrf48vm1q" path="res://Animaciones/Fondo Sala.tscn" id="1_bgojs"]
 [ext_resource type="PackedScene" uid="uid://edne4vriwrhu" path="res://Animaciones/Iterable Sala.tscn" id="3_aio1g"]
 [ext_resource type="PackedScene" uid="uid://ikb5wxsw0gcg" path="res://Animaciones/NPC-Padre.tscn" id="4_sbve1"]
