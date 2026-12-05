@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://hjlagnlhnx5q"]
+
+[ext_resource type="Texture2D" uid="uid://d2vs3t3o6k0se" path="res://Personajes/Juego - Amigo.png" id="1_6a8g6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
+radius = 71.0
+height = 218.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trjxn"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6l57r"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(512, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj8oh"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(768, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcg17"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1jsp"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdpdn"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgnkn"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l3cr"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3qqr"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0g20"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1uyu"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6l4o"]
+atlas = ExtResource("1_6a8g6")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trjxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6l57r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mj8oh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcg17")
+}],
+"loop": 1,
+"name": &"Amigo-Abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1jsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdpdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgnkn")
+}],
+"loop": 1,
+"name": &"Amigo-Arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l3cr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3qqr")
+}],
+"loop": 1,
+"name": &"Amigo-Derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0g20")
+}],
+"loop": 1,
+"name": &"Amigo-Frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1uyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6l4o")
+}],
+"loop": 1,
+"name": &"Amigo-Izquierda",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=997118775]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1055340412]
+shape = SubResource("CapsuleShape2D_s7wsd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=575595288]
+position = Vector2(2, 5)
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"Amigo-Frente"

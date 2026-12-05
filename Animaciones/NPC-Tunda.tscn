@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://b18sv46146usv"]
+
+[ext_resource type="Texture2D" uid="uid://citopswkwo8sy" path="res://Personajes/Juego - Tunda.png" id="1_c7uj6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuadr"]
+size = Vector2(144, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0v2d"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tdma"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(512, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh13i"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gipcf"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k73fj"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l12lj"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se7a0"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msysb"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clg24"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m8ur"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8lec"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ue0lu"]
+atlas = ExtResource("1_c7uj6")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0v2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tdma")
+}],
+"loop": 1,
+"name": &"Tunda-Abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh13i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gipcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k73fj")
+}],
+"loop": 1,
+"name": &"Tunda-Arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l12lj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se7a0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msysb")
+}],
+"loop": 1,
+"name": &"Tunda-Derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clg24")
+}],
+"loop": 1,
+"name": &"Tunda-Frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m8ur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8lec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ue0lu")
+}],
+"loop": 1,
+"name": &"Tunda-Izquierda",
+"speed": 5.0
+}]
+
+[node name="Tunda" type="CharacterBody2D" unique_id=2126369294]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=401608851]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_tuadr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=606791169]
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"Tunda-Frente"

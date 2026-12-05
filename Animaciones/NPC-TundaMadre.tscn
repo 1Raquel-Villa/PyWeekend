@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://cifph3w53kcso"]
+
+[ext_resource type="Texture2D" uid="uid://c1xwf7x4k4kql" path="res://Personajes/Juego-TundaPixel.png" id="1_sarwk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
+radius = 80.0
+height = 220.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2tul"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(504, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkg6k"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(504, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v131c"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(252, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq6lr"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(504, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usqnk"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(252, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f475"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(252, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1j70"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(252, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqp3"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(504, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tq120"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(0, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf4lu"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(0, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7scgc"]
+atlas = ExtResource("1_sarwk")
+region = Rect2(0, 264, 252, 264)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2tul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkg6k")
+}],
+"loop": 1,
+"name": &"TundaMadre-Abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v131c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aq6lr")
+}],
+"loop": 1,
+"name": &"TundaMadre-Arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_usqnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f475")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1j70")
+}],
+"loop": 1,
+"name": &"TundaMadre-Derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqp3")
+}],
+"loop": 1,
+"name": &"TundaMadre-Frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tq120")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf4lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7scgc")
+}],
+"loop": 1,
+"name": &"TundaMadre-Izquierda",
+"speed": 5.0
+}]
+
+[node name="T_Madre" type="CharacterBody2D" unique_id=549487446]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831446512]
+shape = SubResource("CapsuleShape2D_s7wsd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=780194742]
+position = Vector2(-1, 5)
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"TundaMadre-Frente"

@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://c0rhdrf48vm1q" path="res://Animaciones/Fondo Sala.tscn" id="1_bgojs"]
 [ext_resource type="PackedScene" uid="uid://edne4vriwrhu" path="res://Animaciones/Iterable Sala.tscn" id="3_aio1g"]
 [ext_resource type="PackedScene" uid="uid://ikb5wxsw0gcg" path="res://Animaciones/NPC-Padre.tscn" id="4_sbve1"]
+[ext_resource type="Script" uid="uid://dny0pvj5jvylt" path="res://puerta_salida.gd" id="5_5q1ir"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(212, 74)
 
 [node name="Juego" type="Node2D" unique_id=1678785963]
 
@@ -22,3 +26,12 @@ rotation_smoothing_enabled = true
 
 [node name="NPC-Padre" parent="." unique_id=418779415 instance=ExtResource("4_sbve1")]
 position = Vector2(550, 362)
+
+[node name="PuertaSalida" type="Area2D" parent="." unique_id=1993366550]
+position = Vector2(664, 1194)
+script = ExtResource("5_5q1ir")
+escena_destino = "uid://c3126wdckp3qt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaSalida" unique_id=2066238184]
+position = Vector2(3, 4)
+shape = SubResource("RectangleShape2D_s7wsd")

@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://cli05cec5cmok"]
+
+[ext_resource type="Texture2D" uid="uid://cjvuycqlqkc0d" path="res://Personajes/Juego - Bibliotecario.png" id="1_np0sx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
+radius = 79.0
+height = 206.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjyaf"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(504, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pd4iy"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(504, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nj6ti"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(0, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnkrh"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(504, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5c43"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(252, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ivn6"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(252, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdfim"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(252, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lscaa"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(252, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpbas"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(756, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_087nh"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(0, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcmk1"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(0, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f5kb"]
+atlas = ExtResource("1_np0sx")
+region = Rect2(0, 792, 252, 264)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjyaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pd4iy")
+}],
+"loop": 1,
+"name": &"Bibliotecario-Abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj6ti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnkrh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5c43")
+}],
+"loop": 1,
+"name": &"Bibliotecario-Arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ivn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdfim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lscaa")
+}],
+"loop": 1,
+"name": &"Bibliotecario-Derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpbas")
+}],
+"loop": 1,
+"name": &"Bibliotecario-Frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_087nh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcmk1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0f5kb")
+}],
+"loop": 1,
+"name": &"Bibliotecario-Izquierda",
+"speed": 5.0
+}]
+
+[node name="Bibliotecario" type="CharacterBody2D" unique_id=70699846]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1027579537]
+shape = SubResource("CapsuleShape2D_s7wsd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=528745587]
+position = Vector2(-15, 4)
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"Bibliotecario-Frente"

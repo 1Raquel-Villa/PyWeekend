@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c3126wdckp3qt"]
+
+[ext_resource type="PackedScene" uid="uid://bo560cad5ba7s" path="res://Animaciones/Jugador-Niño.tscn" id="1_g674o"]
+[ext_resource type="Texture2D" uid="uid://crvdna2blmrto" path="res://Animaciones/Calles_de_día/Calle_Tiendas/Calle2_tiendas.jpeg" id="2_icwmx"]
+[ext_resource type="Script" uid="uid://ccae0kls57k7e" path="res://Animaciones/Calles_de_día/Calle_Tiendas/salida_derecha.gd" id="3_3f1qa"]
+[ext_resource type="Script" uid="uid://b2jqha0y25cp6" path="res://Animaciones/Calles_de_día/Calle_Tiendas/salida_izquierda_escuela.gd" id="4_x617d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgah6"]
+size = Vector2(1172, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36c8c"]
+size = Vector2(923.5, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijthc"]
+size = Vector2(19.00531, 253)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wqigk"]
+size = Vector2(55, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prkoi"]
+size = Vector2(104, 165.37283)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oj3gv"]
+size = Vector2(129, 93)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjdka"]
+size = Vector2(30, 658)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3oci"]
+size = Vector2(31, 503)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahioh"]
+size = Vector2(42, 384)
+
+[node name="Calle_tiendas" type="Node2D" unique_id=1035476704]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2031877534]
+
+[node name="Ninuo" parent="TileMapLayer" unique_id=1109815488 instance=ExtResource("1_g674o")]
+z_index = 1
+position = Vector2(1020, 602)
+scale = Vector2(0.6, 0.6)
+
+[node name="Camera2D" type="Camera2D" parent="TileMapLayer/Ninuo" unique_id=1591998153]
+position = Vector2(-9.999962, -16.666676)
+scale = Vector2(1.6666666, 1.6666666)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+rotation_smoothing_enabled = true
+
+[node name="Calle2Tiendas" type="Sprite2D" parent="TileMapLayer" unique_id=1773944377]
+position = Vector2(573, 322.00003)
+scale = Vector2(0.83720934, 0.83984387)
+texture = ExtResource("2_icwmx")
+
+[node name="SueloYlimites2" type="StaticBody2D" parent="." unique_id=1495149563]
+position = Vector2(-6, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SueloYlimites2" unique_id=1092876451]
+position = Vector2(583, 640)
+shape = SubResource("RectangleShape2D_kgah6")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="SueloYlimites2" unique_id=106844397]
+position = Vector2(704, 448)
+shape = SubResource("RectangleShape2D_36c8c")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="SueloYlimites2" unique_id=995957349]
+position = Vector2(116, 387)
+shape = SubResource("RectangleShape2D_ijthc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="SueloYlimites2" unique_id=1125435161]
+position = Vector2(900.00006, 378)
+rotation = -0.0013435405
+shape = SubResource("RectangleShape2D_ijthc")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="SueloYlimites2" unique_id=1126737404]
+position = Vector2(491.99994, 455.99994)
+rotation = 0.57340324
+shape = SubResource("RectangleShape2D_wqigk")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="SueloYlimites2" unique_id=451124561]
+position = Vector2(208.53671, 383.8155)
+rotation = -0.9464523
+shape = SubResource("RectangleShape2D_prkoi")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="SueloYlimites2" unique_id=1171845559]
+position = Vector2(45.000004, 435.99997)
+rotation = -3.3340034
+shape = SubResource("RectangleShape2D_oj3gv")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="SueloYlimites2" unique_id=773864456]
+position = Vector2(13, 328)
+shape = SubResource("RectangleShape2D_kjdka")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="SueloYlimites2" unique_id=1143952630]
+position = Vector2(1146, 326)
+shape = SubResource("RectangleShape2D_kjdka")
+
+[node name="SalidaDerecha" type="Area2D" parent="." unique_id=1416262050]
+script = ExtResource("3_3f1qa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaDerecha" unique_id=1337740507]
+position = Vector2(1142.5, 391.5)
+shape = SubResource("RectangleShape2D_h3oci")
+
+[node name="SalidaIzquierda_escuela" type="Area2D" parent="." unique_id=817808237]
+script = ExtResource("4_x617d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaIzquierda_escuela" unique_id=1232620317]
+position = Vector2(0, 470)
+shape = SubResource("RectangleShape2D_ahioh")

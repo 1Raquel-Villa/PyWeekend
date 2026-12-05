@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b8t24kbnytxv0" path="res://Personajes/Juego-Amiga (1).png" id="1_c4ipm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cvp5"]
-size = Vector2(164, 260)
+size = Vector2(183, 260)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c4ipm"]
 atlas = ExtResource("1_c4ipm")
@@ -12,6 +12,10 @@ region = Rect2(626, 626, 313, 313)
 [sub_resource type="AtlasTexture" id="AtlasTexture_bnj2g"]
 atlas = ExtResource("1_c4ipm")
 region = Rect2(939, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol2pj"]
+atlas = ExtResource("1_c4ipm")
+region = Rect2(626, 626, 313, 313)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xhd8q"]
 atlas = ExtResource("1_c4ipm")
@@ -33,6 +37,10 @@ region = Rect2(313, 0, 313, 313)
 atlas = ExtResource("1_c4ipm")
 region = Rect2(313, 313, 313, 313)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jficl"]
+atlas = ExtResource("1_c4ipm")
+region = Rect2(626, 313, 313, 313)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gk1oy"]
 atlas = ExtResource("1_c4ipm")
 region = Rect2(0, 939, 313, 313)
@@ -53,6 +61,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bnj2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol2pj")
 }],
 "loop": 1,
 "name": &"Amiga-Abajo",
@@ -85,6 +96,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_jficl")
+}],
+"loop": 1,
+"name": &"Amiga-Frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_gk1oy")
 }, {
 "duration": 1.0,
@@ -98,40 +117,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
-size = Vector2(121, 47)
+[node name="Amiga" type="CharacterBody2D" unique_id=1845115007]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
-size = Vector2(187, 270)
-
-[node name="NPC-AMIGA" type="Node2D" unique_id=2131642857]
-
-[node name="AMIGA-MOVIMIENTO" type="CharacterBody2D" parent="." unique_id=1845115007]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AMIGA-MOVIMIENTO" unique_id=1244446344]
-position = Vector2(-3, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1244446344]
+position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_0cvp5")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AMIGA-MOVIMIENTO" unique_id=180047069]
-visible = false
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=180047069]
 sprite_frames = SubResource("SpriteFrames_s7wsd")
-animation = &"Amiga-Derecha"
-frame_progress = 0.2440943
-
-[node name="StaticBody2D" type="StaticBody2D" parent="AMIGA-MOVIMIENTO" unique_id=1479633295]
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="AMIGA-MOVIMIENTO/StaticBody2D" unique_id=1209542907]
-position = Vector2(-4.5, 105.5)
-shape = SubResource("RectangleShape2D_s7rlf")
-
-[node name="Amiga" type="Sprite2D" parent="AMIGA-MOVIMIENTO/StaticBody2D" unique_id=567622361]
-position = Vector2(-3, 1)
-texture = ExtResource("1_c4ipm")
-region_enabled = true
-region_rect = Rect2(693.5322, 333.52124, 181.98767, 277.24152)
-
-[node name="InteracionAmiga" type="Area2D" parent="AMIGA-MOVIMIENTO/StaticBody2D" unique_id=1660733219]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AMIGA-MOVIMIENTO/StaticBody2D/InteracionAmiga" unique_id=2110055956]
-position = Vector2(-5.5, 1)
-shape = SubResource("RectangleShape2D_s7wsd")
+animation = &"Amiga-Frente"

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://bv7j8frwexrrh"]
+
+[ext_resource type="Texture2D" uid="uid://cmq63ojk0keno" path="res://Personajes/Juego - Abuelo.png" id="1_biqxv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
+radius = 78.0
+height = 222.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lblrm"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(504, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q224l"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(756, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x38tw"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(504, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xngox"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(504, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w00af"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(0, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1fke"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(252, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xc4wy"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(504, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxelk"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(0, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf5mr"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(252, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqttb"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(0, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yl88x"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(252, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w18mr"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(756, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_belq3"]
+atlas = ExtResource("1_biqxv")
+region = Rect2(0, 792, 252, 264)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lblrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q224l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x38tw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xngox")
+}],
+"loop": 1,
+"name": &"Abuelo-Abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w00af")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1fke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xc4wy")
+}],
+"loop": 1,
+"name": &"Abuelo-Arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxelk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf5mr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqttb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yl88x")
+}],
+"loop": 1,
+"name": &"Abuelo-Derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w18mr")
+}],
+"loop": 1,
+"name": &"Abuelo-Frente",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_belq3")
+}],
+"loop": 1,
+"name": &"Abuelo-Izquierda",
+"speed": 5.0
+}]
+
+[node name="Abuelo" type="CharacterBody2D" unique_id=2006460151]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455852944]
+shape = SubResource("CapsuleShape2D_s7wsd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1534333335]
+position = Vector2(-11, 1)
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"Abuelo-Frente"
+frame_progress = 0.018486036
