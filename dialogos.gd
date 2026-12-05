@@ -7,7 +7,7 @@ extends CanvasLayer
 @onready var mision = $objetivos/mision
 
 var activo: bool = false
-var amigos_siguiendo: bool = false
+@export var amigos_siguiendo: bool = false
 var conversaciones: Array = []
 var indice: int = 0
 
@@ -53,8 +53,9 @@ func cerrar_dialogo():
 	activo = false
 	caja.hide()
 	jugador.set_physics_process(true)
-	amigos_siguiendo = true
 
-	mision.text = "Ve al bosque con tus amigos."
+	if not amigos_siguiendo:
+		amigos_siguiendo = true
+		mision.text = "Ve al bosque con tus amigos."
 
 	conversacion_terminada.emit()

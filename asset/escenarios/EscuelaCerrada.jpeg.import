@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cohovalyp8km2"
-path="res://.godot/imported/EscuelaCerrada.jpeg-8c11ac6ebdc52f3f1bb3e58520fe930e.ctex"
+uid="uid://cr4q6a04ticrf"
+path="res://.godot/imported/escuelaCerrada.jpeg-31530579a2f3af109c122e2458098ecf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/escenarios/EscuelaCerrada.jpeg"
-dest_files=["res://.godot/imported/EscuelaCerrada.jpeg-8c11ac6ebdc52f3f1bb3e58520fe930e.ctex"]
+source_file="res://asset/escenarios/escuelaCerrada.jpeg"
+dest_files=["res://.godot/imported/escuelaCerrada.jpeg-31530579a2f3af109c122e2458098ecf.ctex"]
 
 [params]
 

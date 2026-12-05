@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bb2qeagfdrmg4"]
 
-[ext_resource type="Texture2D" uid="uid://c85kdodw8wkgq" path="res://asset/escenarios/escuelaAbierta.jpeg" id="1_awtwk"]
+[ext_resource type="Texture2D" uid="uid://b0lktqn3ajf4o" path="res://asset/escenarios/escuelaAbierta.jpeg" id="1_awtwk"]
+[ext_resource type="Texture2D" uid="uid://cr4q6a04ticrf" path="res://asset/escenarios/escuelaCerrada.jpeg" id="1_lmequ"]
 [ext_resource type="PackedScene" uid="uid://ciol880ov230e" path="res://jugador_prueba.tscn" id="2_7pst4"]
 [ext_resource type="Script" uid="uid://bc0r1cfebyqo3" path="res://porton.gd" id="3_jdjiw"]
-[ext_resource type="Texture2D" uid="uid://cohovalyp8km2" path="res://asset/escenarios/EscuelaCerrada.jpeg" id="4_oxlh1"]
+[ext_resource type="Texture2D" uid="uid://cr4q6a04ticrf" path="res://asset/escenarios/EscuelaCerrada.jpeg" id="4_oxlh1"]
 [ext_resource type="PackedScene" uid="uid://bp6wrwluvpnan" path="res://amigo.tscn" id="5_mt2cc"]
 [ext_resource type="Script" uid="uid://dcup1jqg8jn0w" path="res://dialogos.gd" id="6_dgm2e"]
+[ext_resource type="Script" uid="uid://b2k34a3t1t5p7" path="res://entrada_bosque.gd" id="8_ak8b8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
 size = Vector2(144, 128)
@@ -13,10 +15,13 @@ size = Vector2(144, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
 size = Vector2(90, 30)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jc63w"]
+size = Vector2(100, 100)
+
 [node name="escuela" type="Node2D" unique_id=1314491361]
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=192329061]
-texture = ExtResource("1_awtwk")
+texture = ExtResource("1_lmequ")
 centered = false
 
 [node name="obstaculos" type="StaticBody2D" parent="." unique_id=182810282]
@@ -61,14 +66,6 @@ polygon = PackedVector2Array(392, 642, 398, 643, 395, 508, 389, 507, 389.802, 55
 [node name="borde3" type="CollisionPolygon2D" parent="obstaculos" unique_id=1942146501]
 position = Vector2(920, 196)
 polygon = PackedVector2Array(-926, 575, 490, 578, 490, 569, -926, 569)
-
-[node name="planta2" type="CollisionPolygon2D" parent="obstaculos" unique_id=16554710]
-position = Vector2(534, -88)
-polygon = PackedVector2Array(388, 552, 415, 552, 418, 462, 386, 459)
-
-[node name="planta3" type="CollisionPolygon2D" parent="obstaculos" unique_id=844484163]
-position = Vector2(641, -9)
-polygon = PackedVector2Array(388, 552, 403, 553, 405, 481, 389, 480)
 
 [node name="poste" type="CollisionPolygon2D" parent="obstaculos" unique_id=1122680938]
 polygon = PackedVector2Array(597, 754, 605, 754, 604, 728, 597, 726)
@@ -128,12 +125,12 @@ horizontal_alignment = 1
 position = Vector2(575, 560)
 nombre = "Amigo1"
 dialogo = "Ñaños confirmen ¿Nos fugamos de clases?"
-objetivo = NodePath("../jugadorPrueba")
+objetivo = NodePath("../Amigo3")
 
 [node name="Amigo3" parent="." unique_id=1177206406 node_paths=PackedStringArray("objetivo") instance=ExtResource("5_mt2cc")]
 position = Vector2(830, 560)
-dialogo = "De una conozco una parte detras del cole para fugarnos al bosque"
-objetivo = NodePath("../Amigo2")
+dialogo = ""
+objetivo = NodePath("../jugadorPrueba")
 
 [node name="dialogos" type="CanvasLayer" parent="." unique_id=1290749767]
 script = ExtResource("6_dgm2e")
@@ -200,3 +197,10 @@ offset_right = 365.0
 offset_bottom = 75.0
 theme_override_font_sizes/font_size = 20
 text = "Habla con tus amigos"
+
+[node name="entradaBosque" type="Area2D" parent="." unique_id=1326884586]
+position = Vector2(1100, 430)
+script = ExtResource("8_ak8b8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="entradaBosque" unique_id=1785819301]
+shape = SubResource("RectangleShape2D_jc63w")

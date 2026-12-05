@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://bqiaiqd6eev30"]
+
+[ext_resource type="Texture2D" uid="uid://7l7h3y6wjpbw" path="res://asset/escenarios/WhatsApp Image 2026-11-30 at 20.00.16 (1).jpeg" id="1_pt5ky"]
+[ext_resource type="PackedScene" uid="uid://ciol880ov230e" path="res://jugador_prueba.tscn" id="2_dqvu0"]
+[ext_resource type="Script" uid="uid://dcup1jqg8jn0w" path="res://dialogos.gd" id="3_2t5lx"]
+[ext_resource type="PackedScene" uid="uid://bp6wrwluvpnan" path="res://amigo.tscn" id="4_mypcp"]
+[ext_resource type="Script" uid="uid://brfkw4h716sx8" path="res://encuentro_tunda.gd" id="5_6atdr"]
+[ext_resource type="Texture2D" uid="uid://dsdwy533463c5" path="res://icon.svg" id="6_ggjnf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(1408, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
+size = Vector2(220, 120)
+
+[node name="bosque" type="Node2D" unique_id=862808274]
+
+[node name="fondo" type="Sprite2D" parent="." unique_id=1765904430]
+texture = ExtResource("1_pt5ky")
+centered = false
+
+[node name="obstaculos" type="StaticBody2D" parent="." unique_id=243578904]
+
+[node name="bosque superior" type="CollisionPolygon2D" parent="obstaculos" unique_id=667674346]
+position = Vector2(-563, -304)
+polygon = PackedVector2Array(557, 650, 876, 667, 1215, 550, 1466, 577, 1738, 688, 1979, 684, 1975, 299, 560, 299)
+
+[node name="bosque izquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=2142746310]
+position = Vector2(-551, -298)
+polygon = PackedVector2Array(549, 643, 875, 658, 747, 780, 677, 903, 626, 1062, 546, 1063)
+
+[node name="bosque derecho" type="CollisionPolygon2D" parent="obstaculos" unique_id=1218895790]
+position = Vector2(-553, -300)
+polygon = PackedVector2Array(1734, 680, 1988, 666, 1971, 1056, 1896, 1058, 1888, 888, 1796, 880)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obstaculos" unique_id=202016412]
+position = Vector2(704, 798)
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="spawnJugador" type="Marker2D" parent="." unique_id=820132088]
+position = Vector2(704, 620)
+
+[node name="spawnJugador2" type="Marker2D" parent="." unique_id=249917348]
+position = Vector2(650, 690)
+
+[node name="spawnJugador3" type="Marker2D" parent="." unique_id=1343080120]
+position = Vector2(758, 690)
+
+[node name="jugadorPrueba" parent="." unique_id=2109329900 instance=ExtResource("2_dqvu0")]
+position = Vector2(704, 620)
+platform_wall_layers = 1
+
+[node name="Camera2D" type="Camera2D" parent="jugadorPrueba" unique_id=532127960]
+
+[node name="dialogos" type="CanvasLayer" parent="." unique_id=572160891]
+script = ExtResource("3_2t5lx")
+amigos_siguiendo = true
+
+[node name="caja" type="Panel" parent="dialogos" unique_id=532828368]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -170.0
+offset_right = -30.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="nombre" type="Label" parent="dialogos/caja" unique_id=570042418]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1072.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 24
+text = "Amigo1"
+
+[node name="texto" type="Label" parent="dialogos/caja" unique_id=149893360]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 1072.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 22
+text = "hola amigo2"
+autowrap_mode = 3
+
+[node name="continuar" type="Label" parent="dialogos/caja" unique_id=1072568665]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 220.0
+offset_bottom = 135.0
+text = "[E] Continuar"
+
+[node name="objetivos" type="Panel" parent="dialogos" unique_id=374655704]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 105.0
+
+[node name="titulo" type="Label" parent="dialogos/objetivos" unique_id=636199134]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 365.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 18
+text = "OBJETIVO ACTUAL"
+
+[node name="mision" type="Label" parent="dialogos/objetivos" unique_id=413298458]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 40.0
+offset_right = 365.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 20
+text = "Explora el bosque con tus amigos"
+
+[node name="Amigo2" parent="." unique_id=361027000 node_paths=PackedStringArray("objetivo") instance=ExtResource("4_mypcp")]
+position = Vector2(650, 690)
+dialogo = ""
+objetivo = NodePath("../jugadorPrueba")
+
+[node name="Amigo3" parent="." unique_id=439687585 node_paths=PackedStringArray("objetivo") instance=ExtResource("4_mypcp")]
+position = Vector2(758, 690)
+nombre = "Amigo3"
+dialogo = ""
+objetivo = NodePath("../Amigo2")
+
+[node name="encuentroTunda" type="Area2D" parent="." unique_id=1023643071]
+position = Vector2(704, 400)
+script = ExtResource("5_6atdr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroTunda" unique_id=1220938966]
+shape = SubResource("RectangleShape2D_p5viw")
+
+[node name="madreFalsa" type="Sprite2D" parent="." unique_id=1643566874]
+visible = false
+position = Vector2(850, 390)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_ggjnf")
+
+[node name="destinoMadre" type="Marker2D" parent="." unique_id=2063191994]
+position = Vector2(1030, 560)
+
+[node name="mensajeMadre" type="Label" parent="." unique_id=411563514]
+z_index = 5
+offset_right = 200.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 20
+text = "[E] Hablar"
+horizontal_alignment = 1
+
+[node name="salidaBosque" type="Marker2D" parent="." unique_id=786424501]
+position = Vector2(704, 700)
+
+[node name="avisoSalida" type="Label" parent="salidaBosque" unique_id=398625012]
+z_index = 5
+offset_left = -100.0
+offset_top = -45.0
+offset_right = 100.0
+offset_bottom = -15.0
+theme_override_font_sizes/font_size = 24
+text = "¡SALIDA!"
+horizontal_alignment = 1
+
+[node name="oscuridad" type="CanvasModulate" parent="." unique_id=1144906691]
+
+[node name="finalEscena" type="CanvasLayer" parent="." unique_id=1599031877]
+layer = 10
+
+[node name="pantallaNegra" type="ColorRect" parent="finalEscena" unique_id=1109381764]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_visual_only = false
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="textoFinal" type="Label" parent="finalEscena/pantallaNegra" unique_id=659548598]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Fin del Prólogo"
+horizontal_alignment = 1
+vertical_alignment = 1
