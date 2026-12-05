@@ -51,3 +51,11 @@ func actualizar_animacion(direccion: Vector2) -> void:
 			animacion.play("Movimiento Abajo")
 		else:
 			animacion.play("Movimiento Arriba")
+
+
+func _on_puerta_casa_azul_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_puerta_casa_azul_body_exited(body: Node2D) -> void:
+	pass # Replace with function body.

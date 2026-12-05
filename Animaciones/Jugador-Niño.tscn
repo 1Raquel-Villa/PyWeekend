@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bo560cad5ba7s"]
 
-[ext_resource type="Texture2D" uid="uid://b48gfte5mjh1h" path="res://Personajes/Juego-Ninuo.png" id="1_ltjyh"]
-[ext_resource type="Script" uid="uid://cicf3fd5mihdo" path="res://Animaciones/jugador_niño.gd" id="1_oagst"]
+[ext_resource type="Texture2D" uid="uid://b48gfte5mjh1h" path="res://Juego-Ninuo.png" id="1_ltjyh"]
+[ext_resource type="Script" uid="uid://bylfqdbkq3fs7" path="res://jugador_niño.gd" id="1_oagst"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
-size = Vector2(150, 182)
+size = Vector2(114, 66)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oagst"]
 atlas = ExtResource("1_ltjyh")
@@ -122,11 +122,13 @@ animations = [{
 script = ExtResource("1_oagst")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2111992192]
-position = Vector2(1, -95)
+position = Vector2(3, -37)
 shape = SubResource("RectangleShape2D_s7wsd")
 
 [node name="Movimiento_Ninuo" type="AnimatedSprite2D" parent="." unique_id=1962454313]
-position = Vector2(-4.5, -88)
+position = Vector2(17, -104)
 scale = Vector2(0.9166667, 0.9166666)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
-animation = &"De frente"
+animation = &"Movimiento Izquierda"
+frame = 2
+frame_progress = 0.67949593
