@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c1xwf7x4k4kql" path="res://Personajes/Juego-TundaPixel.png" id="1_sarwk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
-radius = 80.0
+radius = 65.0
 height = 220.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l2tul"]

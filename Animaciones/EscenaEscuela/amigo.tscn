@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bp6wrwluvpnan"]
+
+[ext_resource type="Script" uid="uid://5ke140x64884" path="res://Animaciones/EscenaEscuela/amigo.gd" id="1_qsrcu"]
+[ext_resource type="PackedScene" uid="uid://hjlagnlhnx5q" path="res://Animaciones/NPC-Amigo.tscn" id="2_qq3bx"]
+[ext_resource type="Texture2D" uid="uid://dqbsnqk1nlrka" path="res://personajes para dialogos/amigo1/82 sin título_20261203092918.png" id="2_t4ag3"]
+[ext_resource type="Texture2D" uid="uid://cwufngofc8u3" path="res://personajes para dialogos/niño/79 sin título_20261202234922.png" id="3_k43tb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(63, 28)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p5viw"]
+radius = 67.11929
+
+[node name="Amigo" type="CharacterBody2D" unique_id=361027000]
+motion_mode = 1
+script = ExtResource("1_qsrcu")
+retrato_amigo = ExtResource("2_t4ag3")
+retrato_ninuo = ExtResource("3_k43tb")
+
+[node name="NPC-Amigo" parent="." unique_id=997118775 instance=ExtResource("2_qq3bx")]
+position = Vector2(9, 6)
+scale = Vector2(0.6, 0.6)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="NPC-Amigo" unique_id=1983590403]
+position = Vector2(-3.333334, 73.33333)
+scale = Vector2(1.6666666, 1.6666666)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="interaccion" type="Area2D" parent="." unique_id=721800131]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaccion" unique_id=707673625]
+position = Vector2(11, 4)
+shape = SubResource("CircleShape2D_p5viw")
+
+[node name="mensaje" type="Label" parent="." unique_id=1495391070]
+offset_left = -68.0
+offset_top = -74.0
+offset_right = 82.0
+offset_bottom = -44.0
+text = "[V] Hablar"
+horizontal_alignment = 1

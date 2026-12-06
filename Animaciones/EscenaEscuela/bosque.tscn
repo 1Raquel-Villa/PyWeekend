@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://bqiaiqd6eev30"]
+
+[ext_resource type="Texture2D" uid="uid://cxocfnhl28x4i" path="res://Escenas/Juego-Bosque.jpeg" id="1_doa2b"]
+[ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="2_dqvu0"]
+[ext_resource type="Script" uid="uid://cxopyjw8iihj1" path="res://Animaciones/EscenaEscuela/dialogos.gd" id="3_2t5lx"]
+[ext_resource type="PackedScene" uid="uid://bp6wrwluvpnan" path="res://Animaciones/EscenaEscuela/amigo.tscn" id="4_mypcp"]
+[ext_resource type="Script" uid="uid://dohdjdjae7aqc" path="res://Animaciones/EscenaEscuela/encuentro_tunda.gd" id="5_6atdr"]
+[ext_resource type="Texture2D" uid="uid://euebweomx1tm" path="res://personajes para dialogos/amigo1/82 asustado sin título_20261204164242.png" id="5_386ek"]
+[ext_resource type="PackedScene" uid="uid://dqht6rldgtfdv" path="res://Animaciones/NPC-Amiga.tscn" id="5_p4dlc"]
+[ext_resource type="Texture2D" uid="uid://crlm00l8cxf8e" path="res://personajes para dialogos/amiga 2/82 asustada sin título_20261204164137.png" id="6_b38p5"]
+[ext_resource type="PackedScene" uid="uid://cifph3w53kcso" path="res://Animaciones/NPC-TundaMadre.tscn" id="9_b38p5"]
+[ext_resource type="Texture2D" uid="uid://do6owun72b1us" path="res://personajes para dialogos/niño/79 sin título_20261202234927.png" id="9_necvl"]
+[ext_resource type="PackedScene" uid="uid://b18sv46146usv" path="res://Animaciones/NPC-Tunda.tscn" id="10_1ty0v"]
+[ext_resource type="Texture2D" uid="uid://ce13ncl45suqa" path="res://personajes para dialogos/niño/79 sin título_20261202234912.png" id="10_nmfh6"]
+[ext_resource type="Texture2D" uid="uid://crwse2bq5klvr" path="res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234827.png" id="11_ed8lp"]
+[ext_resource type="Texture2D" uid="uid://bej4ylqs6j8i6" path="res://personajes para dialogos/TundaReal (1).png" id="12_3xd27"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(1408, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(92.85718, 38.57141)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
+size = Vector2(220, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
+size = Vector2(81.66669, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cvp5"]
+size = Vector2(74.166626, 20)
+
+[node name="bosque" type="Node2D" unique_id=862808274]
+
+[node name="fondo" type="Sprite2D" parent="." unique_id=1765904430]
+scale = Vector2(1, 1.1041666)
+texture = ExtResource("1_doa2b")
+centered = false
+
+[node name="obstaculos" type="StaticBody2D" parent="." unique_id=243578904]
+
+[node name="bosque superior" type="CollisionPolygon2D" parent="obstaculos" unique_id=667674346]
+position = Vector2(-563, -304)
+polygon = PackedVector2Array(557, 650, 876, 667, 1215, 550, 1466, 577, 1738, 688, 1979, 684, 1975, 299, 560, 299)
+
+[node name="bosque izquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=2142746310]
+position = Vector2(-551, -298)
+polygon = PackedVector2Array(549, 643, 875, 658, 747, 780, 677, 903, 626, 1062, 546, 1063)
+
+[node name="bosque derecho" type="CollisionPolygon2D" parent="obstaculos" unique_id=1218895790]
+position = Vector2(-553, -300)
+polygon = PackedVector2Array(1734, 680, 1988, 666, 1971, 1056, 1896, 1058, 1888, 888, 1796, 880)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obstaculos" unique_id=202016412]
+position = Vector2(704, 798)
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="spawnJugador" type="Marker2D" parent="." unique_id=820132088]
+position = Vector2(704, 620)
+
+[node name="spawnJugador2" type="Marker2D" parent="." unique_id=249917348]
+position = Vector2(650, 690)
+
+[node name="spawnJugador3" type="Marker2D" parent="." unique_id=1343080120]
+position = Vector2(758, 690)
+
+[node name="Ninuo" parent="." unique_id=2109329900 instance=ExtResource("2_dqvu0")]
+position = Vector2(704, 620)
+scale = Vector2(0.5, 0.5)
+platform_wall_layers = 1
+
+[node name="Camera2D" type="Camera2D" parent="Ninuo" unique_id=532127960]
+
+[node name="dialogos" type="CanvasLayer" parent="." unique_id=572160891]
+script = ExtResource("3_2t5lx")
+amigos_siguiendo = true
+
+[node name="caja" type="Panel" parent="dialogos" unique_id=532828368]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -170.0
+offset_right = -30.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="nombre" type="Label" parent="dialogos/caja" unique_id=570042418]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1072.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 24
+text = "Amigo1"
+
+[node name="texto" type="Label" parent="dialogos/caja" unique_id=149893360]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 1072.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 22
+text = "hola amigo2"
+autowrap_mode = 3
+
+[node name="continuar" type="Label" parent="dialogos/caja" unique_id=1072568665]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 220.0
+offset_bottom = 135.0
+text = "[E] Continuar"
+
+[node name="objetivos" type="Panel" parent="dialogos" unique_id=374655704]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 105.0
+
+[node name="titulo" type="Label" parent="dialogos/objetivos" unique_id=636199134]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 365.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 18
+text = "OBJETIVO ACTUAL"
+
+[node name="mision" type="Label" parent="dialogos/objetivos" unique_id=413298458]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 40.0
+offset_right = 365.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 20
+text = "Explora el bosque con tus amigos"
+
+[node name="Amigo2" parent="." unique_id=361027000 node_paths=PackedStringArray("objetivo") instance=ExtResource("4_mypcp")]
+position = Vector2(650, 690)
+scale = Vector2(0.7, 0.7)
+retrato_amigo = ExtResource("5_386ek")
+objetivo = NodePath("../Ninuo")
+
+[node name="Amigo3" parent="." unique_id=439687585 node_paths=PackedStringArray("objetivo") instance=ExtResource("4_mypcp")]
+position = Vector2(758, 690)
+retrato_amigo = ExtResource("6_b38p5")
+objetivo = NodePath("../Ninuo")
+
+[node name="NPC-Amigo" parent="Amigo3" index="0" unique_id=997118775]
+visible = false
+
+[node name="CollisionShape2D" parent="Amigo3/interaccion" parent_id_path=PackedInt32Array(439687585, 721800131) index="0" unique_id=707673625]
+position = Vector2(9, 9)
+scale = Vector2(0.65, 0.65)
+
+[node name="Amiga" parent="Amigo3" unique_id=1845115007 instance=ExtResource("5_p4dlc")]
+position = Vector2(9, 6)
+scale = Vector2(0.3, 0.3)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Amigo3/Amiga" unique_id=722146171]
+position = Vector2(5.7143555, 111.42863)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="encuentroTunda" type="Area2D" parent="." unique_id=1023643071 node_paths=PackedStringArray("madre", "tunda_real")]
+position = Vector2(704, 400)
+script = ExtResource("5_6atdr")
+madre = NodePath("../T_Madre")
+tunda_real = NodePath("../Tunda")
+retrato_ninuo_normal = ExtResource("9_necvl")
+retrato_ninuo_asustado = ExtResource("10_nmfh6")
+retrato_amigo = ExtResource("5_386ek")
+retrato_amiga = ExtResource("6_b38p5")
+retrato_madre_falsa = ExtResource("11_ed8lp")
+retrato_tunda_real = ExtResource("12_3xd27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroTunda" unique_id=1220938966]
+shape = SubResource("RectangleShape2D_p5viw")
+
+[node name="T_Madre" parent="." unique_id=549487446 instance=ExtResource("9_b38p5")]
+position = Vector2(851, 382)
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="T_Madre" unique_id=1069189408]
+position = Vector2(2.5, 91.66669)
+shape = SubResource("RectangleShape2D_s7rlf")
+
+[node name="Tunda" parent="." unique_id=2126369294 instance=ExtResource("10_1ty0v")]
+position = Vector2(850.00006, 382)
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Tunda" unique_id=1694558046]
+position = Vector2(1.25, 91.66669)
+shape = SubResource("RectangleShape2D_0cvp5")
+
+[node name="destinoMadre" type="Marker2D" parent="." unique_id=2063191994]
+position = Vector2(1030, 560)
+
+[node name="mensajeMadre" type="Label" parent="." unique_id=411563514]
+z_index = 5
+offset_right = 200.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 20
+text = "[E] Hablar"
+horizontal_alignment = 1
+
+[node name="salidaBosque" type="Marker2D" parent="." unique_id=786424501]
+position = Vector2(704, 700)
+
+[node name="avisoSalida" type="Label" parent="salidaBosque" unique_id=398625012]
+z_index = 5
+offset_left = -100.0
+offset_top = -45.0
+offset_right = 100.0
+offset_bottom = -15.0
+theme_override_font_sizes/font_size = 24
+text = "¡SALIDA!"
+horizontal_alignment = 1
+
+[node name="oscuridad" type="CanvasModulate" parent="." unique_id=1144906691]
+
+[node name="finalEscena" type="CanvasLayer" parent="." unique_id=1599031877]
+layer = 10
+
+[node name="pantallaNegra" type="ColorRect" parent="finalEscena" unique_id=1109381764]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_visual_only = false
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="textoFinal" type="Label" parent="finalEscena/pantallaNegra" unique_id=659548598]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Fin del Prólogo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[editable path="Amigo3"]

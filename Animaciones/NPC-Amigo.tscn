@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://d2vs3t3o6k0se" path="res://Personajes/Juego - Amigo.png" id="1_6a8g6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
-radius = 71.0
+radius = 58.0
 height = 218.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_trjxn"]
@@ -121,6 +121,7 @@ animations = [{
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=997118775]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1055340412]
+visible = false
 shape = SubResource("CapsuleShape2D_s7wsd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=575595288]
