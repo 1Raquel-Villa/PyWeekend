@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b48gfte5mjh1h" path="res://Personajes/Juego-Ninuo.png" id="1_ltjyh"]
 [ext_resource type="Script" uid="uid://4ft6gwxvvjhb" path="res://Animaciones/Jugador-Niño.gd" id="3_suoe6"]
+[ext_resource type="AudioStream" uid="uid://cwrv281iatvdk" path="res://sonidos/Pasos.mp3" id="3_xvyes"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(119, 149)
@@ -130,3 +131,6 @@ position = Vector2(-24.000002, -64)
 scale = Vector2(0.76190484, 0.7348485)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
 animation = &"De frente"
+
+[node name="SonidoPasos" type="AudioStreamPlayer2D" parent="." unique_id=1786385334]
+stream = ExtResource("3_xvyes")

@@ -1,5 +1,10 @@
 extends Area2D
 
+@export_group("Sonidos Bosque")
+@export var sonido_grito: AudioStream
+@export var musica_suspenso: AudioStream
+
+
 @onready var jugador = $"../Ninuo"
 @onready var dialogos = $"../dialogos"
 @onready var amigo2 = $"../Amigo2"
@@ -173,6 +178,21 @@ func revelar_tunda():
 		tunda_real.show()
 	else:
 		madre.modulate = Color(0.65, 0.35, 0.8)
+	# Detiene la música alegre y pone suspenso + gritos al revelarse La Tunda
+	if has_node("/root/MusicaAmbiente"):
+		get_node("/root/MusicaAmbiente").stop()
+	
+	if musica_suspenso != null:
+		var reproductor_suspenso := AudioStreamPlayer.new()
+		reproductor_suspenso.stream = musica_suspenso
+		add_child(reproductor_suspenso)
+		reproductor_suspenso.play()
+	
+	if sonido_grito != null:
+		var reproductor_grito := AudioStreamPlayer.new()
+		reproductor_grito.stream = sonido_grito
+		add_child(reproductor_grito)
+		reproductor_grito.play()
 
 	# Guarda la ubicación de los amigos y los oculta
 	punto_regreso = amigo2.global_position

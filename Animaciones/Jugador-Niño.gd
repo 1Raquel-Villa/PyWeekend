@@ -4,7 +4,7 @@ extends CharacterBody2D
 var puede_moverse: bool = true
 
 @onready var animacion: AnimatedSprite2D = find_child("AnimatedSprite2D", true, false)
-
+@onready var sonido_pasos: AudioStreamPlayer2D = find_child("SonidoPasos", true, false)
 func _ready() -> void:
 	if animacion == null:
 		for hijo in get_children():
@@ -28,7 +28,13 @@ func _physics_process(_delta: float) -> void:
 		direccion.y += 1
 	if Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_W):
 		direccion.y -= 1
-	
+	if sonido_pasos:
+		if direccion != Vector2.ZERO:
+			if not sonido_pasos.playing:
+				sonido_pasos.play()
+		else:
+			sonido_pasos.stop()
+			
 	direccion = direccion.normalized()
 	velocity = direccion * velocidad
 	move_and_slide()

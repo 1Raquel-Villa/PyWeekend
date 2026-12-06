@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://dqht6rldgtfdv" path="res://Animaciones/NPC-Amiga.tscn" id="5_p4dlc"]
 [ext_resource type="Texture2D" uid="uid://crlm00l8cxf8e" path="res://personajes para dialogos/amiga 2/82 asustada sin título_20261204164137.png" id="6_b38p5"]
 [ext_resource type="PackedScene" uid="uid://cifph3w53kcso" path="res://Animaciones/NPC-TundaMadre.tscn" id="9_b38p5"]
+[ext_resource type="AudioStream" uid="uid://bl1rdw06cu10v" path="res://sonidos/GritoNiños.mp3" id="9_ed8lp"]
 [ext_resource type="Texture2D" uid="uid://do6owun72b1us" path="res://personajes para dialogos/niño/79 sin título_20261202234927.png" id="9_necvl"]
 [ext_resource type="PackedScene" uid="uid://b18sv46146usv" path="res://Animaciones/NPC-Tunda.tscn" id="10_1ty0v"]
+[ext_resource type="AudioStream" uid="uid://becfc8syttpr7" path="res://sonidos/Suspenso.mp3" id="10_3xd27"]
 [ext_resource type="Texture2D" uid="uid://ce13ncl45suqa" path="res://personajes para dialogos/niño/79 sin título_20261202234912.png" id="10_nmfh6"]
 [ext_resource type="Texture2D" uid="uid://crwse2bq5klvr" path="res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234827.png" id="11_ed8lp"]
 [ext_resource type="Texture2D" uid="uid://bej4ylqs6j8i6" path="res://personajes para dialogos/TundaReal (1).png" id="12_3xd27"]
@@ -70,6 +72,10 @@ scale = Vector2(0.5, 0.5)
 platform_wall_layers = 1
 
 [node name="Camera2D" type="Camera2D" parent="Ninuo" unique_id=532127960]
+limit_left = 0
+limit_top = 0
+limit_right = 11152
+limit_bottom = 850
 
 [node name="dialogos" type="CanvasLayer" parent="." unique_id=572160891]
 script = ExtResource("3_2t5lx")
@@ -168,6 +174,8 @@ shape = SubResource("RectangleShape2D_s7wsd")
 [node name="encuentroTunda" type="Area2D" parent="." unique_id=1023643071 node_paths=PackedStringArray("madre", "tunda_real")]
 position = Vector2(704, 400)
 script = ExtResource("5_6atdr")
+sonido_grito = ExtResource("9_ed8lp")
+musica_suspenso = ExtResource("10_3xd27")
 madre = NodePath("../T_Madre")
 tunda_real = NodePath("../Tunda")
 retrato_ninuo_normal = ExtResource("9_necvl")
