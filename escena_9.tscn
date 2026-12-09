@@ -1,0 +1,1111 @@
+[gd_scene format=3 uid="uid://dc4k2kpj1gajf"]
+
+[ext_resource type="Texture2D" uid="uid://djwdtl454e512" path="res://personajes para dialogos/papa/80 sin título_20261202235012.png" id="1_5v22m"]
+[ext_resource type="Texture2D" uid="uid://d14bh2ftdusm4" path="res://Escenas/Bosque nocturno con senderos misteriosos.png" id="1_w7t1e"]
+[ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="2_5i1fm"]
+[ext_resource type="Texture2D" uid="uid://ce13ncl45suqa" path="res://personajes para dialogos/niño/79 sin título_20261202234912.png" id="2_h4kqt"]
+[ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="3_ayiv4"]
+[ext_resource type="PackedScene" uid="uid://b18sv46146usv" path="res://Animaciones/NPC-Tunda.tscn" id="4_qklds"]
+[ext_resource type="Texture2D" uid="uid://c0jpug7w05vl2" path="res://Personajes/Juego - Mama.png" id="7_h4kqt"]
+
+[sub_resource type="GDScript" id="GDScript_ljobv"]
+resource_name = "res://Escena9/Scripts/escena9_control.gd"
+script/source = "extends Node2D
+
+@onready var padre: CharacterBody2D = $Padre
+@onready var jose: CharacterBody2D = $Jose
+@onready var tunda: CharacterBody2D = $Tunda
+@onready var encuentro: Area2D = $encuentroTunda
+@onready var agente_tunda: NavigationAgent2D = $Tunda/NavigationAgent2D
+@onready var sprite_tunda: AnimatedSprite2D = $Tunda/AnimatedSprite2D
+@onready var escondites: Array[Area2D] = [
+	$escondite1,
+	$escondite2,
+	$escondite3
+]
+@export var retrato_padre: Texture2D
+@export var retrato_jose: Texture2D
+@onready var zona_final: Area2D = $encuentroFinal
+@onready var caida_jose: Marker2D = $caidaJose
+@onready var vision_madre: Sprite2D = $VisionMadre
+@onready var objetivo: Label = $interfazObjetivos/objetivo
+
+var final_iniciado: bool = false
+var final_preparado: bool = false
+var escondites_visitados: Array[Area2D] = []
+var conversaciones: int = 0
+var dialogando: bool = false
+var escondido: bool = false
+var escondite_actual: Area2D = null
+var persecucion_activa: bool = false
+var velocidad_tunda: float = 90.0
+var tiempo_ruta: float = 0.0
+var encuentro_iniciado: bool = false
+var cargando_jose: bool = false
+
+var recorrido: Array[Vector2] = []
+var velocidad_jose: float = 130.0
+var distancia_seguimiento: float = 50.0
+var longitud_recorrido: float = 0.0
+var punto_control: Vector2 = Vector2.ZERO
+var reintentando: bool = false
+var tiempo_proteccion: float = 0.0
+var distancia_captura: float = 45.0
+
+func _ready():
+	jose.set_physics_process(false)
+	tunda.hide()
+
+	var forma = CircleShape2D.new()
+	forma.radius = 40.0
+	tunda.get_node(\"CollisionShape2D\").shape = forma
+
+	tunda.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	tunda.collision_layer = 0
+	tunda.collision_mask = 1
+
+	encuentro.body_entered.connect(iniciar_encuentro)
+
+	recorrido.append(jose.global_position)
+	recorrido.append(padre.global_position)
+
+	longitud_recorrido = jose.global_position.distance_to(
+		padre.global_position
+	)
+
+func _physics_process(delta):
+	actualizar_objetivo()
+
+	if final_preparado or reintentando:
+		return
+
+	tiempo_proteccion = maxf(
+		0.0, tiempo_proteccion - delta
+	)
+
+	if cargando_jose:
+		actualizar_jose_cargado()
+	else:
+		seguir_padre(delta)
+
+	if persecucion_activa:
+		perseguir_padre(delta)
+
+	actualizar_mensajes_escondites()
+	comprobar_encuentro_final()
+	comprobar_captura()
+
+func seguir_padre(delta):
+	var posicion_anterior = jose.global_position
+	var posicion_padre = padre.global_position
+
+	var distancia_nueva = recorrido.back().distance_to(
+		posicion_padre
+	)
+
+	if distancia_nueva > 0.01:
+		recorrido.append(posicion_padre)
+		longitud_recorrido += distancia_nueva
+
+	var movimiento_restante = minf(
+		velocidad_jose * delta,
+		maxf(0.0, longitud_recorrido - distancia_seguimiento)
+	)
+
+	while movimiento_restante > 0.01 and recorrido.size() > 1:
+		var destino = recorrido[1]
+		var distancia = jose.global_position.distance_to(destino)
+
+		if distancia < 0.001:
+			recorrido.pop_front()
+			continue
+
+		var avance = minf(movimiento_restante, distancia)
+
+		jose.global_position = jose.global_position.move_toward(
+			destino, avance
+		)
+
+		movimiento_restante -= avance
+		longitud_recorrido -= avance
+		recorrido[0] = jose.global_position
+
+		if jose.global_position.distance_to(destino) < 0.001:
+			recorrido.pop_front()
+
+	var desplazamiento = jose.global_position - posicion_anterior
+
+	if desplazamiento.length() > 0.01:
+		jose.actualizar_animacion(desplazamiento.normalized())
+	else:
+		if jose.animacion:
+			jose.animacion.pause()
+			
+func iniciar_encuentro(body: Node2D):
+	if body != padre or encuentro_iniciado:
+		return
+
+	encuentro_iniciado = true
+	guardar_punto_control()
+	tunda.show()
+	encuentro.set_deferred(\"monitoring\", false)
+
+	padre.set_physics_process(false)
+	padre.velocity = Vector2.ZERO
+	padre.play_anim(0)
+
+	await get_tree().create_timer(0.7).timeout
+
+	cargar_jose()
+
+	padre.set_physics_process(true)
+	tunda.process_mode = Node.PROCESS_MODE_INHERIT
+	agente_tunda.target_position = padre.global_position
+	persecucion_activa = true
+	encuentro_iniciado = true
+	tunda.show()
+
+	encuentro.set_deferred(\"monitoring\", false)
+
+func cargar_jose():
+	cargando_jose = true
+	recorrido.clear()
+	longitud_recorrido = 0.0
+
+	jose.actualizar_animacion(Vector2.ZERO)
+	jose.animacion.pause()
+
+	jose.reparent(padre, true)
+
+	actualizar_jose_cargado()
+
+
+func actualizar_jose_cargado():
+	match padre.current_dir:
+		\"right\":
+			jose.position = Vector2(52, 8)
+		\"left\":
+			jose.position = Vector2(-52, 8)
+		\"up\":
+			jose.position = Vector2(36, -28)
+		_:
+			jose.position = Vector2(40, 8)
+
+func perseguir_padre(delta):
+	if NavigationServer2D.map_get_iteration_id(
+		agente_tunda.get_navigation_map()
+	) == 0:
+		return
+
+	tiempo_ruta += delta
+
+	if tiempo_ruta >= 0.25:
+		tiempo_ruta = 0.0
+
+		if agente_tunda.target_position.distance_to(
+			padre.global_position
+		) > 10.0:
+			agente_tunda.target_position = padre.global_position
+
+	if agente_tunda.is_navigation_finished():
+		tunda.velocity = Vector2.ZERO
+		sprite_tunda.pause()
+		return
+
+	var destino = agente_tunda.get_next_path_position()
+	var direccion = tunda.global_position.direction_to(destino)
+
+	tunda.velocity = direccion * velocidad_tunda
+	tunda.move_and_slide()
+
+	animar_tunda(tunda.get_real_velocity())
+
+
+func animar_tunda(direccion: Vector2):
+	if direccion.length() < 1.0:
+		sprite_tunda.pause()
+		return
+
+	if abs(direccion.x) > abs(direccion.y):
+		if direccion.x > 0:
+			sprite_tunda.play(\"Tunda-Derecha\")
+		else:
+			sprite_tunda.play(\"Tunda-Izquierda\")
+	else:
+		if direccion.y > 0:
+			sprite_tunda.play(\"Tunda-Abajo\")
+		else:
+			sprite_tunda.play(\"Tunda-Arriba\")
+
+func actualizar_mensajes_escondites():
+	for zona in escondites:
+		var mensaje = zona.get_node(\"Label\")
+
+		if escondido and zona == escondite_actual:
+			mensaje.text = \"[E] Salir\"
+			mensaje.show()
+
+		elif persecucion_activa and zona.overlaps_body(padre):
+			mensaje.text = \"[E] Esconderse\"
+			mensaje.show()
+
+		else:
+			mensaje.hide()
+
+
+func _unhandled_input(event):
+	if dialogando or final_iniciado:
+		return
+
+	if event.is_action_pressed(\"interactuar\"):
+
+		if escondido:
+			salir_escondite()
+			get_viewport().set_input_as_handled()
+			return
+
+		if persecucion_activa:
+			for zona in escondites:
+				if zona.overlaps_body(padre):
+					entrar_escondite(zona)
+					get_viewport().set_input_as_handled()
+					return
+
+
+func entrar_escondite(zona: Area2D):
+	escondido = true
+	escondite_actual = zona
+	persecucion_activa = false
+
+	padre.set_physics_process(false)
+	padre.velocity = Vector2.ZERO
+	padre.hide()
+
+	tunda.velocity = Vector2.ZERO
+	sprite_tunda.pause()
+
+	if zona not in escondites_visitados:
+		escondites_visitados.append(zona)
+		conversaciones += 1
+		iniciar_conversacion()
+
+	actualizar_mensajes_escondites()
+
+func salir_escondite():
+	escondido = false
+	escondite_actual = null
+
+	padre.show()
+	padre.set_physics_process(true)
+
+	match conversaciones:
+		1:
+			velocidad_tunda = 95.0
+		2:
+			velocidad_tunda = 100.0
+		3:
+			velocidad_tunda = 110.0
+
+	guardar_punto_control()
+
+	if tunda.global_position.distance_to(
+		padre.global_position
+	) < 160.0:
+		alejar_tunda()
+
+	agente_tunda.target_position = padre.global_position
+	persecucion_activa = true
+
+	actualizar_mensajes_escondites()
+	
+func iniciar_conversacion():
+	dialogando = true
+
+	var lineas: Array = []
+
+	match conversaciones:
+		1:
+			lineas = [
+				linea_jose(\"¿Papá...? ¿Dónde estamos?\"),
+				linea_padre(\"Tranquilo, hijo. Estoy aquí.\"),
+				linea_jose(\"Tengo miedo... Vi a mamá.\"),
+				linea_padre(\"Escúchame. No era ella. Tenemos que salir de aquí.\")
+			]
+
+		2:
+			lineas = [
+				linea_jose(\"Papá... extraño mucho a mamá.\"),
+				linea_padre(\"Yo también, José. Todos los días.\"),
+				linea_jose(\"Desde que se fue, casi no hablamos.\"),
+				linea_padre(\"Lo sé... He estado tan perdido que olvidé que tú también estabas sufriendo.\")
+			]
+
+		3:
+			lineas = [
+				linea_padre(\"Perdóname, hijo. No he sido el padre que necesitabas.\"),
+				linea_jose(\"Solo quiero que estés conmigo.\"),
+				linea_padre(\"Te prometo que no volveré a dejarte solo.\"),
+				linea_jose(\"Te quiero, papá.\"),
+				linea_padre(\"Y yo a ti, hijo. Saldremos juntos de aquí.\")
+			]
+
+	SistemaDe_dialogo.iniciar_dialogo(lineas)
+
+	await SistemaDe_dialogo.dialogo_terminado
+
+	dialogando = false
+	actualizar_mensajes_escondites()
+
+
+func linea_padre(texto: String) -> Dictionary:
+	return {
+		\"nombre\": \"Papá\",
+		\"texto\": texto,
+		\"lado\": \"der\",
+		\"retrato\": retrato_padre
+	}
+
+
+func linea_jose(texto: String) -> Dictionary:
+	return {
+		\"nombre\": \"José\",
+		\"texto\": texto,
+		\"lado\": \"izq\",
+		\"retrato\": retrato_jose
+	}
+
+func comprobar_encuentro_final():
+	if final_preparado:
+		return
+
+	if final_iniciado:
+		if tunda.global_position.distance_to(
+			padre.global_position
+		) <= 65.0:
+			preparar_ataque_final()
+		return
+
+	if conversaciones < 3:
+		return
+
+	if escondido or dialogando:
+		return
+
+	if zona_final.overlaps_body(padre):
+		iniciar_encuentro_final()
+
+
+func iniciar_encuentro_final():
+	final_iniciado = true
+
+	padre.set_physics_process(false)
+	padre.velocity = Vector2.ZERO
+	padre.play_anim(0)
+
+	agente_tunda.target_position = padre.global_position
+	persecucion_activa = true
+
+
+func preparar_ataque_final():
+	final_preparado = true
+	persecucion_activa = false
+
+	tunda.velocity = Vector2.ZERO
+	sprite_tunda.pause()
+
+	await get_tree().create_timer(0.8).timeout
+
+	cinematica_ataque()
+	
+func cinematica_ataque():
+	cargando_jose = false
+
+	jose.reparent(self, true)
+	jose.set_physics_process(false)
+	jose.animacion.pause()
+	jose.z_index = 1
+
+	# La Tunda lanza a Jose
+	var lanzamiento = create_tween()
+	lanzamiento.set_parallel(true)
+
+	lanzamiento.tween_property(
+		jose, \"global_position\",
+		caida_jose.global_position, 0.5
+	)
+
+	lanzamiento.tween_property(
+		jose, \"rotation_degrees\", 90.0, 0.5
+	)
+
+	await lanzamiento.finished
+
+	jose.z_index = 0
+
+	await get_tree().create_timer(0.8).timeout
+
+	# La Tunda se aproxima al padre
+	var direccion = tunda.global_position.direction_to(
+		padre.global_position
+	)
+
+	var acercamiento = create_tween()
+
+	acercamiento.tween_property(
+		tunda, \"global_position\",
+		padre.global_position - direccion * 25.0,
+		0.4
+	)
+
+	await acercamiento.finished
+
+	# El padre forcejea y se aparta
+	for i in range(2):
+		var forcejeo = create_tween()
+
+		forcejeo.tween_property(
+			padre, \"position\",
+			padre.position + direccion * 12.0,
+			0.15
+		)
+
+		forcejeo.tween_property(
+			tunda, \"position\",
+			tunda.position + direccion * 10.0,
+			0.2
+		)
+
+		await forcejeo.finished
+
+	# El padre corre hacia Jose
+	var direccion_jose = padre.global_position.direction_to(
+		jose.global_position
+	)
+
+	if abs(direccion_jose.x) > abs(direccion_jose.y):
+		if direccion_jose.x > 0:
+			padre.current_dir = \"right\"
+		else:
+			padre.current_dir = \"left\"
+	else:
+		if direccion_jose.y > 0:
+			padre.current_dir = \"down\"
+		else:
+			padre.current_dir = \"up\"
+
+	padre.play_anim(1)
+
+	var rescate = create_tween()
+
+	rescate.tween_property(
+		padre, \"global_position\",
+		jose.global_position - direccion_jose * 30.0,
+		0.8
+	)
+
+	await rescate.finished
+
+	padre.get_node(\"AnimatedSprite2D\").pause()
+
+	print(\"Primera parte de la cinematica terminada\")
+	cierre_cinematica()
+	
+func cierre_cinematica():
+	var sprite_padre = padre.get_node(\"AnimatedSprite2D\")
+
+	await get_tree().create_timer(0.6).timeout
+
+	# La Tunda alcanza al padre
+	var direccion = tunda.global_position.direction_to(
+		padre.global_position
+	)
+
+	var ataque = create_tween()
+
+	ataque.tween_property(
+		tunda, \"global_position\",
+		padre.global_position - direccion * 30.0,
+		0.4
+	)
+
+	await ataque.finished
+
+	# El padre recibe el golpe
+	sprite_padre.modulate = Color(1.0, 0.4, 0.4)
+
+	var golpe = create_tween()
+	golpe.tween_property(
+		sprite_padre, \"rotation_degrees\", 35.0, 0.2
+	)
+
+	await golpe.finished
+
+	sprite_padre.modulate = Color.WHITE
+
+	await get_tree().create_timer(1.2).timeout
+
+	# Aparece la vision de la esposa
+	vision_madre.global_position = (
+		jose.global_position + Vector2(-55, -55)
+	)
+
+	vision_madre.modulate.a = 0.0
+	vision_madre.show()
+
+	var aparicion = create_tween()
+	aparicion.tween_property(
+		vision_madre, \"modulate:a\", 0.85, 1.5
+	)
+
+	await aparicion.finished
+
+	await get_tree().create_timer(2.0).timeout
+
+	SistemaDe_dialogo.iniciar_dialogo([
+		{
+			\"nombre\": \"Mamá\",
+			\"texto\": \"Todavía puedes protegerlo. No te rindas.\",
+			\"lado\": \"ninguno\"
+		}
+	])
+
+	await SistemaDe_dialogo.dialogo_terminado
+
+	# Desaparece la vision
+	var desaparicion = create_tween()
+
+	desaparicion.tween_property(
+		vision_madre, \"modulate:a\", 0.0, 1.5
+	)
+
+	await desaparicion.finished
+	vision_madre.hide()
+
+	# El padre recupera la conciencia
+	sprite_padre.rotation_degrees = 0.0
+
+	# Se acerca a Jose para abrazarlo
+	var abrazo = create_tween()
+
+	abrazo.tween_property(
+		padre, \"global_position\",
+		jose.global_position + Vector2(-15, 5),
+		0.8
+	)
+
+	await abrazo.finished
+
+	SistemaDe_dialogo.iniciar_dialogo([
+		linea_padre(\"Estoy aquí, hijo...\"),
+		linea_padre(\"No voy a dejarte solo.\")
+	])
+
+	await SistemaDe_dialogo.dialogo_terminado
+
+	# El padre pierde el conocimiento
+	var desmayo = create_tween()
+
+	desmayo.tween_property(
+		sprite_padre, \"rotation_degrees\", 75.0, 0.8
+	)
+
+	await desmayo.finished
+
+	await get_tree().create_timer(1.0).timeout
+
+	fundido_final()
+
+func fundido_final():
+	var capa = CanvasLayer.new()
+	capa.layer = 50
+	add_child(capa)
+
+	var pantalla = ColorRect.new()
+	pantalla.color = Color(0, 0, 0, 0)
+	pantalla.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	capa.add_child(pantalla)
+
+	pantalla.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	var fundido = create_tween()
+
+	fundido.tween_property(
+		pantalla, \"color:a\", 1.0, 3.0
+	)
+
+	await fundido.finished
+
+	print(\"Escena 9 finalizada\")
+
+func puede_examinar() -> bool:
+	return (
+		not encuentro_iniciado
+		and not dialogando
+		and not final_iniciado
+		and not SistemaDe_dialogo.activo
+	)
+
+
+func examinar_objeto(titulo: String, descripcion: String):
+	if not puede_examinar():
+		return
+
+	dialogando = true
+
+	padre.set_physics_process(false)
+	padre.velocity = Vector2.ZERO
+	padre.play_anim(0)
+
+	SistemaDe_dialogo.iniciar_dialogo([
+		{
+			\"nombre\": titulo,
+			\"texto\": descripcion,
+			\"lado\": \"ninguno\"
+		}
+	])
+
+	await SistemaDe_dialogo.dialogo_terminado
+
+	dialogando = false
+	padre.set_physics_process(true)
+
+func guardar_punto_control():
+	punto_control = padre.global_position
+	tiempo_proteccion = 2.0
+
+
+func comprobar_captura():
+	if not persecucion_activa:
+		return
+
+	if escondido or dialogando or final_iniciado:
+		return
+
+	if reintentando or tiempo_proteccion > 0.0:
+		return
+
+	var distancia = tunda.global_position.distance_to(
+		padre.global_position
+	)
+
+	if distancia <= distancia_captura:
+		capturar_jugador()
+
+
+func capturar_jugador():
+	reintentando = true
+	persecucion_activa = false
+	dialogando = true
+
+	padre.set_physics_process(false)
+	padre.velocity = Vector2.ZERO
+	padre.play_anim(0)
+
+	tunda.velocity = Vector2.ZERO
+	sprite_tunda.pause()
+
+	actualizar_mensajes_escondites()
+
+	SistemaDe_dialogo.iniciar_dialogo([
+		{
+			\"nombre\": \"La Tunda te ha encontrado\",
+			\"texto\": \"No puedes rendirte ahora. José te necesita. Inténtalo nuevamente.\",
+			\"lado\": \"ninguno\"
+		}
+	])
+
+	await SistemaDe_dialogo.dialogo_terminado
+
+	padre.global_position = punto_control
+	actualizar_jose_cargado()
+
+	alejar_tunda()
+
+	agente_tunda.target_position = padre.global_position
+	tiempo_ruta = 0.0
+	tiempo_proteccion = 2.0
+
+	dialogando = false
+	reintentando = false
+	persecucion_activa = true
+
+	padre.set_physics_process(true)
+
+
+func alejar_tunda():
+	var posiciones: Array[Vector2] = [
+		Vector2(230, 740),
+		Vector2(780, 625),
+		Vector2(1360, 650)
+	]
+
+	var mejor_posicion = posiciones[0]
+	var mayor_distancia: float = 0.0
+
+	for posicion in posiciones:
+		var distancia = posicion.distance_to(
+			padre.global_position
+		)
+
+		if distancia > mayor_distancia:
+			mayor_distancia = distancia
+			mejor_posicion = posicion
+
+	tunda.global_position = NavigationServer2D.map_get_closest_point(
+		agente_tunda.get_navigation_map(),
+		mejor_posicion
+	)
+
+	tunda.velocity = Vector2.ZERO
+	
+func actualizar_objetivo():
+	if final_iniciado or dialogando or reintentando:
+		objetivo.hide()
+		return
+
+	objetivo.show()
+
+	if not encuentro_iniciado:
+		objetivo.text = \"OBJETIVO ACTUAL\\nExplora el bosque y encuentra una salida.\"
+		return
+
+	if escondido:
+		objetivo.text = \"OBJETIVO ACTUAL\\nPresiona E para salir del escondite.\"
+		return
+
+	match conversaciones:
+		0:
+			objetivo.text = \"OBJETIVO ACTUAL\\n¡Huye! Busca un arbusto iluminado.\"
+		1:
+			objetivo.text = \"OBJETIVO ACTUAL\\nEncuentra otro escondite.\"
+		2:
+			objetivo.text = \"OBJETIVO ACTUAL\\nBusca el último escondite.\"
+		3:
+			objetivo.text = \"OBJETIVO ACTUAL\\nCorre hacia el árbol de las cintas rojas.\"
+			
+"
+
+[sub_resource type="GDScript" id="GDScript_uj04i"]
+resource_name = "res://Escena9/Scripts/profundidad_visual.gd"
+script/source = "extends Polygon2D
+
+@onready var fondo: Sprite2D = $\"../../fondo\"
+
+func _ready():
+	texture = fondo.texture
+	color = Color.WHITE
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+	var coordenadas_uv = PackedVector2Array()
+
+	for punto in polygon:
+		var posicion_global = to_global(punto)
+		var posicion_textura = fondo.to_local(posicion_global)
+		coordenadas_uv.append(posicion_textura)
+
+	uv = coordenadas_uv
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(100, 90)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_uj04i"]
+vertices = PackedVector2Array(1184.5313, 224.39844, 1176.8828, 225.0625, 1331.2109, 150.92188, 1246.6016, 193.85156, 1319.7031, 162.09375, 1114.2422, 297.7422, 1146.1719, 388.1797, 1078.6328, 407.09375, 744.8203, 385.15625, 1064.9766, 304.46094, 1045.1563, 208.63281, 1143, 228.00781, 1097.1875, 232, 1000.3125, 232, 906.47656, 181.46875, 1437.8125, 144.84375, 1425.1875, 141.67969, 1500.1875, 138.78125, 949.1172, 251.57031, 889.10156, 240.15625, 809.85156, 205.39063, 307.28125, 415.7578, 392.28125, 390.84375, 365.60938, 415.7422, 1223.1875, 411.1172, 1343.1094, 339.84375, 1401.5703, 477.47656, 1195.2578, 458.60156, 585.0469, 741.7422, 463.6797, 729.85156, 502.02344, 682.3203, 1492.4531, 549.96875, 1586.4609, 677.7422, 1562.0234, 727.9922, 1311.4531, 753.4219, 681.7031, 747.22656, 728.1094, 192.27344, 783.5, 257.96875, 594.9219, 255, 636.3203, 208.24219, 365.8828, 338.39844, 289.5703, 348.40625, 195.13281, 210.82813, 188.25, 199.1875, 205.49219, 196.36719, 396.03906, 259.64844, 416.9922, 319.5, 509.82813, 190.32031, 298.95313, 158, 375.46875, 158, 454.6797, 161.77344, 406.09375, 377.96094, 394.0703, 389.15625, 886.3203, 301.46094, 952.34375, 303.0625, 1074.0469, 431.53906, 740.84375, 436.90625, 238.71875, 498.0703, 359.85938, 496.27344, 240.1875, 558.59375, 1388.8672, 211.25, 1509.1016, 284.84375, 1287.5313, 254.53125, 1200.7188, 288, 1164.9063, 288, 1035.6563, 294.35156, 814.2969, 321.10156, 190.0625, 727.3281, 140.82813, 713.3906, 147.10156, 659.77344, 444.57813, 517.77344, 492.9375, 660.3906, 1122.4766, 467.85938, 655.77344, 467.8672, 685.5625, 450.71875, 606.65625, 511.78125, 148.63281, 448.03125, 93.88281, 409.9375, 133.92188, 317.92188, 233.59375, 366.60156, 234.42969, 396.52344, 695.90625, 350.9297, 602.9297, 313.0078, 598.7969, 397.27344, 534.77344, 416.3125, 498.32813, 394.27344, 450.10938, 372.46094, 442.8672, 762.3906, 373.2422, 784.27344, 191.97656, 741.52344, 308.8672, 724.21094, 388.29688, 731.0078, 499.8672, 522.97656, 286.72656, 664.7031, 881.2969, 781.96094, 809.3672, 802.78125, 1368.7031, 778.8672, 512.39844, 776.10156, 1246.5313, 793.71094, 1180.5078, 815.10156, 1099.5938, 817.8281, 1035.0391, 784.0703, 621.1328, 492.47656, 555.15625, 524.0469, 414.28125, 651.90625, 336.89844, 658.10156, 278.07813, 686.5703)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 4, 3), PackedInt32Array(5, 6, 7, 8, 9), PackedInt32Array(10, 11, 12, 13, 14), PackedInt32Array(15, 16, 17), PackedInt32Array(14, 13, 18, 19, 20), PackedInt32Array(21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 26, 31, 32, 33, 34, 35), PackedInt32Array(36, 20, 19, 37, 38, 39), PackedInt32Array(40, 41, 42, 43, 44, 45, 46), PackedInt32Array(47, 39, 38, 45), PackedInt32Array(48, 49, 50, 47, 45, 44), PackedInt32Array(51, 52, 40, 46), PackedInt32Array(53, 19, 18, 54), PackedInt32Array(8, 7, 55, 56), PackedInt32Array(57, 21, 23, 58, 59), PackedInt32Array(60, 15, 17, 61, 25), PackedInt32Array(62, 60, 25, 24), PackedInt32Array(63, 62, 24, 6), PackedInt32Array(64, 63, 6, 5), PackedInt32Array(65, 9, 8, 54), PackedInt32Array(53, 54, 8, 66), PackedInt32Array(67, 68, 69, 59, 58, 70), PackedInt32Array(27, 26, 30, 71, 72), PackedInt32Array(73, 74, 56, 55, 72, 71, 75), PackedInt32Array(76, 77, 78, 79, 80), PackedInt32Array(66, 8, 81), PackedInt32Array(82, 66, 81), PackedInt32Array(46, 82, 81, 83, 84, 85), PackedInt32Array(46, 85, 86), PackedInt32Array(46, 86, 51), PackedInt32Array(87, 88, 89, 67, 90, 91), PackedInt32Array(78, 42, 41, 79), PackedInt32Array(57, 76, 80, 21), PackedInt32Array(67, 70, 92, 93), PackedInt32Array(94, 95, 35), PackedInt32Array(33, 96, 34), PackedInt32Array(29, 28, 97, 87, 91), PackedInt32Array(98, 99, 100, 101, 34), PackedInt32Array(75, 102, 73), PackedInt32Array(103, 75, 71), PackedInt32Array(92, 103, 71, 104), PackedInt32Array(92, 104, 105), PackedInt32Array(92, 105, 93), PackedInt32Array(67, 93, 106), PackedInt32Array(67, 106, 90), PackedInt32Array(35, 34, 101, 94)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-24, -22, 1678, -26, 1685, 933, -10, 938)])
+parsed_geometry_type = 1
+parsed_collision_mask = 4294901761
+source_geometry_mode = 1
+source_geometry_group_name = &"obstaculos_escena9"
+agent_radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uj04i"]
+radius = 85.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
+size = Vector2(160, 130)
+
+[sub_resource type="GDScript" id="GDScript_jc63w"]
+resource_name = "res://Escena9/Scripts/objeto_examinable.gd"
+script/source = "extends Area2D
+
+@export var titulo: String = \"Objeto\"
+@export_multiline var descripcion: String = \"\"
+
+@onready var mensaje: Label = $Label
+@onready var padre: CharacterBody2D = $\"../Padre\"
+
+var control
+
+func _ready():
+	control = get_parent()
+	mensaje.hide()
+
+
+func _process(_delta):
+	mensaje.visible = (
+		control.puede_examinar()
+		and overlaps_body(padre)
+	)
+
+
+func _unhandled_input(event):
+	if not mensaje.visible:
+		return
+
+	if event.is_action_pressed(\"interactuar\"):
+		get_viewport().set_input_as_handled()
+		control.examinar_objeto(titulo, descripcion)
+		
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p5viw"]
+radius = 55.0
+
+[node name="Escena9" type="Node2D" unique_id=570851045]
+y_sort_enabled = true
+script = SubResource("GDScript_ljobv")
+retrato_padre = ExtResource("1_5v22m")
+retrato_jose = ExtResource("2_h4kqt")
+
+[node name="fondo" type="Sprite2D" parent="." unique_id=1511623226]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("1_w7t1e")
+centered = false
+
+[node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_5i1fm")]
+position = Vector2(230, 740)
+scale = Vector2(0.25, 0.25)
+
+[node name="Camera2D" type="Camera2D" parent="Padre" unique_id=1403848162]
+zoom = Vector2(1.5, 1.5)
+limit_left = 0
+limit_top = 0
+limit_right = 1672
+limit_bottom = 940
+position_smoothing_enabled = true
+
+[node name="obstaculos" type="StaticBody2D" parent="." unique_id=287827091 groups=["obstaculos_escena9"]]
+
+[node name="arbusto1" type="CollisionPolygon2D" parent="obstaculos" unique_id=1276999217]
+polygon = PackedVector2Array(319, 705, 389, 711, 454, 710, 479, 679, 414, 672, 339, 678, 301, 683)
+
+[node name="arbusto2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1593401042]
+polygon = PackedVector2Array(254, 381, 307, 395, 365, 378, 355, 360, 294, 368)
+
+[node name="arbusto3" type="CollisionPolygon2D" parent="obstaculos" unique_id=509758269]
+polygon = PackedVector2Array(1183, 440, 1128, 447, 1096, 423, 1146, 409, 1193, 423)
+
+[node name="vegetacionCentral" type="CollisionPolygon2D" parent="obstaculos" unique_id=1004414998]
+polygon = PackedVector2Array(595, 494, 607, 478, 645, 451, 678, 432, 722, 421, 724, 395, 694, 374, 606, 416, 532, 438, 489, 412, 447, 393, 415, 397, 385, 425, 381, 481, 448, 498, 501, 503, 553, 504)
+
+[node name="rio" type="CollisionPolygon2D" parent="obstaculos" unique_id=615228183]
+polygon = PackedVector2Array(424, 279, 431, 299, 603, 293, 812, 301, 867, 286, 868, 264, 785, 278, 595, 275)
+
+[node name="rio2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1883717409]
+polygon = PackedVector2Array(970, 265, 971, 281, 1038, 274, 1067, 284, 1111, 278, 1163, 268, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1331, 179, 1255, 212, 1190, 244, 1098, 252, 1004, 252)
+
+[node name="limiteSuperior" type="CollisionPolygon2D" parent="obstaculos" unique_id=2144540759]
+polygon = PackedVector2Array(11, 208, 200, 177, 295, 138, 376, 138, 460, 142, 516, 171, 636, 188, 728, 172, 809, 185, 906, 161, 1049, 189, 1160, 211, 1339, 125, 1520, 118, 1685, 185, 1689, -6, -15, -4, -12, 217)
+
+[node name="limiteIzquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=1063511957]
+polygon = PackedVector2Array(-17, 214, 172, 211, 116, 309, 69, 417, 138, 465, 219, 510, 220, 551, 128, 651, 119, 728, 172, 743, 183, 824, -24, 895)
+
+[node name="limiteInferior" type="CollisionPolygon2D" parent="obstaculos" unique_id=787225743]
+position = Vector2(0, -1)
+polygon = PackedVector2Array(-29, 893, 145, 752, 374, 806, 444, 784, 515, 798, 589, 763, 677, 768, 808, 825, 884, 803, 1030, 805, 1095, 839, 1184, 836, 1255, 813, 1313, 777, 1367, 801, 1576, 746, 1612, 672, 1693, 663, 1685, 951, -29, 944)
+
+[node name="limiteDerecho" type="CollisionPolygon2D" parent="obstaculos" unique_id=1610184928]
+polygon = PackedVector2Array(1718, 673, 1624, 695, 1507, 536, 1418, 465, 1370, 352, 1530, 299, 1520, 135, 1732, 152)
+
+[node name="arbustoVisual1" type="Node2D" parent="." unique_id=880778253]
+position = Vector2(370, 720)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbustoVisual1" unique_id=237366515]
+polygon = PackedVector2Array(-68, -38, -74, -59, -77, -71, -71, -82, -65, -96, -56, -111, -47, -109, -47, -116, -38, -117, -24, -117, -27, -127, -15, -126, -18, -134, 5, -131, 10, -143, 23, -138, 32, -139, 40, -137, 52, -142, 65, -147, 69, -144, 70, -130, 84, -134, 83, -124, 92, -120, 95, -113, 91, -102, 95, -91, 103, -55, 107, -39, 85, -9, -14, -9, -56, -14)
+script = SubResource("GDScript_uj04i")
+
+[node name="arbustoVisual2" type="Node2D" parent="." unique_id=371868108]
+position = Vector2(300, 405)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbustoVisual2" unique_id=1476010116]
+polygon = PackedVector2Array(8, -10, 52, -16, 74, -20, 83, -36, 87, -48, 90, -53, 85, -59, 88, -66, 84, -73, 80, -84, 75, -90, 66, -98, 55, -97, 52, -109, 43, -111, 41, -109, 36, -119, 17, -117, 10, -124, 2, -114, -18, -120, -21, -109, -33, -100, -43, -102, -44, -94, -60, -92, -58, -84, -65, -78, -65, -70, -70, -64, -66, -59, -70, -52, -67, -44, -69, -39, -60, -33, -64, -28, -55, -24, -41, -15, -21, -12)
+script = SubResource("GDScript_uj04i")
+
+[node name="arbustoVisual3" type="Node2D" parent="." unique_id=1453072581]
+position = Vector2(1130, 460)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbustoVisual3" unique_id=667741615]
+polygon = PackedVector2Array(-2, -11, 34, -12, 49, -11, 81, -17, 93, -30, 94, -51, 97, -59, 92, -72, 91, -80, 81, -82, 78, -96, 66, -92, 62, -104, 59, -113, 51, -111, 44, -118, 39, -116, 29, -124, 25, -119, 20, -127, 12, -118, 0, -121, -1, -114, -16, -118, -16, -112, -18, -107, -17, -101, -27, -104, -35, -101, -33, -94, -45, -98, -49, -93, -40, -88, -54, -83, -54, -79, -42, -76, -58, -67, -61, -61, -60, -54, -59, -48, -56, -41, -52, -31, -45, -25, -34, -24, -25, -21, -23, -15)
+script = SubResource("GDScript_uj04i")
+
+[node name="Jose" parent="." unique_id=1109815488 instance=ExtResource("3_ayiv4")]
+position = Vector2(280, 755)
+scale = Vector2(0.25, 0.25)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Tunda" parent="." unique_id=2126369294 instance=ExtResource("4_qklds")]
+process_mode = 4
+visible = false
+position = Vector2(780, 625)
+scale = Vector2(0.45, 0.45)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Tunda" unique_id=1233654763]
+path_desired_distance = 5.0
+target_desired_distance = 25.0
+
+[node name="encuentroTunda" type="Area2D" parent="." unique_id=1414580136]
+position = Vector2(510, 600)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroTunda" unique_id=363365134]
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="navegacionBosque" type="NavigationRegion2D" parent="." unique_id=1027957724]
+navigation_polygon = SubResource("NavigationPolygon_uj04i")
+
+[node name="escondite1" type="Area2D" parent="." unique_id=1140395885]
+z_index = 5
+position = Vector2(370, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="escondite1" unique_id=420255579]
+shape = SubResource("CircleShape2D_uj04i")
+
+[node name="Label" type="Label" parent="escondite1" unique_id=1574179142]
+visible = false
+offset_left = -75.0
+offset_top = -115.0
+offset_right = 37.0
+offset_bottom = -92.0
+theme_override_font_sizes/font_size = 18
+text = "[E] Esconderse"
+
+[node name="escondite2" type="Area2D" parent="." unique_id=577915183]
+z_index = 5
+position = Vector2(300, 405)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="escondite2" unique_id=700739568]
+shape = SubResource("CircleShape2D_uj04i")
+
+[node name="Label" type="Label" parent="escondite2" unique_id=885559135]
+visible = false
+offset_left = -75.0
+offset_top = -115.0
+offset_right = 37.0
+offset_bottom = -92.0
+theme_override_font_sizes/font_size = 18
+text = "[E] Esconderse"
+
+[node name="escondite3" type="Area2D" parent="." unique_id=1563887105]
+z_index = 5
+position = Vector2(1130, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="escondite3" unique_id=1120269494]
+shape = SubResource("CircleShape2D_uj04i")
+
+[node name="Label" type="Label" parent="escondite3" unique_id=1206238196]
+visible = false
+offset_left = -75.0
+offset_top = -115.0
+offset_right = 37.0
+offset_bottom = -92.0
+theme_override_font_sizes/font_size = 18
+text = "[E] Esconderse"
+
+[node name="encuentroFinal" type="Area2D" parent="." unique_id=107914592]
+position = Vector2(1360, 650)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroFinal" unique_id=1134547973]
+shape = SubResource("RectangleShape2D_p5viw")
+
+[node name="caidaJose" type="Marker2D" parent="." unique_id=793361487]
+position = Vector2(1460, 680)
+
+[node name="VisionMadre" type="Sprite2D" parent="." unique_id=544843522]
+visible = false
+z_index = 2
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7_h4kqt")
+hframes = 4
+vframes = 4
+frame = 6
+
+[node name="rocaExaminable" type="Area2D" parent="." unique_id=1252828606]
+z_index = 5
+position = Vector2(605, 690)
+collision_layer = 0
+script = SubResource("GDScript_jc63w")
+titulo = "Una roca extraña"
+descripcion = "Hay marcas profundas sobre la piedra. No parecen haber sido hechas por un animal."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rocaExaminable" unique_id=223356398]
+shape = SubResource("CircleShape2D_p5viw")
+
+[node name="Label" type="Label" parent="rocaExaminable" unique_id=548788893]
+visible = false
+offset_left = -65.0
+offset_top = -65.0
+offset_right = 32.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 18
+text = "[E] Examinar"
+
+[node name="troncoExaminable" type="Area2D" parent="." unique_id=182919174]
+z_index = 5
+position = Vector2(750, 790)
+collision_layer = 0
+script = SubResource("GDScript_jc63w")
+titulo = "Tronco caído"
+descripcion = "El tronco parece haber sido arrancado recientemente. Algo muy fuerte debió pasar por aquí.
+"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="troncoExaminable" unique_id=172017500]
+shape = SubResource("CircleShape2D_p5viw")
+
+[node name="Label" type="Label" parent="troncoExaminable" unique_id=550246479]
+visible = false
+offset_left = -65.0
+offset_top = -65.0
+offset_right = 32.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 18
+text = "[E] Examinar"
+
+[node name="troncoSuperiorExaminable" type="Area2D" parent="." unique_id=59321990]
+z_index = 5
+position = Vector2(695, 175)
+collision_layer = 0
+script = SubResource("GDScript_jc63w")
+titulo = "Un tronco antiguo"
+descripcion = "Tengo la sensación de haber pasado antes por este lugar. ¿Acaso estamos caminando en círculos?
+"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="troncoSuperiorExaminable" unique_id=508717643]
+shape = SubResource("CircleShape2D_p5viw")
+
+[node name="Label" type="Label" parent="troncoSuperiorExaminable" unique_id=2134883704]
+visible = false
+offset_left = -65.0
+offset_top = -65.0
+offset_right = 32.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 18
+text = "[E] Examinar"
+
+[node name="interfazObjetivos" type="CanvasLayer" parent="." unique_id=510533761]
+layer = 5
+
+[node name="objetivo" type="Label" parent="interfazObjetivos" unique_id=956647867]
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 675.0
+offset_bottom = 90.0
+theme_override_constants/outline_size = 5
