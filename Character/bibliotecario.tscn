@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b8i8jcoc87k10"]
+
+[ext_resource type="Texture2D" uid="uid://oaxh0bjuavo1" path="res://Imagenes/Personajes/Bibliotecario/Juego - Bibliotecario.png" id="1_c0wl2"]
+[ext_resource type="Script" uid="uid://do1wfjveltjli" path="res://Character/bibliotecario.gd" id="1_i1686"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1686"]
+atlas = ExtResource("1_c0wl2")
+region = Rect2(504, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wtcy"]
+atlas = ExtResource("1_c0wl2")
+region = Rect2(756, 264, 252, 264)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w0r3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1686")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wtcy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
+size = Vector2(113, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
+size = Vector2(55, 88.5)
+
+[node name="Bibliotecario" type="Area2D" unique_id=760298842]
+script = ExtResource("1_i1686")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1056069356]
+position = Vector2(-10.000002, -31.750002)
+scale = Vector2(0.6111111, 0.69128793)
+sprite_frames = SubResource("SpriteFrames_8w0r3")
+frame_progress = 0.6252255
+
+[node name="ZonaInteraccion" type="CollisionShape2D" parent="." unique_id=134493160]
+position = Vector2(-16.5, -33)
+shape = SubResource("RectangleShape2D_h4t55")
+
+[node name="CuerpoSolido" type="StaticBody2D" parent="." unique_id=2139444670]
+
+[node name="FormaSolida" type="CollisionShape2D" parent="CuerpoSolido" unique_id=568116729]
+position = Vector2(-4, -14.75)
+shape = SubResource("RectangleShape2D_8w0r3")

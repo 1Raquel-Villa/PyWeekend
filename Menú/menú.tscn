@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://bg2e4i83ogq10"]
+
+[ext_resource type="Texture2D" uid="uid://1bjthhyw07va" path="res://Imagenes/Imagen - Inicio/Menú Inicio.jpeg" id="1_obn2n"]
+[ext_resource type="Script" uid="uid://dvtyxr5hn7la1" path="res://Menú/Scripts/menú.gd" id="1_rtxw0"]
+
+[sub_resource type="FontVariation" id="FontVariation_h4t55"]
+
+[sub_resource type="FontVariation" id="FontVariation_8w0r3"]
+fallbacks = Array[Font]([null])
+base_font = SubResource("FontVariation_h4t55")
+
+[node name="Menú" type="Control" unique_id=874360752]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rtxw0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=655574413]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18039216, 0.24705882, 0.3019608, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1156073237]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_obn2n")
+expand_mode = 1
+
+[node name="Título" type="Label" parent="." unique_id=1824286972]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.19100001
+anchor_right = 0.497
+anchor_bottom = 0.19100001
+offset_left = -98.54401
+offset_top = -36.768013
+offset_right = 97.45599
+offset_bottom = 37.231987
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 54
+text = "Devoradora de sueños"
+
+[node name="Menú" type="VBoxContainer" parent="." unique_id=1879611282]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.0
+offset_top = -304.0
+offset_right = 163.5
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 25
+
+[node name="Jugar" type="Button" parent="Menú" unique_id=1731896804]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_8w0r3")
+theme_override_font_sizes/font_size = 50
+text = "JUGAR"
+flat = true
+
+[node name="Opciones" type="Button" parent="Menú" unique_id=491143580]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_constants/icon_max_width = 6
+theme_override_fonts/font = SubResource("FontVariation_8w0r3")
+theme_override_font_sizes/font_size = 50
+text = "OPCIONES"
+flat = true
+
+[node name="Salir" type="Button" parent="Menú" unique_id=525138955]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_constants/icon_max_width = 6
+theme_override_fonts/font = SubResource("FontVariation_8w0r3")
+theme_override_font_sizes/font_size = 50
+text = "SALIR"
+flat = true
+
+[connection signal="pressed" from="Menú/Jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="Menú/Opciones" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="Menú/Salir" to="." method="_on_salir_pressed"]

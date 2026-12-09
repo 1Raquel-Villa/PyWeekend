@@ -117,3 +117,7 @@ scale = Vector2(1.5085226, 1.6209639)
 texture = ExtResource("1_cnecp")
 region_enabled = true
 region_rect = Rect2(757.73395, 640.4, 17.01892, 100.70184)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=565815155]
+position = Vector2(-144, 43)
+zoom = Vector2(0.85, 0.5)

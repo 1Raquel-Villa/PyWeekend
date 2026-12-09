@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://baqasfdltrlk5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qc3eb"]
+load_path = "res://.godot/imported/8c4f76eb-1874-44b7-927d-f54c417f2ef0-cutout.png-6d570130939b55ec16bf64623e01f1e0.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_taqtc"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwmxt"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey1pr"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(512, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a15t1"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0l8b2"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ooei6"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwtoy"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_662us"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_li3d5"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4h2q"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2c8jq"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c368m"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x05ra"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8pfd"]
+atlas = SubResource("CompressedTexture2D_qc3eb")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w0r3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_taqtc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwmxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey1pr")
+}],
+"loop": 1,
+"name": &"Abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a15t1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0l8b2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ooei6")
+}],
+"loop": 1,
+"name": &"Adelante",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwtoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_662us")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_li3d5")
+}],
+"loop": 1,
+"name": &"Arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4h2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2c8jq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c368m")
+}],
+"loop": 1,
+"name": &"Atrás",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x05ra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8pfd")
+}],
+"loop": 1,
+"name": &"Default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8w0r3"]
+radius = 74.0
+height = 208.0
+
+[node name="Character" type="CharacterBody2D" unique_id=65975100]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1135189479]
+sprite_frames = SubResource("SpriteFrames_8w0r3")
+animation = &"Default"
+frame_progress = 0.39610904
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1510070595]
+shape = SubResource("CapsuleShape2D_8w0r3")
