@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://d33mduydwd2dd"]
+
+[ext_resource type="Texture2D" uid="uid://chbirbylbs4sy" path="res://Juego - Ciudad 1.jpeg" id="1_7otrd"]
+[ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Jugador-Padre.tscn" id="1_cv032"]
+[ext_resource type="Script" uid="uid://byi0uvekjyql3" path="res://calles_noche/puerta_casa_azul.gd" id="3_uejfl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgah6"]
+size = Vector2(1169, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36c8c"]
+size = Vector2(927, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijthc"]
+size = Vector2(226.5, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wqigk"]
+size = Vector2(143, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prkoi"]
+size = Vector2(30.997583, 182)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oj3gv"]
+size = Vector2(35, 163)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3oci"]
+size = Vector2(19.5, 290)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjdka"]
+size = Vector2(95, 216)
+
+[node name="ciudadnoche_casa" type="Node2D" unique_id=805531836]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=36235112]
+position = Vector2(573, 324)
+limit_left = -39
+limit_top = -41
+limit_right = 1168
+limit_bottom = 679
+
+[node name="Padre" parent="." unique_id=851800650 instance=ExtResource("1_cv032")]
+z_index = 1
+position = Vector2(327, 496)
+scale = Vector2(0.6, 0.6)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1198527080]
+
+[node name="JuegoCiudad1" type="Sprite2D" parent="." unique_id=1641265018]
+position = Vector2(567.99994, 322)
+scale = Vector2(0.81498575, 0.84505224)
+texture = ExtResource("1_7otrd")
+
+[node name="suelo y limites" type="StaticBody2D" parent="." unique_id=1108232324]
+position = Vector2(-7, -23)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="suelo y limites" unique_id=261564212]
+position = Vector2(579, 662)
+shape = SubResource("RectangleShape2D_kgah6")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="suelo y limites" unique_id=512756568]
+position = Vector2(703, 450)
+shape = SubResource("RectangleShape2D_36c8c")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="suelo y limites" unique_id=1529090764]
+position = Vector2(495, 479)
+shape = SubResource("RectangleShape2D_ijthc")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="suelo y limites" unique_id=1234486851]
+position = Vector2(832.25, 461)
+shape = SubResource("RectangleShape2D_ijthc")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="suelo y limites" unique_id=1861207821]
+position = Vector2(1150, 451)
+shape = SubResource("RectangleShape2D_ijthc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="suelo y limites" unique_id=2138921594]
+position = Vector2(48.000004, 430)
+rotation = -0.32564023
+shape = SubResource("RectangleShape2D_wqigk")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="suelo y limites" unique_id=379734132]
+position = Vector2(205, 398.00003)
+rotation = 0.4754211
+shape = SubResource("RectangleShape2D_wqigk")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="suelo y limites" unique_id=1389139733]
+position = Vector2(115, 476)
+rotation = -3.1403904
+shape = SubResource("RectangleShape2D_prkoi")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="suelo y limites" unique_id=2137661190]
+position = Vector2(897, 450)
+shape = SubResource("RectangleShape2D_oj3gv")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="suelo y limites" unique_id=102060259]
+position = Vector2(1156.25, 542)
+shape = SubResource("RectangleShape2D_h3oci")
+
+[node name="PuertaCasaAzul" type="Area2D" parent="." unique_id=1902259162]
+script = ExtResource("3_uejfl")
+
+[node name="Label" type="Label" parent="PuertaCasaAzul" unique_id=1497570846]
+offset_left = 283.0
+offset_top = 306.0
+offset_right = 356.0
+offset_bottom = 329.0
+text = "[E] entrar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaCasaAzul" unique_id=532420761]
+position = Vector2(318.5, 366)
+shape = SubResource("RectangleShape2D_kjdka")
