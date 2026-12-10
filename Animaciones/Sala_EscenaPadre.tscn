@@ -2,12 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://cxohm1jmuohsf" path="res://Escenas/Juego - Casa.png" id="1_qnoik"]
 [ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="2_xcys8"]
+[ext_resource type="Texture2D" uid="uid://coc4qrepx1a7" path="res://Escenas/CelularPixelArt (2).png" id="3_ggfah"]
+[ext_resource type="Script" uid="uid://csux5pp0jmsk6" path="res://Animaciones/hud_padre.gd" id="3_qt3od"]
+[ext_resource type="Script" uid="uid://c2bxkw7vi4i60" path="res://Animaciones/Telefono_dia.gd" id="3_y6r3h"]
+[ext_resource type="Texture2D" uid="uid://dxc85nx8ooea0" path="res://personajes para dialogos/papa/80 sin título_20261202235017.png" id="4_836ht"]
+[ext_resource type="AudioStream" uid="uid://w7fbbgf4d22y" path="res://sonidos/Telefono.mp3" id="4_ha1y6"]
+[ext_resource type="Texture2D" uid="uid://djwdtl454e512" path="res://personajes para dialogos/papa/80 sin título_20261202235012.png" id="5_xl24y"]
+[ext_resource type="Texture2D" uid="uid://cen20s681btdr" path="res://personajes para dialogos/SiluetasLlamadas/SiluetaSecretaria (1).png" id="7_45pfk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tqkrt"]
 size = Vector2(193.5, 263)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s7wsd"]
-radius = 112.0714
+radius = 101.00495
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hows8"]
 radius = 114.35471
@@ -19,19 +26,25 @@ radius = 94.13288
 size = Vector2(104.5, 210)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ql1a"]
-size = Vector2(664.1875, 109.5)
+size = Vector2(664.1875, 92.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8qn81"]
-size = Vector2(544.96875, 34)
+size = Vector2(544.96875, 39)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0bx8"]
 size = Vector2(309.5, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4xh6j"]
-size = Vector2(1320, 142.5)
+size = Vector2(1320, 172.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7a6fs"]
 size = Vector2(41, 1021.9375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
+size = Vector2(97.74817, 154.00801)
+
+[sub_resource type="SystemFont" id="SystemFont_qt3od"]
+font_weight = 600
 
 [node name="Node2D" type="Node2D" unique_id=141656712]
 
@@ -51,7 +64,7 @@ position = Vector2(-142, -7)
 shape = SubResource("CircleShape2D_s7wsd")
 
 [node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=2100806800]
-position = Vector2(338, -223)
+position = Vector2(328, -246)
 shape = SubResource("CircleShape2D_hows8")
 
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" unique_id=1043583279]
@@ -63,7 +76,7 @@ position = Vector2(411, 13)
 shape = SubResource("RectangleShape2D_uhd3m")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=2118126371]
-position = Vector2(-228.09375, 200)
+position = Vector2(-228.09375, 191.625)
 shape = SubResource("RectangleShape2D_1ql1a")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=494644548]
@@ -72,7 +85,7 @@ shape = SubResource("RectangleShape2D_8qn81")
 one_way_collision = true
 
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=87685212]
-position = Vector2(237, 510)
+position = Vector2(237, 507.5)
 shape = SubResource("RectangleShape2D_8qn81")
 one_way_collision = true
 
@@ -82,7 +95,7 @@ shape = SubResource("RectangleShape2D_r0bx8")
 one_way_collision = true
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=41191151]
-position = Vector2(-159, -526.25)
+position = Vector2(-159, -511.25)
 shape = SubResource("RectangleShape2D_4xh6j")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1343535193]
@@ -94,6 +107,7 @@ position = Vector2(486, -8)
 shape = SubResource("RectangleShape2D_7a6fs")
 
 [node name="MarcoPuerta" type="Sprite2D" parent="." unique_id=85658119]
+z_index = 2
 
 [node name="JuegoCasa2" type="Sprite2D" parent="MarcoPuerta" unique_id=1807211234]
 z_index = 1
@@ -124,4 +138,92 @@ position = Vector2(-144, 43)
 zoom = Vector2(0.85, 0.5)
 
 [node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_xcys8")]
-position = Vector2(-286, -312)
+z_index = 2
+position = Vector2(94, -16)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=819258854]
+script = ExtResource("3_qt3od")
+
+[node name="Objetivos" type="Panel" parent="HUD" unique_id=1906742347]
+anchors_preset = -1
+anchor_left = -0.675
+anchor_top = -0.846
+anchor_right = -0.38300002
+anchor_bottom = -0.592
+offset_left = -25.399963
+offset_top = 9.208008
+offset_right = -49.783997
+offset_bottom = -64.384
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 20)
+
+[node name="Titulo" type="Label" parent="HUD/Objetivos" unique_id=1202065186]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058000002
+anchor_top = 0.272
+anchor_right = 0.665
+anchor_bottom = 0.68100005
+offset_left = 15.903976
+offset_top = -3.7519722
+offset_right = 16.040955
+offset_bottom = 1.029026
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+theme_override_font_sizes/font_size = 18
+text = "OBJETIVO ACTUAL:"
+horizontal_alignment = 1
+
+[node name="Tarea" type="Label" parent="HUD/Objetivos" unique_id=423771712]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.082
+anchor_top = 0.67600006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.5839844
+offset_top = -10.515991
+offset_right = 2.4160156
+offset_bottom = 10.000015
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 20
+text = "Contesta el teléfono"
+
+[node name="Telefono" type="Area2D" parent="." unique_id=1372760547]
+position = Vector2(-369.00003, -313.00003)
+scale = Vector2(0.33248731, 0.30193236)
+script = ExtResource("3_y6r3h")
+retrato_padre_normal = ExtResource("4_836ht")
+retrato_padre_enojado = ExtResource("5_xl24y")
+retrato_secretaria = ExtResource("7_45pfk")
+
+[node name="CelularPixelArt(2)" type="Sprite2D" parent="Telefono" unique_id=2010224616]
+position = Vector2(7.519127, -14.903915)
+scale = Vector2(1.0229008, 0.97599965)
+texture = ExtResource("3_ggfah")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Telefono" unique_id=653901932]
+position = Vector2(5.2634277, -12.419922)
+scale = Vector2(0.9999999, 0.99999976)
+shape = SubResource("RectangleShape2D_s7rlf")
+
+[node name="SonidoTimbre" type="AudioStreamPlayer2D" parent="Telefono" unique_id=1273627875]
+position = Vector2(6.0153584, -13.247999)
+stream = ExtResource("4_ha1y6")
+
+[node name="Label" type="Label" parent="Telefono" unique_id=1523802709]
+anchors_preset = -1
+anchor_left = -0.29900002
+anchor_top = -0.45700002
+anchor_bottom = -0.45700002
+offset_left = -201.51132
+offset_top = -225.21591
+offset_right = 108.27487
+offset_bottom = -178.84799
+scale = Vector2(1.5, 1.5)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+theme_override_fonts/font = SubResource("SystemFont_qt3od")
+text = "Contestar [E]"
+horizontal_alignment = 1
+vertical_alignment = 1

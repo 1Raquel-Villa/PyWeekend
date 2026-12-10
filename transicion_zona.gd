@@ -4,6 +4,9 @@ extends Area2D
 @export var punto_llegada: String = "" # Ej: "desde_casa", "desde_casas", "desde_tiendas"
 @export var automatico_al_pisar: bool = true # True para bordes de calle, False si pide tecla E
 @export var texto_cartel: String = "[E] Entrar"
+@export var paso_minimo_requerido: int = 0
+@export var mensaje_bloqueo: String = "Aún no puedo salir de casa."
+
 
 var jugador_cerca: bool = false
 var cambiando: bool = false
@@ -39,6 +42,15 @@ func _process(_delta: float) -> void:
 		cambiar_escena()
 
 func cambiar_escena() -> void:
+	if paso_minimo_requerido > 0 and "paso_actual" in get_parent():
+		if get_parent().paso_actual < paso_minimo_requerido:
+			var sistema = get_node_or_null("/root/SistemaDe_dialogo")
+			if sistema and not sistema.activo:
+				sistema.iniciar_dialogo([
+					{"nombre": "Papá", "texto": mensaje_bloqueo, "lado": "ninguno"}
+				], get_tree().get_first_node_in_group("jugador"))
+			return
+
 	if cambiando or escena_destino == "":
 		return
 	cambiando = true

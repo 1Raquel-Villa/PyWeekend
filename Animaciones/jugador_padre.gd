@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
-const speed = 100
+const speed = 150
 var current_dir = "none"
+var puede_moverse: bool = true
 
 func _physics_process(delta):
 	player_movement(delta)

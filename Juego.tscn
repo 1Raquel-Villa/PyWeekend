@@ -15,17 +15,23 @@ size = Vector2(212, 74)
 position = Vector2(829, 609)
 
 [node name="EstanteriaFoto" parent="." unique_id=567554615 instance=ExtResource("3_aio1g")]
-position = Vector2(911, 259)
+position = Vector2(924, 258)
 
 [node name="Ninuo" parent="." unique_id=1109815488 instance=ExtResource("1_0d2wr")]
 position = Vector2(919, 650)
+scale = Vector2(1.2, 1.2)
 
 [node name="Camera2D" type="Camera2D" parent="Ninuo" unique_id=1087635801]
 position = Vector2(2, -117)
+enabled = false
+limit_left = 27
+limit_top = 9
+limit_right = 1366
+limit_bottom = 1299
 rotation_smoothing_enabled = true
 
 [node name="NPC-Padre" parent="." unique_id=418779415 instance=ExtResource("4_sbve1")]
-position = Vector2(550, 362)
+position = Vector2(521, 359)
 
 [node name="PuertaSalida" type="Area2D" parent="." unique_id=1993366550]
 position = Vector2(664, 1194)

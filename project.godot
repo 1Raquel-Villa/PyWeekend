@@ -19,11 +19,11 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 SistemaDe_dialogo="*uid://dwrrxfbtk80lr"
 Global="*uid://0tt8hp65457u"
 MusicaAmbiente="*uid://c7cea3gs1advj"
+InventarioGlobal="*uid://bcjtt6d3kd4cs"
 
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 

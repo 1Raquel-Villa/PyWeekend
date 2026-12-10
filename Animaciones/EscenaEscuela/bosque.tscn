@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://b18sv46146usv" path="res://Animaciones/NPC-Tunda.tscn" id="10_1ty0v"]
 [ext_resource type="AudioStream" uid="uid://becfc8syttpr7" path="res://sonidos/Suspenso.mp3" id="10_3xd27"]
 [ext_resource type="Texture2D" uid="uid://ce13ncl45suqa" path="res://personajes para dialogos/niño/79 sin título_20261202234912.png" id="10_nmfh6"]
+[ext_resource type="PackedScene" uid="uid://c8p76yr215xnj" path="res://Animaciones/Sala_EscenaPadre.tscn" id="11_3xd27"]
 [ext_resource type="Texture2D" uid="uid://crwse2bq5klvr" path="res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234827.png" id="11_ed8lp"]
 [ext_resource type="Texture2D" uid="uid://bej4ylqs6j8i6" path="res://personajes para dialogos/TundaReal (1).png" id="12_3xd27"]
 
@@ -178,6 +179,7 @@ sonido_grito = ExtResource("9_ed8lp")
 musica_suspenso = ExtResource("10_3xd27")
 madre = NodePath("../T_Madre")
 tunda_real = NodePath("../Tunda")
+siguiente_escena = ExtResource("11_3xd27")
 retrato_ninuo_normal = ExtResource("9_necvl")
 retrato_ninuo_asustado = ExtResource("10_nmfh6")
 retrato_amigo = ExtResource("5_386ek")
