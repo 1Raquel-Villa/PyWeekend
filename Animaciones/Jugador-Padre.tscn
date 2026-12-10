@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://sx1chnwthlex" path="res://Scriptsss/pasos.gd" id="4_iba8j"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_etths"]
-radius = 75.0
-height = 150.0
+radius = 85.0
+height = 248.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_58521"]
 atlas = ExtResource("1_fs2px")
@@ -125,6 +125,7 @@ animations = [{
 script = ExtResource("1_cjgw1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=377907367]
+position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_etths")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=99577903]

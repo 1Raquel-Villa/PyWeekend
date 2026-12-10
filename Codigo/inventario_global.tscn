@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcjtt6d3kd4cs"]
+
+[ext_resource type="Script" uid="uid://cd7j1xoxm5hb3" path="res://Animaciones/inventario_global.gd" id="1_aw8sf"]
+
+[node name="InventarioGlobal" type="CanvasLayer" unique_id=743601394]
+script = ExtResource("1_aw8sf")
