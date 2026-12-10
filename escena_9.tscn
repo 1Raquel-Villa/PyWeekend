@@ -6,7 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://ce13ncl45suqa" path="res://personajes para dialogos/niño/79 sin título_20261202234912.png" id="2_h4kqt"]
 [ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="3_ayiv4"]
 [ext_resource type="PackedScene" uid="uid://b18sv46146usv" path="res://Animaciones/NPC-Tunda.tscn" id="4_qklds"]
+[ext_resource type="Script" uid="uid://b1eyi7s6uwxk0" path="res://Escena9/Scripts/padre_escena9.gd" id="5_567r0"]
 [ext_resource type="Texture2D" uid="uid://c0jpug7w05vl2" path="res://Personajes/Juego - Mama.png" id="7_h4kqt"]
+[ext_resource type="Shader" uid="uid://cxwjpm2oiujr5" path="res://Escena9/Scripts/oscuridad.gdshader" id="9_qxdxl"]
 
 [sub_resource type="GDScript" id="GDScript_ljobv"]
 resource_name = "res://Escena9/Scripts/escena9_control.gd"
@@ -29,6 +31,27 @@ script/source = "extends Node2D
 @onready var caida_jose: Marker2D = $caidaJose
 @onready var vision_madre: Sprite2D = $VisionMadre
 @onready var objetivo: Label = $interfazObjetivos/objetivo
+@onready var musica_escena: AudioStreamPlayer = $musicaEscena
+@onready var musica_global = get_node_or_null(\"/root/MusicaAmbiente\")
+@onready var efectos_sonido: AudioStreamPlayer = $efectosSonido
+@onready var camara: Camera2D = $Padre/Camera2D
+@onready var oscuridad: ColorRect = $interfazTerror/oscuridad
+@onready var progreso: Label = $interfazObjetivos/progreso
+@onready var fondo_objetivo: Panel = $interfazObjetivos/fondoObjetivo
+@onready var impacto: ColorRect = $interfazTerror/impacto
+
+var impacto_activo: bool = false
+var nivel_oscuridad: float = 0.0
+var distancia_tension: float = 210.0
+var intensidad_maxima: float = 8.0
+const SONIDO_MISION = preload(\"res://sonidos/CumplirSubMision.mp3\")
+const GRITO_JOSE = preload(\"res://sonidos/GritoNiños.mp3\")
+const GRITO_PADRE = preload(\"res://sonidos/GritoPadre.mp3\")
+
+var musica_global_activa: bool = false
+
+const MUSICA_AMBIENTE = preload(\"res://sonidos/AmbienteGeneral.mp3\")
+const MUSICA_PERSECUCION = preload(\"res://sonidos/Suspenso.mp3\")
 
 var final_iniciado: bool = false
 var final_preparado: bool = false
@@ -38,13 +61,13 @@ var dialogando: bool = false
 var escondido: bool = false
 var escondite_actual: Area2D = null
 var persecucion_activa: bool = false
-var velocidad_tunda: float = 90.0
+var velocidad_tunda: float = 120.0
 var tiempo_ruta: float = 0.0
 var encuentro_iniciado: bool = false
 var cargando_jose: bool = false
 
 var recorrido: Array[Vector2] = []
-var velocidad_jose: float = 130.0
+var velocidad_jose: float = 170.0
 var distancia_seguimiento: float = 50.0
 var longitud_recorrido: float = 0.0
 var punto_control: Vector2 = Vector2.ZERO
@@ -72,9 +95,29 @@ func _ready():
 	longitud_recorrido = jose.global_position.distance_to(
 		padre.global_position
 	)
+	if is_instance_valid(musica_global):
+		musica_global_activa = musica_global.playing
+		musica_global.stop()
+
+	cambiar_musica(MUSICA_AMBIENTE, -14.0)
+	fondo_objetivo.z_index = -1
+	objetivo.z_index = 2
+	progreso.z_index = 2
+
+	objetivo.modulate = Color.WHITE
+	objetivo.self_modulate = Color.WHITE
+
+	progreso.modulate = Color.WHITE
+	progreso.self_modulate = Color.WHITE
+
+	objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
+	progreso.add_theme_color_override(\"font_color\", Color.WHITE)
 
 func _physics_process(delta):
 	actualizar_objetivo()
+	actualizar_progreso()
+	actualizar_tension(delta)
+	actualizar_oscuridad(delta)
 
 	if final_preparado or reintentando:
 		return
@@ -141,31 +184,52 @@ func seguir_padre(delta):
 		if jose.animacion:
 			jose.animacion.pause()
 			
+
 func iniciar_encuentro(body: Node2D):
 	if body != padre or encuentro_iniciado:
 		return
 
 	encuentro_iniciado = true
 	guardar_punto_control()
-	tunda.show()
 	encuentro.set_deferred(\"monitoring\", false)
 
 	padre.set_physics_process(false)
 	padre.velocity = Vector2.ZERO
 	padre.play_anim(0)
 
-	await get_tree().create_timer(0.7).timeout
+	# Disminuir la musica ambiental
+	var silencio = create_tween()
+	silencio.tween_property(
+		musica_escena, \"volume_db\", -60.0, 0.8
+	)
+	await silencio.finished
 
-	cargar_jose()
-
-	padre.set_physics_process(true)
-	tunda.process_mode = Node.PROCESS_MODE_INHERIT
-	agente_tunda.target_position = padre.global_position
-	persecucion_activa = true
-	encuentro_iniciado = true
+	# Aparicion de La Tunda
+	tunda.modulate.a = 0.0
 	tunda.show()
 
-	encuentro.set_deferred(\"monitoring\", false)
+	var aparicion = create_tween()
+	aparicion.tween_property(
+		tunda, \"modulate:a\", 1.0, 1.5
+	)
+	await aparicion.finished
+
+	await get_tree().create_timer(0.5).timeout
+
+	# El padre recoge a Jose
+	cargar_jose()
+
+	await get_tree().create_timer(0.4).timeout
+
+	# Comienza la persecucion
+	cambiar_musica(MUSICA_PERSECUCION, -8.0)
+
+	tunda.process_mode = Node.PROCESS_MODE_INHERIT
+	agente_tunda.target_position = padre.global_position
+
+	guardar_punto_control()
+	persecucion_activa = true
+	padre.set_physics_process(true)
 
 func cargar_jose():
 	cargando_jose = true
@@ -181,15 +245,34 @@ func cargar_jose():
 
 
 func actualizar_jose_cargado():
+	var centro = Vector2(0, 60)
+	var angulo: float = -90.0
+
 	match padre.current_dir:
 		\"right\":
-			jose.position = Vector2(52, 8)
+			centro = Vector2(75, 55)
+			angulo = 90.0
+
 		\"left\":
-			jose.position = Vector2(-52, 8)
+			centro = Vector2(-75, 55)
+			angulo = -90.0
+
 		\"up\":
-			jose.position = Vector2(36, -28)
-		_:
-			jose.position = Vector2(40, 8)
+			centro = Vector2(35, 45)
+			angulo = -75.0
+
+		\"down\":
+			centro = Vector2(0, 60)
+			angulo = -90.0
+
+	var sprite_padre = padre.get_node(\"AnimatedSprite2D\")
+
+	if padre.velocity.length() > 1.0:
+		if sprite_padre.frame % 2 == 1:
+			centro.y += 5.0
+
+	jose.animacion.rotation_degrees = angulo
+	jose.position = centro - jose.animacion.position
 
 func perseguir_padre(delta):
 	if NavigationServer2D.map_get_iteration_id(
@@ -292,6 +375,7 @@ func entrar_escondite(zona: Area2D):
 	actualizar_mensajes_escondites()
 
 func salir_escondite():
+	musica_escena.volume_db = -8.0
 	escondido = false
 	escondite_actual = null
 
@@ -300,11 +384,11 @@ func salir_escondite():
 
 	match conversaciones:
 		1:
-			velocidad_tunda = 95.0
+			velocidad_tunda = 128.0
 		2:
-			velocidad_tunda = 100.0
+			velocidad_tunda = 135.0
 		3:
-			velocidad_tunda = 110.0
+			velocidad_tunda = 145.0
 
 	guardar_punto_control()
 
@@ -423,9 +507,12 @@ func cinematica_ataque():
 	jose.reparent(self, true)
 	jose.set_physics_process(false)
 	jose.animacion.pause()
+	jose.animacion.rotation_degrees = 0.0
 	jose.z_index = 1
 
 	# La Tunda lanza a Jose
+	efecto_impacto(18.0)
+	reproducir_efecto(GRITO_JOSE, -6.0)
 	var lanzamiento = create_tween()
 	lanzamiento.set_parallel(true)
 
@@ -531,6 +618,8 @@ func cierre_cinematica():
 	await ataque.finished
 
 	# El padre recibe el golpe
+	efecto_impacto(28.0)
+	reproducir_efecto(GRITO_PADRE, -6.0)
 	sprite_padre.modulate = Color(1.0, 0.4, 0.4)
 
 	var golpe = create_tween()
@@ -545,6 +634,10 @@ func cierre_cinematica():
 	await get_tree().create_timer(1.2).timeout
 
 	# Aparece la vision de la esposa
+	var bajar_musica = create_tween()
+	bajar_musica.tween_property(
+		musica_escena, \"volume_db\", -30.0, 1.5
+	)
 	vision_madre.global_position = (
 		jose.global_position + Vector2(-55, -55)
 	)
@@ -635,8 +728,11 @@ func fundido_final():
 	fundido.tween_property(
 		pantalla, \"color:a\", 1.0, 3.0
 	)
-
+	fundido.parallel().tween_property(
+		musica_escena, \"volume_db\", -60.0, 3.0
+	)
 	await fundido.finished
+	musica_escena.stop()
 
 	print(\"Escena 9 finalizada\")
 
@@ -786,6 +882,116 @@ func actualizar_objetivo():
 		3:
 			objetivo.text = \"OBJETIVO ACTUAL\\nCorre hacia el árbol de las cintas rojas.\"
 			
+
+func cambiar_musica(audio: AudioStream, volumen: float):
+	if is_instance_valid(musica_global):
+		musica_global.stop()
+
+	musica_escena.stop()
+
+	var pista = audio.duplicate() as AudioStreamMP3
+	pista.loop = true
+
+	musica_escena.stream = pista
+	musica_escena.volume_db = volumen
+	musica_escena.play()
+
+
+func _exit_tree():
+	if is_instance_valid(musica_global):
+		if musica_global_activa:
+			musica_global.play()
+
+func reproducir_efecto(audio: AudioStream, volumen: float = -8.0):
+	efectos_sonido.stop()
+	efectos_sonido.stream = audio
+	efectos_sonido.volume_db = volumen
+	efectos_sonido.play()
+
+func actualizar_tension(delta):
+	if impacto_activo:
+		return
+	var intensidad: float = 0.0
+
+	if persecucion_activa and not escondido and not dialogando and not final_iniciado and not reintentando:
+		var distancia = padre.global_position.distance_to(
+			tunda.global_position
+		)
+
+		intensidad = clampf(
+			1.0 - distancia / distancia_tension,
+			0.0, 1.0
+		) * intensidad_maxima
+
+	var desplazamiento = Vector2(
+		randf_range(-intensidad, intensidad),
+		randf_range(-intensidad, intensidad)
+	)
+
+	camara.offset = camara.offset.lerp(
+		desplazamiento,
+		minf(delta * 35.0, 1.0)
+	)
+
+func actualizar_oscuridad(delta):
+	var intensidad: float = 0.0
+
+	if persecucion_activa and not escondido and not dialogando and not final_iniciado and not reintentando:
+		var distancia = padre.global_position.distance_to(
+			tunda.global_position
+		)
+
+		intensidad = clampf(
+			1.0 - distancia / 300.0,
+			0.0, 1.0
+		)
+
+	nivel_oscuridad = lerpf(
+		nivel_oscuridad,
+		intensidad,
+		minf(delta * 5.0, 1.0)
+	)
+
+	oscuridad.material.set_shader_parameter(
+		\"intensidad\", nivel_oscuridad
+	)
+
+func actualizar_progreso():
+	progreso.visible = (
+		encuentro_iniciado
+		and not dialogando
+		and not final_iniciado
+		and not reintentando
+	)
+
+	progreso.text = \"Escondites descubiertos: %d / 3\" % conversaciones
+	fondo_objetivo.visible = objetivo.visible
+
+	if progreso.visible:
+		fondo_objetivo.size.y = 110.0
+	else:
+		fondo_objetivo.size.y = 75.0
+
+func efecto_impacto(fuerza: float):
+	impacto_activo = true
+	impacto.color = Color(0.7, 0.0, 0.0, 0.45)
+
+	for i in range(10):
+		camara.offset = Vector2(
+			randf_range(-fuerza, fuerza),
+			randf_range(-fuerza, fuerza)
+		)
+
+		await get_tree().create_timer(0.035).timeout
+
+	camara.offset = Vector2.ZERO
+	impacto_activo = false
+
+	var desvanecer = create_tween()
+	desvanecer.tween_property(
+		impacto, \"color:a\", 0.0, 0.5
+	)
+	
 "
 
 [sub_resource type="GDScript" id="GDScript_uj04i"]
@@ -865,6 +1071,17 @@ func _unhandled_input(event):
 [sub_resource type="CircleShape2D" id="CircleShape2D_p5viw"]
 radius = 55.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj04i"]
+bg_color = Color(0, 0, 0, 0.7019608)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uj04i"]
+shader = ExtResource("9_qxdxl")
+shader_parameter/intensidad = 0.0
+
 [node name="Escena9" type="Node2D" unique_id=570851045]
 y_sort_enabled = true
 script = SubResource("GDScript_ljobv")
@@ -881,6 +1098,8 @@ centered = false
 [node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_5i1fm")]
 position = Vector2(230, 740)
 scale = Vector2(0.25, 0.25)
+script = ExtResource("5_567r0")
+velocidad = 135.0
 
 [node name="Camera2D" type="Camera2D" parent="Padre" unique_id=1403848162]
 zoom = Vector2(1.5, 1.5)
@@ -905,10 +1124,10 @@ polygon = PackedVector2Array(1183, 440, 1128, 447, 1096, 423, 1146, 409, 1193, 4
 polygon = PackedVector2Array(595, 494, 607, 478, 645, 451, 678, 432, 722, 421, 724, 395, 694, 374, 606, 416, 532, 438, 489, 412, 447, 393, 415, 397, 385, 425, 381, 481, 448, 498, 501, 503, 553, 504)
 
 [node name="rio" type="CollisionPolygon2D" parent="obstaculos" unique_id=615228183]
-polygon = PackedVector2Array(424, 279, 431, 299, 603, 293, 812, 301, 867, 286, 868, 264, 785, 278, 595, 275)
+polygon = PackedVector2Array(408, 234, 431, 299, 603, 293, 812, 301, 851, 287, 856, 254, 779, 234, 585, 241)
 
 [node name="rio2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1883717409]
-polygon = PackedVector2Array(970, 265, 971, 281, 1038, 274, 1067, 284, 1111, 278, 1163, 268, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1331, 179, 1255, 212, 1190, 244, 1098, 252, 1004, 252)
+polygon = PackedVector2Array(976, 265, 985, 279, 1038, 274, 1067, 284, 1111, 278, 1163, 268, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1321, 159, 1255, 186, 1173, 202, 1091, 225, 971, 229)
 
 [node name="limiteSuperior" type="CollisionPolygon2D" parent="obstaculos" unique_id=2144540759]
 polygon = PackedVector2Array(11, 208, 200, 177, 295, 138, 376, 138, 460, 142, 516, 171, 636, 188, 728, 172, 809, 185, 906, 161, 1049, 189, 1160, 211, 1339, 125, 1520, 118, 1685, 185, 1689, -6, -15, -4, -12, 217)
@@ -953,7 +1172,7 @@ collision_mask = 0
 [node name="Tunda" parent="." unique_id=2126369294 instance=ExtResource("4_qklds")]
 process_mode = 4
 visible = false
-position = Vector2(780, 625)
+position = Vector2(900, 350)
 scale = Vector2(0.45, 0.45)
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="Tunda" unique_id=1233654763]
@@ -961,7 +1180,7 @@ path_desired_distance = 5.0
 target_desired_distance = 25.0
 
 [node name="encuentroTunda" type="Area2D" parent="." unique_id=1414580136]
-position = Vector2(510, 600)
+position = Vector2(800, 220)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroTunda" unique_id=363365134]
@@ -1104,8 +1323,61 @@ text = "[E] Examinar"
 layer = 5
 
 [node name="objetivo" type="Label" parent="interfazObjetivos" unique_id=956647867]
+z_index = 1
 offset_left = 25.0
 offset_top = 20.0
 offset_right = 675.0
 offset_bottom = 90.0
-theme_override_constants/outline_size = 5
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="progreso" type="Label" parent="interfazObjetivos" unique_id=103707102]
+visible = false
+z_index = 1
+offset_left = 25.0
+offset_top = 85.0
+offset_right = 65.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="fondoObjetivo" type="Panel" parent="interfazObjetivos" unique_id=1267021286]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 490.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uj04i")
+
+[node name="musicaEscena" type="AudioStreamPlayer" parent="." unique_id=448363202]
+volume_db = -14.0
+
+[node name="efectosSonido" type="AudioStreamPlayer" parent="." unique_id=150280885]
+
+[node name="interfazTerror" type="CanvasLayer" parent="." unique_id=1428766042]
+layer = 4
+
+[node name="oscuridad" type="ColorRect" parent="interfazTerror" unique_id=785973050]
+material = SubResource("ShaderMaterial_uj04i")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="impacto" type="ColorRect" parent="interfazTerror" unique_id=139604114]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7019608, 0, 0, 0)
