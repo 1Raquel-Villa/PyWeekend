@@ -31,6 +31,9 @@ size = Vector2(95, 216)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(54, 143)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
+size = Vector2(60, 111)
+
 [node name="ciudadnoche_casa" type="Node2D" unique_id=805531836]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=36235112]
@@ -111,9 +114,22 @@ shape = SubResource("RectangleShape2D_kjdka")
 position = Vector2(-2, 548)
 script = ExtResource("4_14t4s")
 escena_destino = "uid://q2o8e2cow236"
+escena_si_padre_desperto = "uid://q2o8e2cow236"
 texto_cartel = ""
 mensaje_bloqueo = ""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1964146011]
 position = Vector2(10, 0.5)
 shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1544253309]
+position = Vector2(1141, 557)
+script = ExtResource("4_14t4s")
+escena_destino = "uid://c1siq2fy2lwq4"
+escena_si_padre_desperto = "uid://c1siq2fy2lwq4"
+texto_cartel = ""
+mensaje_bloqueo = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1646309426]
+position = Vector2(0, 13.5)
+shape = SubResource("RectangleShape2D_s7rlf")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcd2dof1dlcea"
-path="res://.godot/imported/Juego - Casa.Culto.jpeg-706ee7ebe820da5024b0001d43b82983.ctex"
+uid="uid://cjqqu3jgpujoq"
+path="res://.godot/imported/Juego - Casa.Culto.png-8a193d0959887175b5aaf513b98c1f9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Escenas/Juego - Casa.Culto.jpeg"
-dest_files=["res://.godot/imported/Juego - Casa.Culto.jpeg-706ee7ebe820da5024b0001d43b82983.ctex"]
+source_file="res://Escenas/Juego - Casa.Culto.png"
+dest_files=["res://.godot/imported/Juego - Casa.Culto.png-8a193d0959887175b5aaf513b98c1f9e.ctex"]
 
 [params]
 

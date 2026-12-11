@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c0v7i8mrh67uo" path="res://Scriptsss/libro_interactivo.gd" id="4_fou11"]
 [ext_resource type="Texture2D" uid="uid://ch7x6qt0ury5j" path="res://Imagenes/Fondo Biblioteca/Libro_Leyendas.png" id="5_fo2kk"]
 [ext_resource type="PackedScene" uid="uid://b8i8jcoc87k10" path="res://Character/bibliotecario.tscn" id="6_fo2kk"]
+[ext_resource type="Texture2D" uid="uid://dji4akwlo6kyv" path="res://Escenas/Juego - Biblio.Dentro.jpeg" id="7_fpxcj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_05n26"]
 texture = ExtResource("1_grnux")
@@ -6168,7 +6169,7 @@ size = Vector2(291.5, 70)
 size = Vector2(117.5, 70.5625)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8w0r3"]
-radius = 8.246211
+radius = 19.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h4t55"]
 radius = 26.683329
@@ -6215,7 +6216,7 @@ tile_map_data = PackedByteArray("AAABAAIAAAAAAAAAAAABAAMAAAAAAAEAAAABAAQAAAAAAAI
 tile_set = SubResource("TileSet_h4t55")
 
 [node name="Padre_side" parent="ElementosOrdenables" unique_id=1792761261 instance=ExtResource("2_u2lsv")]
-position = Vector2(-38, 370)
+position = Vector2(-42, 385)
 
 [node name="Bibliotecario" parent="ElementosOrdenables" unique_id=760298842 instance=ExtResource("6_fo2kk")]
 position = Vector2(392, 6)
@@ -6254,11 +6255,11 @@ position = Vector2(534, 271)
 shape = SubResource("RectangleShape2D_w7mgy")
 
 [node name="Maceta" type="CollisionShape2D" parent="StaticBody2D" unique_id=731393249]
-position = Vector2(-222, 310)
+position = Vector2(-214, 311)
 shape = SubResource("CircleShape2D_8w0r3")
 
 [node name="Maceta2" type="CollisionShape2D" parent="StaticBody2D" unique_id=822102039]
-position = Vector2(119, 309)
+position = Vector2(128, 308)
 shape = SubResource("CircleShape2D_8w0r3")
 
 [node name="Mesa" type="CollisionShape2D" parent="StaticBody2D" unique_id=1126797657]
@@ -6405,5 +6406,79 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "[E] Cerrar"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1596433753]
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1129003709]
+position = Vector2(474, 35)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(1233.9004, 561.0241, 55.41333, 34.698914)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" unique_id=1071036450]
+position = Vector2(538, 229)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(1283.5363, 755.5605, 82.62439, 33.827087)
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sprite2D" unique_id=415223354]
+position = Vector2(408, 233)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(1155.4369, 758.0398, 82.62439, 33.827087)
+
+[node name="Sprite2D4" type="Sprite2D" parent="Sprite2D" unique_id=1158255247]
+position = Vector2(278, 231)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(1024.5815, 757.0135, 82.62439, 33.827087)
+
+[node name="Sprite2D5" type="Sprite2D" parent="Sprite2D" unique_id=795854467]
+position = Vector2(130, 262)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(883.35065, 786.1044, 66.36365, 33.827087)
+
+[node name="Sprite2D6" type="Sprite2D" parent="Sprite2D" unique_id=125697166]
+position = Vector2(127, 230)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(906.1087, 766.1719, 19.436523, 14.338379)
+
+[node name="Sprite2D7" type="Sprite2D" parent="Sprite2D" unique_id=767367915]
+position = Vector2(-211, 255)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(544.72595, 775.1876, 62.903015, 45.564026)
+
+[node name="Sprite2D8" type="Sprite2D" parent="Sprite2D" unique_id=41969226]
+position = Vector2(-217, 224)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(561.2365, 755.94824, 21.552673, 21.838562)
+
+[node name="Sprite2D9" type="Sprite2D" parent="Sprite2D" unique_id=1210546416]
+position = Vector2(-228, -127)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(529.6812, 400.57596, 58.312195, 28.827759)
+
+[node name="Sprite2D10" type="Sprite2D" parent="Sprite2D" unique_id=194189813]
+position = Vector2(-121, -127)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(529.6812, 400.57596, 58.312195, 28.827759)
+
+[node name="Sprite2D11" type="Sprite2D" parent="Sprite2D" unique_id=951465795]
+position = Vector2(61, -128)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(529.6812, 400.57596, 58.312195, 28.827759)
+
+[node name="Sprite2D12" type="Sprite2D" parent="Sprite2D" unique_id=538615744]
+position = Vector2(165, -128)
+texture = ExtResource("7_fpxcj")
+region_enabled = true
+region_rect = Rect2(529.6812, 400.57596, 58.312195, 28.827759)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

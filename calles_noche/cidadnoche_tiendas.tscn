@@ -103,4 +103,5 @@ position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_bsk4f")
 script = ExtResource("3_bsk4f")
 escena_destino = "uid://d33mduydwd2dd"
+escena_si_padre_desperto = "uid://d33mduydwd2dd"
 texto_cartel = ""
