@@ -176,6 +176,7 @@ region_rect = Rect2(969.63135, 812.8419, 23.092163, 14.233459)
 position = Vector2(1390, 697)
 script = ExtResource("3_d1yfr")
 escena_destino = "uid://q2o8e2cow236"
+escena_si_padre_desperto = "uid://q2o8e2cow236"
 texto_cartel = ""
 mensaje_bloqueo = ""
 

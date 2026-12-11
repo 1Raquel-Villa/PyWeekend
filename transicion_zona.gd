@@ -1,6 +1,7 @@
 extends Area2D
 
 @export_file("*.tscn") var escena_destino: String
+@export_file("*.tscn") var escena_si_padre_desperto: String
 @export var punto_llegada: String = "" # Ej: "desde_casa", "desde_casas", "desde_tiendas"
 @export var automatico_al_pisar: bool = true # True para bordes de calle, False si pide tecla E
 @export var texto_cartel: String = "[E] Entrar"
@@ -71,5 +72,11 @@ func cambiar_escena() -> void:
 	tween.tween_property(telon, "color:a", 1.0, 0.35)
 	await tween.finished
 	
-	get_tree().change_scene_to_file(escena_destino)
+	var destino_final := escena_destino
+	if escena_si_padre_desperto != "" and has_node("/root/Global"):
+		if get_node("/root/Global").padre_ya_desperto:
+			destino_final = escena_si_padre_desperto
+	
+	get_tree().change_scene_to_file(destino_final)
+
 	capa.queue_free()

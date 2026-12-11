@@ -87,6 +87,7 @@ shape = SubResource("RectangleShape2D_oj3gv")
 position = Vector2(5, 565)
 script = ExtResource("3_bsk4f")
 escena_destino = "uid://c8sj0uusbo337"
+escena_si_padre_desperto = "uid://cvta7lmpk760r"
 texto_cartel = ""
 mensaje_bloqueo = ""
 
