@@ -9,16 +9,14 @@ extends Area2D
 @export var numero_camila: String = "48291"
 @export var numero_mateo: String = "73510"
 
-@onready var cartel: Label = $Label
-
 var jugador_cerca: bool = false
 var jugador_ref: CharacterBody2D = null
 var en_minijuego: bool = false
 var marcando_actual: String = ""
 var llamo_camila: bool = false
 var llamo_mateo: bool = false
+var cartel: Label
 
-# Nodos visuales del zoom del teléfono
 var capa_zoom: CanvasLayer
 var etiqueta_numeros: Label
 var etiqueta_guia: Label
@@ -26,9 +24,13 @@ var etiqueta_guia: Label
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	if cartel:
-		cartel.text = "[E] Usar teléfono"
-		cartel.visible = false
+	
+	cartel = Label.new()
+	cartel.text = "[E] Usar teléfono"
+	cartel.position = Vector2(-50, -45)
+	cartel.visible = false
+	add_child(cartel)
+	
 	var timbre = find_child("SonidoTimbre", true, false)
 	if timbre:
 		timbre.stop()
@@ -55,7 +57,7 @@ func crear_interfaz_zoom() -> void:
 	
 	etiqueta_guia = Label.new()
 	etiqueta_guia.position = Vector2(226, 30)
-	etiqueta_guia.size = Vector2(700, 40)
+	etiqueta_guia.size = Vector2(700, 50)
 	etiqueta_guia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	etiqueta_guia.add_theme_font_size_override("font_size", 22)
 	capa_zoom.add_child(etiqueta_guia)
@@ -71,14 +73,12 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and not (llamo_camila and llamo_mateo):
 		jugador_cerca = true
 		jugador_ref = body
-		if cartel:
-			cartel.visible = true
+		cartel.visible = true
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		jugador_cerca = false
-		if cartel:
-			cartel.visible = false
+		cartel.visible = false
 
 func _process(_delta: float) -> void:
 	if jugador_cerca and not en_minijuego and not (llamo_camila and llamo_mateo) and Input.is_key_pressed(KEY_E):
@@ -86,7 +86,6 @@ func _process(_delta: float) -> void:
 		if sistema and sistema.activo:
 			return
 		
-		# Verifica si ya recogió la nota de números
 		if not InventarioGlobal.tiene_objeto("Nota de Teléfonos"):
 			if sistema:
 				sistema.iniciar_dialogo([
@@ -99,8 +98,7 @@ func _process(_delta: float) -> void:
 func abrir_minijuego() -> void:
 	en_minijuego = true
 	marcando_actual = ""
-	if cartel:
-		cartel.visible = false
+	cartel.visible = false
 	if jugador_ref:
 		jugador_ref.puede_moverse = false
 	actualizar_pantalla_marcador()
@@ -125,7 +123,6 @@ func _input(event: InputEvent) -> void:
 			cerrar_minijuego()
 			return
 		
-		# Detecta teclas numéricas superiores (KEY_0..KEY_9) o teclado numérico (KEY_KP_0..KEY_KP_9)
 		var digito := ""
 		if event.keycode >= KEY_0 and event.keycode <= KEY_9:
 			digito = str(event.keycode - KEY_0)
@@ -140,6 +137,21 @@ func _input(event: InputEvent) -> void:
 
 func verificar_numero() -> void:
 	await get_tree().create_timer(0.25).timeout
+	capa_zoom.visible = false
+	
+	# Busca el nodo de audio dentro de Telefono (SonidoTimbre o AudioStreamPlayer2D) y lo hace sonar 2 segundos
+	var timbre = find_child("SonidoTimbre", true, false)
+	if timbre == null:
+		for hijo in get_children():
+			if hijo is AudioStreamPlayer or hijo is AudioStreamPlayer2D:
+				timbre = hijo
+				break
+	
+	if timbre and timbre.stream:
+		timbre.play()
+		await get_tree().create_timer(2.0).timeout
+		timbre.stop()	
+	
 	var sistema = get_node_or_null("/root/SistemaDe_dialogo")
 	
 	if marcando_actual == numero_camila and not llamo_camila:
@@ -148,8 +160,8 @@ func verificar_numero() -> void:
 		if sistema:
 			sistema.iniciar_dialogo([
 				{"nombre": "Papá", "texto": "¿Aló? Buenas noches, soy el papá de Ninuo... ¿Camila ya regresó?", "lado": "izq", "retrato": retrato_padre_preocupado},
-				{"nombre": "Madre de Camila (Voz)", "texto": "¡No! Pensábamos que seguía en casa de ustedes haciendo tareas. ¡Estoy muy preocupada!", "lado": "ninguno"},
-				{"nombre": "Papá", "texto": "Tampoco está aquí... Déjeme llamar a la casa de Mateo ahora mismo.", "lado": "izq", "retrato": retrato_padre_desesperado}
+				{"nombre": "Madre de Camila (Voz)", "texto": "¡No! Pensábamos que seguía en casa de ustedes. ¡Estoy muy preocupada!", "lado": "ninguno"},
+				{"nombre": "Papá", "texto": "Tampoco está aquí... Llamaré a la casa de Mateo ahora mismo.", "lado": "izq", "retrato": retrato_padre_desesperado}
 			], jugador_ref)
 			await sistema.dialogo_terminado
 	elif marcando_actual == numero_mateo and not llamo_mateo:
@@ -163,7 +175,6 @@ func verificar_numero() -> void:
 			], jugador_ref)
 			await sistema.dialogo_terminado
 	else:
-		# Número equivocado
 		capa_zoom.visible = false
 		if sistema:
 			sistema.iniciar_dialogo([
@@ -171,12 +182,10 @@ func verificar_numero() -> void:
 			], jugador_ref)
 			await sistema.dialogo_terminado
 	
-	# Revisa si ya completó ambas llamadas o debe seguir marcando
 	if llamo_camila and llamo_mateo:
 		en_minijuego = false
 		if jugador_ref:
 			jugador_ref.puede_moverse = true
-		# Activa el siguiente paso: ir a mirar el reloj (paso 2)
 		get_parent().avanzar_paso(2, "Revisa la hora en el reloj.")
 	else:
 		marcando_actual = ""

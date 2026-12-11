@@ -10,7 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://ckfj3iqahqlhb" path="res://personajes para dialogos/papa/PadreDesesperado (1).png" id="8_podg1"]
 [ext_resource type="AudioStream" uid="uid://w7fbbgf4d22y" path="res://sonidos/Telefono.mp3" id="9_gh7me"]
 [ext_resource type="Texture2D" uid="uid://chvm04fwqlxcu" path="res://Escenas/NotaNumTeléfono3 (1).png" id="10_1i732"]
-[ext_resource type="Script" uid="uid://djisgg8hbd0xh" path="res://Codigo/nota_numeros.gd" id="10_gs04w"]
+[ext_resource type="Script" uid="uid://cewmwrk7lw16s" path="res://Codigo/nota_noche.gd" id="10_n426q"]
+[ext_resource type="Texture2D" uid="uid://b7gei2m822trr" path="res://personajes para dialogos/papa/80 sin título_20261202235008.png" id="12_063u6"]
 [ext_resource type="Script" uid="uid://d2tsyokcsdpvg" path="res://Codigo/reloj_noche.gd" id="12_podg1"]
 [ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="13_y3n4l"]
 
@@ -54,10 +55,10 @@ font_weight = 600
 size = Vector2(61.5, 51.5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s7rlf"]
-radius = 73.4983
+radius = 97.128784
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cvp5"]
-size = Vector2(308, 123.5)
+size = Vector2(308, 133.5)
 
 [node name="SalaPadreNoche" type="Node2D" unique_id=141656712]
 script = ExtResource("1_1i732")
@@ -188,7 +189,7 @@ zoom = Vector2(0.85, 0.5)
 
 [node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_wi2ks")]
 z_index = 2
-position = Vector2(118, -61)
+position = Vector2(-151, 367)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=819258854]
 script = ExtResource("3_em2wr")
@@ -290,13 +291,15 @@ scale = Vector2(1.5, 1.5)
 offset_transform_enabled = true
 offset_transform_scale = Vector2(3, 3)
 theme_override_fonts/font = SubResource("SystemFont_qt3od")
-text = "Contestar [E]"
+text = "Usar Teléfono [E]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Nota" type="Area2D" parent="." unique_id=1203747830]
 position = Vector2(-35, 2)
-script = ExtResource("10_gs04w")
+script = ExtResource("10_n426q")
+imagen_nota_grande = ExtResource("10_1i732")
+retrato_padre_normal = ExtResource("12_063u6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Nota" unique_id=690859245]
 position = Vector2(-31, 18)
@@ -308,21 +311,23 @@ scale = Vector2(0.03472222, 0.035346247)
 texture = ExtResource("10_1i732")
 
 [node name="Reloj" type="Area2D" parent="." unique_id=599994141]
-position = Vector2(213, -385)
+position = Vector2(199, -338)
 script = ExtResource("12_podg1")
 retrato_padre_desesperado = ExtResource("8_podg1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Reloj" unique_id=1828282460]
-position = Vector2(49, -32)
+position = Vector2(2, -3)
 shape = SubResource("CircleShape2D_s7rlf")
 
 [node name="Salida" type="Area2D" parent="." unique_id=1199024286]
 position = Vector2(-169, 601)
 script = ExtResource("13_y3n4l")
+escena_destino = "uid://d33mduydwd2dd"
 automatico_al_pisar = false
+texto_cartel = "[E] Salir"
 paso_minimo_requerido = 3
-mensaje_bloqueo = "Antes de salir debe llamar a los padres y revisar la hora"
+mensaje_bloqueo = "(Antes de salir debe llamar a los padres y revisar la hora)"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Salida" unique_id=1098034792]
-position = Vector2(13, -7.25)
+position = Vector2(13, -12.25)
 shape = SubResource("RectangleShape2D_0cvp5")

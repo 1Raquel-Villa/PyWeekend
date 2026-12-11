@@ -45,6 +45,7 @@ size = Vector2(97.74817, 154.00801)
 
 [sub_resource type="SystemFont" id="SystemFont_qt3od"]
 font_weight = 600
+subpixel_positioning = 0
 
 [node name="Node2D" type="Node2D" unique_id=141656712]
 
@@ -196,6 +197,7 @@ script = ExtResource("3_y6r3h")
 retrato_padre_normal = ExtResource("4_836ht")
 retrato_padre_enojado = ExtResource("5_xl24y")
 retrato_secretaria = ExtResource("7_45pfk")
+escena_sala_noche = "uid://h1v2fv4wugyn"
 
 [node name="CelularPixelArt(2)" type="Sprite2D" parent="Telefono" unique_id=2010224616]
 position = Vector2(7.519127, -14.903915)

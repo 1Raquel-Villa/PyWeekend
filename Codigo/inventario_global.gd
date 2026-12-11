@@ -104,12 +104,19 @@ func construir_interfaz() -> void:
 	texto_nota.add_theme_font_size_override("font_size", 22)
 	visor_nota.add_child(texto_nota)
 
-func agregar_objeto(nombre: String, icono: Texture2D, descripcion: String = "") -> bool:
+func agregar_objeto(nombre: String, icono: Texture2D, descripcion: String = "", pensamiento: String = "", retrato: Texture2D = null) -> bool:
 	if objetos.size() >= MAX_OBJETOS:
 		return false
-	objetos.append({"nombre": nombre, "icono": icono, "descripcion": descripcion})
+	objetos.append({
+		"nombre": nombre,
+		"icono": icono,
+		"descripcion": descripcion,
+		"pensamiento": pensamiento,
+		"retrato": retrato
+	})
 	actualizar_ranuras()
 	return true
+
 
 func tiene_objeto(nombre: String) -> bool:
 	for obj in objetos:
