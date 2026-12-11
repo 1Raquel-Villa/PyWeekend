@@ -76,4 +76,4 @@ func intentar_salir() -> void:
 	# Cambia a la escena de la calle y limpia el telón
 	Global.punto_aparicion = "desde_casa"
 	get_tree().change_scene_to_file(escena_destino)
-	capa.queue_free()
+	capa.queue_free() 
