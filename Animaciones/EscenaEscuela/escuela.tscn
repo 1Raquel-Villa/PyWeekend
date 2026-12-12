@@ -1,38 +1,155 @@
 [gd_scene format=3 uid="uid://bb2qeagfdrmg4"]
 
-[ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="2_rcluq"]
-[ext_resource type="Script" uid="uid://7rm1bhatdvlc" path="res://Animaciones/EscenaEscuela/porton.gd" id="3_00a8k"]
-[ext_resource type="Texture2D" uid="uid://dlyvr517c3v3" path="res://Animaciones/EscenaEscuela/escuelaAbierta.jpeg" id="4_158kj"]
-[ext_resource type="Texture2D" uid="uid://0ysdwq4qrydl" path="res://Animaciones/EscenaEscuela/EscuelaCerrada.jpeg" id="4_rcluq"]
-[ext_resource type="PackedScene" uid="uid://dqht6rldgtfdv" path="res://Animaciones/NPC-Amiga.tscn" id="5_00a8k"]
-[ext_resource type="PackedScene" uid="uid://bp6wrwluvpnan" path="res://Animaciones/EscenaEscuela/amigo.tscn" id="5_4kl2p"]
-[ext_resource type="Script" uid="uid://cxopyjw8iihj1" path="res://Animaciones/EscenaEscuela/dialogos.gd" id="6_00a8k"]
-[ext_resource type="Texture2D" uid="uid://di13ii15x7ggg" path="res://personajes para dialogos/amiga 2/82 sin título_20261203092905.png" id="6_hb02r"]
-[ext_resource type="Script" uid="uid://docxsyymqih5i" path="res://Animaciones/EscenaEscuela/entrada_bosque.gd" id="7_00a8k"]
+[ext_resource type="Texture2D" uid="uid://dlyvr517c3v3" path="res://Animaciones/EscenaEscuela/escuelaAbierta.jpeg" id="1_awtwk"]
+[ext_resource type="PackedScene" uid="uid://ciol880ov230e" path="res://Animaciones/EscenaEscuela/jugador_prueba.tscn" id="2_7pst4"]
+[ext_resource type="Script" uid="uid://7rm1bhatdvlc" path="res://Animaciones/EscenaEscuela/porton.gd" id="3_jdjiw"]
+[ext_resource type="Texture2D" uid="uid://0ysdwq4qrydl" path="res://Animaciones/EscenaEscuela/EscuelaCerrada.jpeg" id="4_oxlh1"]
+[ext_resource type="PackedScene" uid="uid://bp6wrwluvpnan" path="res://Animaciones/EscenaEscuela/amigo.tscn" id="5_mt2cc"]
+[ext_resource type="Script" uid="uid://cxopyjw8iihj1" path="res://Animaciones/EscenaEscuela/dialogos.gd" id="6_dgm2e"]
+[ext_resource type="Texture2D" uid="uid://b8t24kbnytxv0" path="res://Personajes/Juego-Amiga (1).png" id="6_lmequ"]
+[ext_resource type="Script" uid="uid://docxsyymqih5i" path="res://Animaciones/EscenaEscuela/entrada_bosque.gd" id="8_ak8b8"]
+[ext_resource type="Script" uid="uid://rfei4fxd58je" path="res://Animaciones/EscenaEscuela/arbol_profundidad.gd" id="9_ak8b8"]
+[ext_resource type="Script" uid="uid://dc14h1f2njv04" path="res://Animaciones/EscenaEscuela/arbol2_profundidad.gd" id="10_wkv31"]
+[ext_resource type="Script" uid="uid://b206rhendfh3u" path="res://Animaciones/EscenaEscuela/poste_profundidad.gd" id="11_4qkwh"]
+[ext_resource type="Script" uid="uid://cqenfqg78dxl4" path="res://Animaciones/EscenaEscuela/muro_profundidad.gd" id="12_ie88l"]
+[ext_resource type="Script" uid="uid://c5mb003j61q22" path="res://Animaciones/EscenaEscuela/pilar_profundidad.gd" id="13_dt7fy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h7mn"]
+size = Vector2(24, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
-size = Vector2(144, 97)
+size = Vector2(144, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
 size = Vector2(90, 30)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
-size = Vector2(118.33325, 20)
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4ipm"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(626, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnj2g"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(939, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol2pj"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(626, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhd8q"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(313, 939, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrgj0"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(626, 0, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tteaw"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(313, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do4e1"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(313, 0, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1r2ty"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(313, 313, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jficl"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(626, 313, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk1oy"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(0, 939, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuons"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(0, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btxsu"]
+atlas = ExtResource("6_lmequ")
+region = Rect2(0, 313, 313, 313)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ak8b8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4ipm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnj2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol2pj")
+}],
+"loop": 1,
+"name": &"Amiga-Abajo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhd8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrgj0")
+}],
+"loop": 1,
+"name": &"Amiga-Arriba",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tteaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do4e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1r2ty")
+}],
+"loop": 1,
+"name": &"Amiga-Derecha",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jficl")
+}],
+"loop": 1,
+"name": &"Amiga-Frente",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gk1oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuons")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btxsu")
+}],
+"loop": 1,
+"name": &"Amiga-Izquierda",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jc63w"]
 size = Vector2(100, 100)
 
 [node name="escuela" type="Node2D" unique_id=1314491361]
+y_sort_enabled = true
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=192329061]
-texture = ExtResource("4_158kj")
+texture = ExtResource("4_oxlh1")
 centered = false
 
 [node name="obstaculos" type="StaticBody2D" parent="." unique_id=182810282]
 
 [node name="edificio" type="CollisionPolygon2D" parent="obstaculos" unique_id=947245987]
 position = Vector2(492, 296)
-polygon = PackedVector2Array(-2, -1, 101, -3, 102, -41, 322, -40, 324, -1, 426, 0, 423, 163, 405, 163, 405, 175, 252, 175, 251, 186, 171, 186, 170, 176, 18, 177, 17, 162, 1, 161, 1, 17)
+polygon = PackedVector2Array(-2, -1, 101, -3, 102, -41, 322, -40, 324, -1, 426, 0, 423, 175, 408, 174, 407, 195, 254, 197, 171, 198, 18, 197, 18, 174, 1, 173, 1, 17)
 
 [node name="bosque izquieda abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=1614896639]
 position = Vector2(243, 594)
@@ -43,21 +160,16 @@ position = Vector2(1196, 590)
 polygon = PackedVector2Array(214, 17, 213, -83, 211, -222, -36, -193, 9, 16)
 
 [node name="paredIzquierda" type="CollisionPolygon2D" parent="obstaculos" unique_id=958126476]
-position = Vector2(3, 609)
-polygon = PackedVector2Array(23, -3, 644, -1, 650, 40, 465, 38, 467, 57, 349, 60, 351, 33, -2, 33, -2, -4)
+position = Vector2(8, 603)
+polygon = PackedVector2Array(646, 28, 645, 41, 465, 38, 467, 57, 349, 60, 351, 33, -4, 40, -3, 20)
 
 [node name="paredDerecha" type="CollisionPolygon2D" parent="obstaculos" unique_id=860342292]
-position = Vector2(1419, 611)
-polygon = PackedVector2Array(-4, -1, -665, -1, -665, 34, -541, 28, -541, 52, -484, 50, -484, 28, -452, 29, -453, 50, -398, 50, -395, 22, -380, 25, -380, 50, -360, 49, -361, 29, -122.992676, 29, -10, 29)
+position = Vector2(1416, 610)
+polygon = PackedVector2Array(-8, 24, -661, 18, -660, 33, -536, 32, -536, 46, -482, 43, -483, 32, -444, 28, -444, 49, -397, 46, -395, 22, -380, 25, -380, 50, -360, 49, -361, 29, -122.992676, 29, -8, 30)
 
 [node name="bosqueArriba" type="CollisionPolygon2D" parent="obstaculos" unique_id=1597289102]
 position = Vector2(-10, 404)
 polygon = PackedVector2Array(6, -3, 296, 8, 502, -107, 606, -148, 824, -151, 1081, -77, 1174, -9, 1421, -39, 1421, -406, 8, -406)
-
-[node name="planta" type="CollisionPolygon2D" parent="obstaculos" unique_id=1619159524]
-position = Vector2(6.62088, 22.002441)
-scale = Vector2(0.9817707, 0.96052665)
-polygon = PackedVector2Array(392, 543, 484.20587, 542.40826, 484, 510, 394, 508)
 
 [node name="borde" type="CollisionPolygon2D" parent="obstaculos" unique_id=1494126413]
 position = Vector2(-392, 134)
@@ -75,16 +187,26 @@ polygon = PackedVector2Array(-926, 575, 490, 578, 490, 569, -926, 569)
 polygon = PackedVector2Array(597, 754, 605, 754, 604, 728, 597, 726)
 
 [node name="poste4" type="CollisionPolygon2D" parent="obstaculos" unique_id=772215389]
-position = Vector2(-159, -268)
+position = Vector2(-97.28125, -43.3584)
+scale = Vector2(0.8958333, 0.70833343)
 polygon = PackedVector2Array(597, 754, 612, 752, 611, 700, 598, 702)
 
 [node name="poste3" type="CollisionPolygon2D" parent="obstaculos" unique_id=1894226720]
-position = Vector2(-235, -223)
+position = Vector2(-234.99939, -4.700348)
+scale = Vector2(0.99999905, 0.7163466)
 polygon = PackedVector2Array(597, 754, 605, 754, 603, 702, 598, 702)
 
 [node name="poste2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1522247986]
 position = Vector2(206, -1)
 polygon = PackedVector2Array(597, 754, 605, 754, 604, 728, 598, 729)
+
+[node name="pilarIzquierdo" type="CollisionShape2D" parent="obstaculos" unique_id=1877527297]
+position = Vector2(644, 649)
+shape = SubResource("RectangleShape2D_7h7mn")
+
+[node name="pilarDerecho" type="CollisionShape2D" parent="obstaculos" unique_id=791714191]
+position = Vector2(763, 644)
+shape = SubResource("RectangleShape2D_7h7mn")
 
 [node name="spawnJugador" type="Marker2D" parent="." unique_id=1179605442]
 position = Vector2(704, 715)
@@ -95,23 +217,19 @@ position = Vector2(575, 560)
 [node name="spawnAmigo3" type="Marker2D" parent="." unique_id=92127140]
 position = Vector2(830, 560)
 
-[node name="Ninuo" parent="." unique_id=2109329900 instance=ExtResource("2_rcluq")]
+[node name="jugadorPrueba" parent="." unique_id=2109329900 instance=ExtResource("2_7pst4")]
 position = Vector2(704, 715)
-scale = Vector2(0.45, 0.45)
 
-[node name="Camera2D" type="Camera2D" parent="Ninuo" unique_id=258322597]
-limit_left = 0
-limit_top = 0
-rotation_smoothing_enabled = true
+[node name="Camera2D" type="Camera2D" parent="jugadorPrueba" unique_id=258322597]
 
 [node name="porton" type="Area2D" parent="." unique_id=1954475109]
 position = Vector2(704, 625)
-script = ExtResource("3_00a8k")
-imagen_abierta = ExtResource("4_158kj")
-imagen_cerrada = ExtResource("4_rcluq")
+script = ExtResource("3_jdjiw")
+imagen_abierta = ExtResource("1_awtwk")
+imagen_cerrada = ExtResource("4_oxlh1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="porton" unique_id=1360261671]
-position = Vector2(0, 6.5)
+position = Vector2(0, 22)
 shape = SubResource("RectangleShape2D_uj04i")
 
 [node name="barrera" type="StaticBody2D" parent="porton" unique_id=1803964649]
@@ -129,57 +247,32 @@ theme_override_font_sizes/font_size = 20
 text = "[E] Cerrar portón"
 horizontal_alignment = 1
 
-[node name="Amigo2" parent="." unique_id=361027000 node_paths=PackedStringArray("objetivo") instance=ExtResource("5_4kl2p")]
-position = Vector2(616, 548)
-scale = Vector2(0.6, 0.6)
-nombre_amigo = "Mateo"
-objetivo = NodePath("../Ninuo")
+[node name="Amigo2" parent="." unique_id=361027000 node_paths=PackedStringArray("objetivo") instance=ExtResource("5_mt2cc")]
+position = Vector2(575, 560)
+nombre = "Amigo1"
+dialogo = "Ñaños confirmen ¿Nos fugamos de clases?"
+objetivo = NodePath("../Amigo3")
 
-[node name="Amigo3" parent="." unique_id=1177206406 node_paths=PackedStringArray("objetivo") instance=ExtResource("5_4kl2p")]
+[node name="Amigo3" parent="." unique_id=1177206406 node_paths=PackedStringArray("objetivo") instance=ExtResource("5_mt2cc")]
 position = Vector2(830, 560)
-nombre_amigo = "Camila"
-retrato_amigo = ExtResource("6_hb02r")
-objetivo = NodePath("../Ninuo")
+dialogo = ""
+objetivo = NodePath("../jugadorPrueba")
 
-[node name="NPC-Amigo" parent="Amigo3" index="0" unique_id=997118775]
-visible = false
-
-[node name="CollisionShape2D2" parent="Amigo3/NPC-Amigo" index="2" unique_id=1983590403]
-visible = false
-position = Vector2(1, 24)
-
-[node name="interaccion" parent="Amigo3" index="1" unique_id=721800131]
-position = Vector2(49, -1)
-
-[node name="CollisionShape2D" parent="Amigo3/interaccion" index="0" unique_id=707673625]
-position = Vector2(-48.999996, -4.9999995)
-scale = Vector2(0.6, 0.6)
-
-[node name="mensaje" parent="Amigo3" index="2" unique_id=1495391070]
-offset_left = -7.0
-offset_top = -59.0
-offset_right = 121.0
-offset_bottom = -36.0
-
-[node name="Amiga" parent="Amigo3" unique_id=1845115007 instance=ExtResource("5_00a8k")]
-position = Vector2(-1, -7)
-scale = Vector2(0.25, 0.25)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Amigo3/Amiga" unique_id=897715379]
-position = Vector2(4.166748, 116.66675)
-shape = SubResource("RectangleShape2D_s7wsd")
+[node name="AnimatedSprite2D" parent="Amigo3" index="4" unique_id=1152095581]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_ak8b8")
+animation = &"Amiga-Izquierda"
 
 [node name="dialogos" type="CanvasLayer" parent="." unique_id=1290749767]
-script = ExtResource("6_00a8k")
+script = ExtResource("6_dgm2e")
 
 [node name="caja" type="Panel" parent="dialogos" unique_id=29433058]
-visible = false
 anchors_preset = -1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = -170.0
+offset_top = -166.0
 offset_right = -30.0
 offset_bottom = -25.0
 grow_horizontal = 2
@@ -195,18 +288,14 @@ theme_override_font_sizes/font_size = 24
 text = "Amigo1"
 
 [node name="texto" type="Label" parent="dialogos/caja" unique_id=192220450]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.018000001
-anchor_top = 0.31
-anchor_right = 0.98200005
-anchor_bottom = 0.72400004
-offset_left = 0.34399796
-offset_top = 0.049999237
-offset_right = -0.3441162
-offset_bottom = 0.019996643
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 1072.0
+offset_bottom = 105.0
 theme_override_font_sizes/font_size = 22
-text = "Hola amigo2"
+text = "hola amigo2"
 autowrap_mode = 3
 
 [node name="continuar" type="Label" parent="dialogos/caja" unique_id=1778662704]
@@ -243,9 +332,67 @@ text = "Habla con tus amigos"
 
 [node name="entradaBosque" type="Area2D" parent="." unique_id=1326884586]
 position = Vector2(1100, 430)
-script = ExtResource("7_00a8k")
+script = ExtResource("8_ak8b8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="entradaBosque" unique_id=1785819301]
 shape = SubResource("RectangleShape2D_jc63w")
+
+[node name="arbol1" type="Node2D" parent="." unique_id=1849919710]
+position = Vector2(365, 535)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbol1" unique_id=587748095]
+script = ExtResource("9_ak8b8")
+
+[node name="arbol2" type="Node2D" parent="." unique_id=1606561533]
+position = Vector2(444, 491)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbol2" unique_id=615792970]
+script = ExtResource("10_wkv31")
+
+[node name="posteVisual1" type="Node2D" parent="." unique_id=690084114]
+position = Vector2(601, 755)
+
+[node name="Polygon2D" type="Polygon2D" parent="posteVisual1" unique_id=1889846699]
+script = ExtResource("11_4qkwh")
+
+[node name="posteVisual2" type="Node2D" parent="." unique_id=829878368]
+position = Vector2(807, 755)
+
+[node name="Polygon2D" type="Polygon2D" parent="posteVisual2" unique_id=746852228]
+script = ExtResource("11_4qkwh")
+
+[node name="muroVisualIzquierdo" type="Node2D" parent="." unique_id=309446450]
+position = Vector2(0, 644)
+
+[node name="Polygon2D" type="Polygon2D" parent="muroVisualIzquierdo" unique_id=179852025]
+script = ExtResource("12_ie88l")
+
+[node name="muroVisualDerecho" type="Node2D" parent="." unique_id=1636581017]
+position = Vector2(774, 644)
+
+[node name="Polygon2D" type="Polygon2D" parent="muroVisualDerecho" unique_id=1960174083]
+script = ExtResource("12_ie88l")
+
+[node name="pilarIzqierdo" type="Node2D" parent="." unique_id=78754328]
+position = Vector2(644, 649)
+
+[node name="Polygon2D" type="Polygon2D" parent="pilarIzqierdo" unique_id=999154962]
+script = ExtResource("13_dt7fy")
+
+[node name="pilarDerecho" type="Node2D" parent="." unique_id=90296117]
+position = Vector2(763, 649)
+
+[node name="Polygon2D" type="Polygon2D" parent="pilarDerecho" unique_id=594238205]
+script = ExtResource("13_dt7fy")
+
+[node name="portonVisual" type="Node2D" parent="." unique_id=711956972]
+y_sort_enabled = true
+position = Vector2(704, 642)
+
+[node name="cerrado" type="Polygon2D" parent="portonVisual" unique_id=104124886]
+
+[node name="abiertoIzquierdo" type="Polygon2D" parent="portonVisual" unique_id=1983500036]
+
+[node name="abiertoDerecho" type="Polygon2D" parent="portonVisual" unique_id=622622583]
 
 [editable path="Amigo3"]

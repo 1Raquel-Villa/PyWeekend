@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var caja = $caja
 @onready var nombre = $caja/nombre
 @onready var texto = $caja/texto
-@onready var jugador = $"../Ninuo"
+@onready var jugador = $"../jugadorPrueba"
 @onready var mision = $objetivos/mision
 
 var activo: bool = false
