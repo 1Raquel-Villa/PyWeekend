@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dxc85nx8ooea0" path="res://personajes para dialogos/papa/80 sin título_20261202235017.png" id="4_836ht"]
 [ext_resource type="AudioStream" uid="uid://w7fbbgf4d22y" path="res://sonidos/Telefono.mp3" id="4_ha1y6"]
 [ext_resource type="Texture2D" uid="uid://djwdtl454e512" path="res://personajes para dialogos/papa/80 sin título_20261202235012.png" id="5_xl24y"]
-[ext_resource type="Texture2D" uid="uid://cen20s681btdr" path="res://personajes para dialogos/SiluetasLlamadas/SiluetaSecretaria (1).png" id="7_45pfk"]
+[ext_resource type="Texture2D" uid="uid://ybnf2qhtbccs" path="res://personajes para dialogos/SiluetasLlamadas/Secretaria.png" id="7_45pfk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tqkrt"]
 size = Vector2(193.5, 263)

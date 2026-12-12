@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://sx1chnwthlex" path="res://Scriptsss/pasos.gd" id="4_iba8j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ihvl1"]
-size = Vector2(139, 161)
+size = Vector2(111, 116)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_58521"]
 atlas = ExtResource("1_fs2px")
@@ -124,7 +124,7 @@ animations = [{
 script = ExtResource("1_cjgw1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=377907367]
-position = Vector2(-2.5, 47.5)
+position = Vector2(-1.5, 70)
 shape = SubResource("RectangleShape2D_ihvl1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=99577903]

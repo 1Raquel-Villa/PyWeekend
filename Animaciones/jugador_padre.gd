@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const speed = 150
+const speed = 200
 var current_dir = "none"
 var puede_moverse: bool = true
 

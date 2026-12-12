@@ -4,6 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://rrxk8xqn357g" path="res://Character/padre.tscn" id="2_bd1am"]
 [ext_resource type="Script" uid="uid://moxnar6h1epk" path="res://Scriptsss/Door.gd" id="3_l20ap"]
 [ext_resource type="PackedScene" uid="uid://bv7j8frwexrrh" path="res://Animaciones/NPC-Abuelo.tscn" id="4_8dcyr"]
+[ext_resource type="Texture2D" uid="uid://b7gei2m822trr" path="res://personajes para dialogos/papa/80 sin título_20261202235008.png" id="4_w5haj"]
+[ext_resource type="Script" uid="uid://cb0biqwoyh4wl" path="res://Escena - Biblioteca/dialogo_abuelo.gd" id="5_36mej"]
+[ext_resource type="Texture2D" uid="uid://mipjca6d6mya" path="res://personajes para dialogos/Abuelo/anciano (normal, dialogos).png" id="6_clm80"]
+[ext_resource type="Texture2D" uid="uid://caq6q0pkf5b2s" path="res://personajes para dialogos/Abuelo/anciano (irritado, confundido).png" id="7_7bg0h"]
+[ext_resource type="Texture2D" uid="uid://dcvqsece1mbhs" path="res://personajes para dialogos/papa/PadrePreocupado (1).png" id="8_w5haj"]
+[ext_resource type="Texture2D" uid="uid://cayw0kheylqtk" path="res://personajes para dialogos/papa/papá (confundido) (1).png" id="9_hatuk"]
+[ext_resource type="Texture2D" uid="uid://ckfj3iqahqlhb" path="res://personajes para dialogos/papa/PadreDesesperado (1).png" id="10_i3i4i"]
+[ext_resource type="Script" uid="uid://csux5pp0jmsk6" path="res://Animaciones/hud_padre.gd" id="11_7bg0h"]
+[ext_resource type="Texture2D" uid="uid://rkvxn871ilkp" path="res://personajes para dialogos/papa/papá (decidido).png" id="12_hatuk"]
+[ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="14_i3i4i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l16nb"]
 texture = ExtResource("1_j0175")
@@ -5518,6 +5528,12 @@ size = Vector2(130.5, 198)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
 size = Vector2(134, 151)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_s7wsd"]
+radius = 58.694122
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(82, 158)
+
 [node name="Node2D" type="Node2D" unique_id=625446742]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1691836688]
@@ -5526,7 +5542,7 @@ tile_map_data = PackedByteArray("AAADAAMAAAAAAAAAAAADAAQAAAAAAAEAAAADAAUAAAAAAAI
 tile_set = SubResource("TileSet_8w0r3")
 
 [node name="Padre" parent="." unique_id=1504392199 groups=["jugador"] instance=ExtResource("2_bd1am")]
-position = Vector2(157, 521)
+position = Vector2(143, 523)
 
 [node name="Colisiones" type="StaticBody2D" parent="." unique_id=1471264970]
 position = Vector2(-62, -41)
@@ -5544,6 +5560,7 @@ position = Vector2(-4, -43)
 script = ExtResource("3_l20ap")
 next_scene_path = "uid://bydv78gidei4d"
 requiere_interaccion = true
+retrato_padre_pensando = ExtResource("4_w5haj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/Area2D" unique_id=937953764]
 position = Vector2(747, 445)
@@ -5555,7 +5572,7 @@ offset_top = 359.0
 offset_right = 844.0
 offset_bottom = 394.0
 theme_override_font_sizes/font_size = 25
-text = "E para entrar"
+text = "[E] para entrar"
 
 [node name="PuertaBloqueo" type="StaticBody2D" parent="Colisiones" unique_id=1506227608]
 
@@ -5565,5 +5582,78 @@ shape = SubResource("RectangleShape2D_h4t55")
 
 [node name="Abuelo" parent="." unique_id=2006460151 instance=ExtResource("4_8dcyr")]
 position = Vector2(962, 511)
+
+[node name="ZonaAbuelo" type="Area2D" parent="Abuelo" unique_id=839455448]
+script = ExtResource("5_36mej")
+retrato_abuelo_normal = ExtResource("6_clm80")
+retrato_abuelo_serio = ExtResource("7_7bg0h")
+retrato_padre_preocupado = ExtResource("8_w5haj")
+retrato_padre_confundido = ExtResource("9_hatuk")
+retrato_padre_sorprendido = ExtResource("10_i3i4i")
+retrato_padre_decidido = ExtResource("12_hatuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Abuelo/ZonaAbuelo" unique_id=880861075]
+shape = SubResource("CircleShape2D_s7wsd")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=678348785]
+script = ExtResource("11_7bg0h")
+
+[node name="Objetivos" type="Panel" parent="HUD" unique_id=1500380879]
+anchors_preset = -1
+anchor_left = -0.675
+anchor_top = -0.846
+anchor_right = -0.38300002
+anchor_bottom = -0.592
+offset_left = 769.60004
+offset_top = 538.208
+offset_right = 890.216
+offset_bottom = 487.616
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 20)
+
+[node name="Titulo" type="Label" parent="HUD/Objetivos" unique_id=1171284328]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058000002
+anchor_top = 0.272
+anchor_right = 0.665
+anchor_bottom = 0.68100005
+offset_left = 8.918015
+offset_top = -17.191975
+offset_right = 9.054993
+offset_bottom = -12.41098
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+theme_override_font_sizes/font_size = 18
+text = "OBJETIVO ACTUAL:"
+horizontal_alignment = 1
+
+[node name="Tarea" type="Label" parent="HUD/Objetivos" unique_id=1112727295]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.082
+anchor_top = 0.67600006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -22.474003
+offset_top = -18.064003
+offset_right = -13.0
+offset_bottom = -22.651993
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 20
+text = "Ve al pueblo a buscar ayuda sobre La Tunda."
+
+[node name="IrDirectoCasa" type="Area2D" parent="." unique_id=954055642]
+position = Vector2(-13, 514)
+script = ExtResource("14_i3i4i")
+escena_destino = "uid://01qm3uledyj8"
+escena_si_padre_desperto = "uid://01qm3uledyj8"
+automatico_al_pisar = false
+texto_cartel = "[E] Ir a la casa"
+mensaje_bloqueo = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IrDirectoCasa" unique_id=1916536791]
+position = Vector2(17, 9)
+shape = SubResource("RectangleShape2D_s7wsd")
 
 [connection signal="body_entered" from="Colisiones/Area2D" to="Colisiones/Area2D" method="_on_body_entered"]

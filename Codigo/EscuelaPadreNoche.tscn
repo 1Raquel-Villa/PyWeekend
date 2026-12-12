@@ -131,17 +131,19 @@ shape = SubResource("RectangleShape2D_jc63w")
 anchors_preset = -1
 anchor_right = 0.26900002
 anchor_bottom = 0.215
-offset_right = 0.111968994
-offset_bottom = -0.32000732
+offset_right = 70.11197
+offset_bottom = -58.320007
 
 [node name="Titulo" type="Label" parent="HUD/Objetivos" unique_id=34291088]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.76900005
 anchor_bottom = 0.30200002
-offset_right = -79.390015
-offset_bottom = -13.978001
-scale = Vector2(2, 2)
+offset_left = 21.0
+offset_top = 7.0
+offset_right = -58.390015
+offset_bottom = 5.537998
+scale = Vector2(1.5, 1.5)
 offset_transform_enabled = true
 text = "OBJETIVO ACTUAL:"
 
@@ -152,13 +154,11 @@ anchor_left = 0.068
 anchor_top = 0.388
 anchor_right = 0.85600007
 anchor_bottom = 0.91700006
-offset_left = -0.08000183
-offset_top = 0.06799698
-offset_right = -81.360016
-offset_bottom = -24.463005
-scale = Vector2(1.5, 1.5)
-text = "Buscar la manera de 
-entrar a la escuela"
+offset_left = -3.840002
+offset_top = 9.571999
+offset_right = 1.7199707
+offset_bottom = -10.277008
+text = "Buscar la manera de entrar a la escuela"
 
 [node name="LlaveArbusto" type="Area2D" parent="." unique_id=1068959428]
 position = Vector2(479, 675)

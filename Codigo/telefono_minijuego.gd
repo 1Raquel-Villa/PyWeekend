@@ -4,6 +4,8 @@ extends Area2D
 @export var imagen_telefono_zoom: Texture2D
 @export var retrato_padre_preocupado: Texture2D
 @export var retrato_padre_desesperado: Texture2D
+@export var retrato_silueta_madreC: Texture2D
+@export var retrato_silueta_padreM: Texture2D
 
 @export_group("Números (5 dígitos)")
 @export var numero_camila: String = "48291"
@@ -160,7 +162,7 @@ func verificar_numero() -> void:
 		if sistema:
 			sistema.iniciar_dialogo([
 				{"nombre": "Papá", "texto": "¿Aló? Buenas noches, soy el papá de Ninuo... ¿Camila ya regresó?", "lado": "izq", "retrato": retrato_padre_preocupado},
-				{"nombre": "Madre de Camila (Voz)", "texto": "¡No! Pensábamos que seguía en casa de ustedes. ¡Estoy muy preocupada!", "lado": "ninguno"},
+				{"nombre": "Madre de Camila (Voz)", "texto": "¡No! Pensábamos que seguía en casa de ustedes. ¡Estoy muy preocupada!", "lado": "der", "retrato": retrato_silueta_madreC},
 				{"nombre": "Papá", "texto": "Tampoco está aquí... Llamaré a la casa de Mateo ahora mismo.", "lado": "izq", "retrato": retrato_padre_desesperado}
 			], jugador_ref)
 			await sistema.dialogo_terminado
@@ -170,7 +172,7 @@ func verificar_numero() -> void:
 		if sistema:
 			sistema.iniciar_dialogo([
 				{"nombre": "Papá", "texto": "¿Aló? Buenas noches, ¿Mateo está ahí con ustedes?", "lado": "izq", "retrato": retrato_padre_preocupado},
-				{"nombre": "Padre de Mateo (Voz)", "texto": "No señor, no ha llegado desde que salió para la escuela esta mañana.", "lado": "ninguno"},
+				{"nombre": "Padre de Mateo (Voz)", "texto": "No señor, no ha llegado desde que salió para la escuela esta mañana.", "lado": "der", "retrato":retrato_silueta_padreM},
 				{"nombre": "Papá", "texto": "Ninguno de los tres volvió... ¿Qué hora es ya?", "lado": "izq", "retrato": retrato_padre_desesperado}
 			], jugador_ref)
 			await sistema.dialogo_terminado

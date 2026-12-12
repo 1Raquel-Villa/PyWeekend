@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmq63ojk0keno"
-path="res://.godot/imported/Juego - Abuelo.png-370fde1979929ede61eaa238832e97ac.ctex"
+uid="uid://b1pjom18g2pbb"
+path="res://.godot/imported/Grimorio pixelado de La Tunda (1).png-549008deba364a5ab236ba8c7e291748.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Personajes/Juego - Abuelo.png"
-dest_files=["res://.godot/imported/Juego - Abuelo.png-370fde1979929ede61eaa238832e97ac.ctex"]
+source_file="res://Escenas/Grimorio pixelado de La Tunda (1).png"
+dest_files=["res://.godot/imported/Grimorio pixelado de La Tunda (1).png-549008deba364a5ab236ba8c7e291748.ctex"]
 
 [params]
 

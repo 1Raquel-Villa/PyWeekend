@@ -155,10 +155,17 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_I:
 		if visor_nota.visible:
 			visor_nota.visible = false
-		else:
-			for obj in objetos:
-				if obj["nombre"] == "Nota de Teléfonos":
-					imagen_nota_grande.texture = obj["icono"]
-					texto_nota.text = obj["descripcion"] + "\n[Presiona I para cerrar]"
-					visor_nota.visible = true
-					break
+			return
+		
+		# Revisa si tiene el Libro de La Tunda o la Nota de Teléfonos para mostrarlos en grande
+		for obj in objetos:
+			if obj["nombre"] == "Libro de La Tunda":
+				imagen_nota_grande.texture = obj["icono"]
+				texto_nota.text = "Libro: Leyendas del Ecuador (La Tunda)\n[Presiona I para cerrar]"
+				visor_nota.visible = true
+				return
+			elif obj["nombre"] == "Nota de Teléfonos":
+				imagen_nota_grande.texture = obj["icono"]
+				texto_nota.text = obj["descripcion"] + "\n[Presiona I para cerrar]"
+				visor_nota.visible = true
+				return

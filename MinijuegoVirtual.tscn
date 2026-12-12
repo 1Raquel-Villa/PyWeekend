@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1bmwoyfn8std"]
+
+[ext_resource type="Script" uid="uid://drudg11guul0u" path="res://minijuego_virtual.gd" id="1_ovxhe"]
+
+[node name="MiniJuegoVirtual" type="CanvasLayer" unique_id=281211374]
+script = ExtResource("1_ovxhe")

@@ -2,6 +2,7 @@ extends Area2D
 
 @export_file("*.tscn") var next_scene_path: String
 @export var requiere_interaccion: bool = false
+@export var retrato_padre_pensando: Texture2D
 
 var jugador_cerca := false
 var cambiando := false
@@ -46,8 +47,17 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _process(_delta: float) -> void:
 	if requiere_interaccion and jugador_cerca and not cambiando:
-		if Input.is_action_just_pressed("interactuar"):
-			print("Tecla E detectada. Cambiando de escena…")
+		if Input.is_action_just_pressed("interactuar") or Input.is_key_pressed(KEY_E):
+			var zona_abuelo = get_tree().current_scene.find_child("ZonaAbuelo", true, false)
+			if zona_abuelo != null and not zona_abuelo.conversacion_hecha:
+				var sistema = get_node_or_null("/root/SistemaDe_dialogo")
+				var padre = get_tree().current_scene.find_child("Padre", true, false)
+				if sistema != null and not sistema.activo:
+					sistema.iniciar_dialogo([
+						{"nombre": "Papá", "texto": "Ese señor me está viendo... tal vez sepa algo, me acercaré.", "lado": "izq", "retrato": retrato_padre_pensando}
+					], padre)
+				return
+			
 			iniciar_cambio()
 
 

@@ -3,10 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://c6lu8yj0f2tcs" path="res://Imagenes/Fondo Biblioteca/Biblioteca indoors.jpg" id="1_grnux"]
 [ext_resource type="PackedScene" uid="uid://uo2xuayie7i5" path="res://Character/padre_side.tscn" id="2_u2lsv"]
 [ext_resource type="Script" uid="uid://moxnar6h1epk" path="res://Scriptsss/Door.gd" id="3_8fc7h"]
+[ext_resource type="Texture2D" uid="uid://dy5vb4c2ef2pr" path="res://personajes para dialogos/Bibliotecario/bibliotecario (ignorando) (1).png" id="4_bw00o"]
 [ext_resource type="Script" uid="uid://c0v7i8mrh67uo" path="res://Scriptsss/libro_interactivo.gd" id="4_fou11"]
 [ext_resource type="Texture2D" uid="uid://ch7x6qt0ury5j" path="res://Imagenes/Fondo Biblioteca/Libro_Leyendas.png" id="5_fo2kk"]
+[ext_resource type="Texture2D" uid="uid://skc80tdxiq8r" path="res://personajes para dialogos/Bibliotecario/bibliotecario (1).png" id="5_su8gk"]
+[ext_resource type="Texture2D" uid="uid://b7gei2m822trr" path="res://personajes para dialogos/papa/80 sin título_20261202235008.png" id="6_4udfj"]
 [ext_resource type="PackedScene" uid="uid://b8i8jcoc87k10" path="res://Character/bibliotecario.tscn" id="6_fo2kk"]
 [ext_resource type="Texture2D" uid="uid://dji4akwlo6kyv" path="res://Escenas/Juego - Biblio.Dentro.jpeg" id="7_fpxcj"]
+[ext_resource type="Texture2D" uid="uid://b1pjom18g2pbb" path="res://Escenas/Grimorio pixelado de La Tunda (1).png" id="9_ch3cb"]
+[ext_resource type="Texture2D" uid="uid://rkvxn871ilkp" path="res://personajes para dialogos/papa/papá (decidido).png" id="10_cotl6"]
+[ext_resource type="Script" uid="uid://csux5pp0jmsk6" path="res://Animaciones/hud_padre.gd" id="11_su8gk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_05n26"]
 texture = ExtResource("1_grnux")
@@ -6163,7 +6169,7 @@ sources/0 = SubResource("TileSetAtlasSource_05n26")
 size = Vector2(138, 55)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
-size = Vector2(291.5, 70)
+size = Vector2(279, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w7mgy"]
 size = Vector2(117.5, 70.5625)
@@ -6175,13 +6181,13 @@ radius = 19.0
 radius = 26.683329
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4e15o"]
-size = Vector2(224, 106)
+size = Vector2(219, 106)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ydnqi"]
 size = Vector2(48, 33)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_10eym"]
-size = Vector2(38, 34.5)
+size = Vector2(64.5, 58.625)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtvhe"]
 size = Vector2(51, 14.75)
@@ -6196,7 +6202,7 @@ size = Vector2(198.25, 75)
 size = Vector2(197, 44.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nwfxe"]
-size = Vector2(47, 50)
+size = Vector2(47, 39)
 
 [node name="Underdoors_Biblioteca" type="Node2D" unique_id=1417410202]
 
@@ -6220,6 +6226,9 @@ position = Vector2(-42, 385)
 
 [node name="Bibliotecario" parent="ElementosOrdenables" unique_id=760298842 instance=ExtResource("6_fo2kk")]
 position = Vector2(392, 6)
+retrato_normal = ExtResource("4_bw00o")
+retrato_hablando = ExtResource("5_su8gk")
+padre_normal = ExtResource("6_4udfj")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1216154340]
 position = Vector2(-21, -37)
@@ -6229,7 +6238,7 @@ zoom = Vector2(0.75, 0.65)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=435291029]
 position = Vector2(0, -45)
-polygon = PackedVector2Array(-652, -21, -546, -189, -546, -252, -489, -253, -488, -222, -157, -217, -158, -391, -79, -394, -78, -215, 513, -216, 510, -103, 576, 128, 594, 202, 594, -66, 646, -66, 646, 89, 647, 205, 746, 202, 876, -243, 784, -643, -117, -663, -873, -609, -820, -86)
+polygon = PackedVector2Array(-652, -21, -546, -189, -545, -280, -485, -279, -486, -256, -156, -256, -158, -391, -79, -394, -79, -271, 512, -267, 510, -103, 576, 128, 594, 202, 594, -66, 646, -66, 646, 89, 647, 205, 746, 202, 876, -243, 784, -643, -117, -663, -873, -609, -820, -86)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1921978587]
 polygon = PackedVector2Array(-651, -68, -627, -66, -623, 211, -525, 210, -529, 301, -674, 303, -698, 352, -697, 370, -163, 368, -160, 304, -148, 305, -146, 350, -138, 360, -140, 426, -145, 432, -145, 442, -144, 480, 61, 478, 61, 444, 58, 431, 52, 418, 54, 354, 55, 340, 59, 308, 74, 305, 76, 369, 656, 369, 656, 157, 746, 157, 796, 375, 748, 506, 174, 564, -838, 531, -836, -129, -821, -132)
@@ -6239,7 +6248,7 @@ position = Vector2(-355, 273.5)
 shape = SubResource("RectangleShape2D_8w0r3")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=283469738]
-position = Vector2(422.25, 108)
+position = Vector2(428.5, 108)
 shape = SubResource("RectangleShape2D_h4t55")
 
 [node name="Cajas" type="CollisionShape2D" parent="StaticBody2D" unique_id=886000869]
@@ -6267,27 +6276,27 @@ position = Vector2(-502, 26)
 shape = SubResource("CircleShape2D_h4t55")
 
 [node name="mesa" type="CollisionShape2D" parent="StaticBody2D" unique_id=1216694231]
-position = Vector2(108, -42)
+position = Vector2(105.5, -42)
 shape = SubResource("RectangleShape2D_4e15o")
 
 [node name="mesa2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1348466639]
-position = Vector2(-178, -43)
+position = Vector2(-176, -47)
 shape = SubResource("RectangleShape2D_4e15o")
 
 [node name="silla" type="CollisionShape2D" parent="StaticBody2D" unique_id=1078593233]
-position = Vector2(-123, 34)
+position = Vector2(-123, 24)
 shape = SubResource("RectangleShape2D_ydnqi")
 
 [node name="silla2" type="CollisionShape2D" parent="StaticBody2D" unique_id=452102433]
-position = Vector2(-230, 34)
+position = Vector2(-230, 23)
 shape = SubResource("RectangleShape2D_ydnqi")
 
 [node name="silla3" type="CollisionShape2D" parent="StaticBody2D" unique_id=2088668803]
-position = Vector2(62, 34)
+position = Vector2(64, 28)
 shape = SubResource("RectangleShape2D_ydnqi")
 
 [node name="silla4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1623548922]
-position = Vector2(163, 33)
+position = Vector2(164, 28)
 shape = SubResource("RectangleShape2D_ydnqi")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=2109541085]
@@ -6295,7 +6304,7 @@ position = Vector2(-530, 130.5)
 shape = SubResource("RectangleShape2D_10eym")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=2072867914]
-position = Vector2(-504, -83)
+position = Vector2(-506.25, -97.3125)
 shape = SubResource("RectangleShape2D_10eym")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=993608217]
@@ -6337,7 +6346,7 @@ offset_top = 472.0
 offset_right = 117.0
 offset_bottom = 507.0
 theme_override_font_sizes/font_size = 25
-text = "E para salir"
+text = "[E]para salir"
 
 [node name="Puerta bloqueo" type="StaticBody2D" parent="." unique_id=125817098]
 
@@ -6347,9 +6356,11 @@ shape = SubResource("RectangleShape2D_cd40g")
 
 [node name="LibroInteractivo" type="Area2D" parent="." unique_id=2096121011]
 script = ExtResource("4_fou11")
+imagen_libro_abierto = ExtResource("9_ch3cb")
+retrato_padre_sorprendido = ExtResource("10_cotl6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LibroInteractivo" unique_id=1178322116]
-position = Vector2(440, -259)
+position = Vector2(440, -264.5)
 shape = SubResource("RectangleShape2D_nwfxe")
 
 [node name="TextoLibro" type="Label" parent="LibroInteractivo" unique_id=991280113]
@@ -6480,5 +6491,54 @@ position = Vector2(165, -128)
 texture = ExtResource("7_fpxcj")
 region_enabled = true
 region_rect = Rect2(529.6812, 400.57596, 58.312195, 28.827759)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1764620788]
+script = ExtResource("11_su8gk")
+
+[node name="Objetivos" type="Panel" parent="HUD" unique_id=1084186805]
+anchors_preset = -1
+anchor_left = -0.675
+anchor_top = -0.846
+anchor_right = -0.38300002
+anchor_bottom = -0.592
+offset_left = -7.3999634
+offset_top = 20.208008
+offset_right = 113.216
+offset_bottom = -30.384003
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 20)
+
+[node name="Titulo" type="Label" parent="HUD/Objetivos" unique_id=1035787680]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058000002
+anchor_top = 0.272
+anchor_right = 0.665
+anchor_bottom = 0.68100005
+offset_left = 8.918015
+offset_top = -17.191975
+offset_right = 9.054993
+offset_bottom = -12.41098
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+theme_override_font_sizes/font_size = 18
+text = "OBJETIVO ACTUAL:"
+horizontal_alignment = 1
+
+[node name="Tarea" type="Label" parent="HUD/Objetivos" unique_id=1364959007]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.082
+anchor_top = 0.67600006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.474003
+offset_top = -33.064003
+offset_right = -11.0
+offset_bottom = -11.0
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 20
+text = "Habla con el bibliotecario y busca un libro
+sobre la tunda"
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

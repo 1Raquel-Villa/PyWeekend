@@ -1,12 +1,20 @@
 [gd_scene format=3 uid="uid://01qm3uledyj8"]
 
+[ext_resource type="Script" uid="uid://ddusrpsu3487t" path="res://Codigo/gestor_casa_culto.gd" id="1_g1qhs"]
 [ext_resource type="PackedScene" uid="uid://bv7j8frwexrrh" path="res://Animaciones/NPC-Abuelo.tscn" id="1_njfu4"]
+[ext_resource type="Texture2D" uid="uid://cxib5ery4ll4b" path="res://Escenas/Juego-SalaNoche (1).png" id="2_2bik8"]
 [ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="2_l8ke1"]
+[ext_resource type="Texture2D" uid="uid://byplqojvffcn0" path="res://Escenas/SalaNocheMuebles (1).png" id="3_213nt"]
 [ext_resource type="Texture2D" uid="uid://cjqqu3jgpujoq" path="res://Escenas/Juego - Casa.Culto.png" id="3_ihvl1"]
-[ext_resource type="Script" uid="uid://dfmt5uf0k5ukb" path="res://calles_noche/zona_salida.gd" id="4_ihvl1"]
+[ext_resource type="Texture2D" uid="uid://bgvx5rffmwohk" path="res://Escenas/Rompecabezas de sello mágico pixel art.png" id="5_jqtgh"]
+[ext_resource type="Texture2D" uid="uid://rkvxn871ilkp" path="res://personajes para dialogos/papa/papá (decidido).png" id="6_vmecp"]
+[ext_resource type="Texture2D" uid="uid://djwdtl454e512" path="res://personajes para dialogos/papa/80 sin título_20261202235012.png" id="7_2dl87"]
+[ext_resource type="Texture2D" uid="uid://caq6q0pkf5b2s" path="res://personajes para dialogos/Abuelo/anciano (irritado, confundido).png" id="8_xrlmf"]
+[ext_resource type="AudioStream" uid="uid://dpl516e2xx28n" path="res://sonidos/AudioRezo.mp3" id="9_qk6jx"]
+[ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="12_jqtgh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kgah6"]
-size = Vector2(719.5, 112)
+size = Vector2(719.5, 89)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_36c8c"]
 size = Vector2(29, 439.5)
@@ -27,7 +35,7 @@ size = Vector2(287, 17.5)
 size = Vector2(89, 199.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjdka"]
-size = Vector2(60, 168.5)
+size = Vector2(52, 107.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahioh"]
 size = Vector2(155, 40)
@@ -48,8 +56,8 @@ size = Vector2(131, 140.64673)
 size = Vector2(36.829773, 26.84613)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_36c8c"]
-radius = 50.82538
-height = 102.16455
+radius = 43.266182
+height = 86.532364
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ua54f"]
 size = Vector2(52.5, 45)
@@ -64,14 +72,22 @@ size = Vector2(111, 38)
 size = Vector2(102.5, 94)
 
 [node name="CasaCulto" type="Node2D" unique_id=1038429075]
-position = Vector2(577, 326)
+script = ExtResource("1_g1qhs")
+fondo_sala_normal = ExtResource("2_2bik8")
+fondo_muebles_movidos = ExtResource("3_213nt")
+fondo_ritual_encendido = ExtResource("3_ihvl1")
+imagen_piezas_rompecabezas = ExtResource("5_jqtgh")
+retrato_padre_normal = ExtResource("6_vmecp")
+retrato_padre_frustrado = ExtResource("7_2dl87")
+retrato_abuelo_serio = ExtResource("8_xrlmf")
+sonido_rezos = ExtResource("9_qk6jx")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2119187706]
 
 [node name="Abuelo" parent="." unique_id=2006460151 instance=ExtResource("1_njfu4")]
 z_index = 2
-position = Vector2(-153, -72)
-scale = Vector2(0.4, 0.4)
+position = Vector2(45, 187)
+scale = Vector2(0.7, 0.7)
 
 [node name="EscenaY" type="Node2D" parent="." unique_id=829077119]
 y_sort_enabled = true
@@ -82,7 +98,7 @@ scale = Vector2(0.4, 0.4)
 
 [node name="Padre" parent="EscenaY" unique_id=851800650 instance=ExtResource("2_l8ke1")]
 z_index = 2
-position = Vector2(203, 83)
+position = Vector2(113.000015, 178)
 scale = Vector2(0.39999998, 0.39999998)
 
 [node name="PuertaSort" type="Node2D" parent="EscenaY" unique_id=424974554]
@@ -197,7 +213,7 @@ texture = ExtResource("3_ihvl1")
 position = Vector2(-2, 3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="sueloylimites" unique_id=1104443612]
-position = Vector2(-0.75, -253)
+position = Vector2(-0.75, -264.5)
 shape = SubResource("RectangleShape2D_kgah6")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="sueloylimites" unique_id=1713350054]
@@ -225,11 +241,11 @@ position = Vector2(-315.5, -62.75)
 shape = SubResource("RectangleShape2D_h3oci")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="sueloylimites" unique_id=1816228580]
-position = Vector2(310, 28.75)
+position = Vector2(314, -1.75)
 shape = SubResource("RectangleShape2D_kjdka")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="sueloylimites" unique_id=2111182384]
-position = Vector2(87.5, -159)
+position = Vector2(88, -196)
 shape = SubResource("RectangleShape2D_ahioh")
 
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="sueloylimites" unique_id=599190227]
@@ -255,7 +271,7 @@ rotation = -0.20635495
 shape = SubResource("RectangleShape2D_44fdt")
 
 [node name="CollisionShape2D15" type="CollisionShape2D" parent="sueloylimites" unique_id=2109469031]
-position = Vector2(207, -29)
+position = Vector2(210, -36)
 rotation = 3.0588112
 shape = SubResource("CapsuleShape2D_36c8c")
 
@@ -308,7 +324,8 @@ position = Vector2(2.5, 301)
 shape = SubResource("RectangleShape2D_qlmmh")
 
 [node name="ZonaSalida" type="Area2D" parent="." unique_id=163055400]
-script = ExtResource("4_ihvl1")
+script = ExtResource("12_jqtgh")
+automatico_al_pisar = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaSalida" unique_id=1895518810]
 position = Vector2(1.75, 279)

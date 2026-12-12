@@ -69,7 +69,7 @@ scale = Vector2(0.6, 0.6)
 
 [node name="T_Madre" parent="." unique_id=549487446 instance=ExtResource("16_fe1ta")]
 position = Vector2(346, 358)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.6, 0.6)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="T_Madre" unique_id=1069189408]
 position = Vector2(2.5, 91.66669)
