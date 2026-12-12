@@ -97,11 +97,12 @@ shape = SubResource("RectangleShape2D_s7wsd")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=5969615]
 position = Vector2(1153, 565)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=464522349]
-position = Vector2(0, 6)
-shape = SubResource("RectangleShape2D_bsk4f")
 script = ExtResource("3_bsk4f")
 escena_destino = "uid://d33mduydwd2dd"
 escena_si_padre_desperto = "uid://d33mduydwd2dd"
 texto_cartel = ""
+mensaje_bloqueo = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=464522349]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_bsk4f")
