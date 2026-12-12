@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://q2o8e2cow236"]
 
-[ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Jugador-Padre.tscn" id="1_0wlnm"]
-[ext_resource type="Texture2D" uid="uid://buk2wi1hxsuw7" path="res://Juego - Ciudad 2.jpeg" id="2_bsk4f"]
+[ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="1_0wlnm"]
+[ext_resource type="Texture2D" uid="uid://bnmrf67opypxk" path="res://Escenas/Juego - Ciudad 2.jpeg" id="2_0wlnm"]
+[ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="3_bsk4f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kgah6"]
 size = Vector2(1158.5, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_36c8c"]
-size = Vector2(894.25, 177)
+size = Vector2(894.25, 171.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ijthc"]
 size = Vector2(214.10667, 117.19122)
@@ -16,13 +17,18 @@ size = Vector2(214.10667, 117.19122)
 size = Vector2(201.66223, 82.85483)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prkoi"]
-size = Vector2(43, 263)
+size = Vector2(26, 191.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oj3gv"]
 size = Vector2(97.087036, 65)
 
-[node name="cidadnoche_tiendas" type="Node2D" unique_id=271043228]
-position = Vector2(6, -6)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(65, 158)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bsk4f"]
+size = Vector2(20, 116)
+
+[node name="Cidadnoche_tiendas" type="Node2D" unique_id=271043228]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1167829840]
 position = Vector2(562, 272)
@@ -33,15 +39,15 @@ limit_bottom = 648
 
 [node name="Padre" parent="." unique_id=851800650 instance=ExtResource("1_0wlnm")]
 z_index = 2
-position = Vector2(1073, 582)
+position = Vector2(1030, 562)
 scale = Vector2(0.6, 0.6)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1433778128]
 
 [node name="JuegoCiudad2" type="Sprite2D" parent="." unique_id=1944430855]
-position = Vector2(569.00006, 328.125)
+position = Vector2(578, 345)
 scale = Vector2(0.81392044, 0.83886725)
-texture = ExtResource("2_bsk4f")
+texture = ExtResource("2_0wlnm")
 
 [node name="suelo y limites" type="StaticBody2D" parent="." unique_id=444771302]
 
@@ -50,11 +56,11 @@ position = Vector2(571, 657)
 shape = SubResource("RectangleShape2D_kgah6")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="suelo y limites" unique_id=8638102]
-position = Vector2(704.875, 387)
+position = Vector2(704, 371.25)
 shape = SubResource("RectangleShape2D_36c8c")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="suelo y limites" unique_id=1101410550]
-position = Vector2(-3.999977, 439.00003)
+position = Vector2(85.00002, 414.00003)
 rotation = -0.33329728
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_ijthc")
@@ -65,14 +71,37 @@ rotation = 0.45632797
 shape = SubResource("RectangleShape2D_wqigk")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="suelo y limites" unique_id=1694655894]
-position = Vector2(105, 414)
+position = Vector2(118, 393.125)
 shape = SubResource("RectangleShape2D_prkoi")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="suelo y limites" unique_id=1798621440]
-position = Vector2(890.5, 386)
+position = Vector2(899, 372.25)
 shape = SubResource("RectangleShape2D_prkoi")
 
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="suelo y limites" unique_id=1158907393]
-position = Vector2(475.2024, 451.1638)
+position = Vector2(471, 435.00003)
 rotation = 0.5556177
 shape = SubResource("RectangleShape2D_oj3gv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1432889291]
+position = Vector2(5, 565)
+script = ExtResource("3_bsk4f")
+escena_destino = "uid://c8sj0uusbo337"
+escena_si_padre_desperto = "uid://cvta7lmpk760r"
+texto_cartel = ""
+mensaje_bloqueo = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=331784972]
+position = Vector2(22.5, 19)
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=5969615]
+position = Vector2(1153, 565)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=464522349]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_bsk4f")
+script = ExtResource("3_bsk4f")
+escena_destino = "uid://d33mduydwd2dd"
+escena_si_padre_desperto = "uid://d33mduydwd2dd"
+texto_cartel = ""

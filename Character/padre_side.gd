@@ -2,12 +2,16 @@ extends CharacterBody2D
 
 const speed = 100
 var current_dir = "none"
+var puede_moverse: bool = true
 
 func _physics_process(delta):
 	player_movement(delta)
 	
 func player_movement(delta):
-	
+	if not puede_moverse:
+		velocity = Vector2.ZERO   # frena cualquier inercia residual
+		move_and_slide()
+		return                    # no lee input, no se mueve
 	if Input.is_action_pressed("ui_right"):
 		current_dir = "right"
 		play_anim(1)

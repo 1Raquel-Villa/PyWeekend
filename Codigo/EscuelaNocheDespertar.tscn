@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://cvta7lmpk760r"]
+
+[ext_resource type="Texture2D" uid="uid://qp4o8bk82rca" path="res://Escenas/Juego - EscuelaNoche.png" id="1_llcwm"]
+[ext_resource type="Script" uid="uid://cypaqybpxbtva" path="res://Codigo/escuela_despertar.gd" id="1_vrscs"]
+[ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="2_fwd8w"]
+[ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="3_d1yfr"]
+[ext_resource type="Texture2D" uid="uid://ba18lp8huq24y" path="res://Escenas/Juego - EscuelaAbiertaNoche.png" id="9_tcu6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jc63w"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(37, 103)
+
+[node name="EscuelaDespertar" type="Node2D" unique_id=1314491361]
+script = ExtResource("1_vrscs")
+
+[node name="fondo" type="Sprite2D" parent="." unique_id=192329061]
+scale = Vector2(0.8297998, 0.83585316)
+texture = ExtResource("9_tcu6t")
+centered = false
+
+[node name="obstaculos" type="StaticBody2D" parent="." unique_id=182810282]
+
+[node name="edificio" type="CollisionPolygon2D" parent="obstaculos" unique_id=947245987]
+position = Vector2(492, 296)
+polygon = PackedVector2Array(-2, -1, 101, -3, 102, -41, 322, -40, 324, -1, 426, 0, 429, 154, 408, 153, 409, 169, 250, 168, 250, 178, 172, 179, 172, 168, 16, 167, 17, 149, 2, 151, 1, 17)
+
+[node name="bosque izquieda abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=1614896639]
+position = Vector2(243, 594)
+polygon = PackedVector2Array(-85, 12, -52, -51, -31, -130, -2, -197, -243, -190, -243, 12)
+
+[node name="bosque derecha abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=340586118]
+position = Vector2(1196, 590)
+polygon = PackedVector2Array(214, 17, 213, -83, 211, -222, 30, -200, 34, 11)
+
+[node name="paredIzquierda" type="CollisionPolygon2D" parent="obstaculos" unique_id=958126476]
+position = Vector2(3, 609)
+polygon = PackedVector2Array(22, 2, 657, 6, 655, 31, 466, 30, 467, 57, 346, 57, 348, 29, -5, 29, -5, 2)
+
+[node name="paredDerecha" type="CollisionPolygon2D" parent="obstaculos" unique_id=860342292]
+position = Vector2(1419, 611)
+polygon = PackedVector2Array(-4, -1, -665, -1, -665, 34, -541, 28, -541, 52, -484, 50, -484, 28, -452, 29, -453, 50, -398, 50, -395, 22, -380, 25, -380, 50, -360, 49, -361, 29, -122.992676, 29, -10, 29)
+
+[node name="bosqueArriba" type="CollisionPolygon2D" parent="obstaculos" unique_id=1597289102]
+position = Vector2(-10, 404)
+polygon = PackedVector2Array(6, -3, 249, -7, 502, -107, 606, -148, 824, -151, 1036, -139, 1219, -77, 1421, -39, 1421, -406, 8, -406)
+
+[node name="planta" type="CollisionPolygon2D" parent="obstaculos" unique_id=1619159524]
+position = Vector2(43.344967, 158.20288)
+scale = Vector2(0.9110724, 0.6837245)
+polygon = PackedVector2Array(398.1114, 518.35956, 490.31726, 517.76776, 491.33585, 482.37048, 397.62762, 483.41156)
+
+[node name="borde" type="CollisionPolygon2D" parent="obstaculos" unique_id=1494126413]
+position = Vector2(-392, 134)
+polygon = PackedVector2Array(391, 639, 396, 640, 395, 508, 389, 507)
+
+[node name="borde2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1688738872]
+position = Vector2(1015, 128)
+polygon = PackedVector2Array(392, 642, 398, 643, 395, 508, 389, 507, 389.802, 559.9365)
+
+[node name="borde3" type="CollisionPolygon2D" parent="obstaculos" unique_id=1942146501]
+position = Vector2(920, 196)
+polygon = PackedVector2Array(-926, 575, 490, 578, 490, 569, -926, 569)
+
+[node name="poste4" type="CollisionPolygon2D" parent="obstaculos" unique_id=772215389]
+position = Vector2(-159, -268)
+polygon = PackedVector2Array(597, 754, 612, 752, 611, 700, 598, 702)
+
+[node name="poste3" type="CollisionPolygon2D" parent="obstaculos" unique_id=1894226720]
+position = Vector2(-234.99939, -14.569031)
+scale = Vector2(0.99999905, 0.6923074)
+polygon = PackedVector2Array(598, 745, 606, 745, 604, 693, 599, 693, 598.427, 722.79224)
+
+[node name="spawnJugador" type="Marker2D" parent="." unique_id=1179605442]
+position = Vector2(704, 715)
+
+[node name="spawnAmigo2" type="Marker2D" parent="." unique_id=1827275265]
+position = Vector2(575, 560)
+
+[node name="spawnAmigo3" type="Marker2D" parent="." unique_id=92127140]
+position = Vector2(830, 560)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=258322597]
+position = Vector2(-144, 43)
+scale = Vector2(0.45, 0.45)
+zoom = Vector2(0.82, 0.85)
+limit_left = 0
+limit_top = 2
+limit_right = 9991207
+limit_bottom = 9993662
+rotation_smoothing_enabled = true
+
+[node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_fwd8w")]
+position = Vector2(1070, 452)
+scale = Vector2(0.4, 0.4)
+
+[node name="EntradaBosque" type="Area2D" parent="." unique_id=1326884586]
+position = Vector2(1139, 401)
+script = ExtResource("3_d1yfr")
+escena_destino = "uid://dxwsab3c65jbx"
+automatico_al_pisar = false
+texto_cartel = "[E] Entrar al bosque"
+mensaje_bloqueo = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntradaBosque" unique_id=1785819301]
+position = Vector2(37, -18)
+shape = SubResource("RectangleShape2D_jc63w")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1462139218]
+
+[node name="Objetivos" type="Panel" parent="HUD" unique_id=1671637861]
+anchors_preset = -1
+anchor_right = 0.26900002
+anchor_bottom = 0.215
+offset_right = 0.111968994
+offset_bottom = -0.32000732
+
+[node name="Titulo" type="Label" parent="HUD/Objetivos" unique_id=34291088]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.76900005
+anchor_bottom = 0.30200002
+offset_right = -79.390015
+offset_bottom = -13.978001
+scale = Vector2(2, 2)
+offset_transform_enabled = true
+text = "OBJETIVO ACTUAL:"
+
+[node name="Tarea" type="Label" parent="HUD/Objetivos" unique_id=686501060]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.068
+anchor_top = 0.388
+anchor_right = 0.85600007
+anchor_bottom = 0.91700006
+offset_left = -0.08000183
+offset_top = 0.06799698
+offset_right = -81.360016
+offset_bottom = -24.463005
+scale = Vector2(1.5, 1.5)
+text = "Buscar la manera de 
+entrar a la escuela"
+
+[node name="Postes" type="Sprite2D" parent="." unique_id=583114534]
+
+[node name="PosteLuzDer" type="Sprite2D" parent="Postes" unique_id=1710546111]
+position = Vector2(814, 715.99994)
+scale = Vector2(1, 0.84375024)
+texture = ExtResource("1_llcwm")
+region_enabled = true
+region_rect = Rect2(975.7608, 799.3325, 10.263184, 112.2276)
+
+[node name="PosteLuzDer2" type="Sprite2D" parent="Postes" unique_id=57693788]
+position = Vector2(814.06244, 686)
+scale = Vector2(0.8641358, 0.8214304)
+texture = ExtResource("1_llcwm")
+region_enabled = true
+region_rect = Rect2(969.63135, 812.8419, 23.092163, 14.233459)
+
+[node name="PosteLuzIzq" type="Sprite2D" parent="Postes" unique_id=400852685]
+position = Vector2(597, 715)
+scale = Vector2(1, 0.8437502)
+texture = ExtResource("1_llcwm")
+region_enabled = true
+region_rect = Rect2(975.7608, 799.3325, 10.263184, 112.2276)
+
+[node name="PosteLuzIzq2" type="Sprite2D" parent="Postes" unique_id=1053462930]
+position = Vector2(597, 685)
+scale = Vector2(0.8641358, 0.8214304)
+texture = ExtResource("1_llcwm")
+region_enabled = true
+region_rect = Rect2(969.63135, 812.8419, 23.092163, 14.233459)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1548879875]
+position = Vector2(1390, 697)
+script = ExtResource("3_d1yfr")
+escena_destino = "uid://q2o8e2cow236"
+escena_si_padre_desperto = "uid://q2o8e2cow236"
+texto_cartel = ""
+mensaje_bloqueo = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1258719585]
+position = Vector2(8.5, 11.5)
+shape = SubResource("RectangleShape2D_s7wsd")

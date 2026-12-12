@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dxwsab3c65jbx"]
+
+[ext_resource type="Texture2D" uid="uid://c1ujuntmpv6us" path="res://Imagenes/Bosques/Bosque_de_noche.jpeg" id="1_la78u"]
+[ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="2_la78u"]
+[ext_resource type="Script" uid="uid://byv6j4sk8gswy" path="res://Codigo/encuentro_tunda_padre.gd" id="4_i44vu"]
+[ext_resource type="Texture2D" uid="uid://cxumf3c5aqns1" path="res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234757.png" id="5_ldcho"]
+[ext_resource type="AudioStream" uid="uid://oksm843naljx" path="res://sonidos/GritoPadre.mp3" id="6_fp705"]
+[ext_resource type="PackedScene" uid="uid://cifph3w53kcso" path="res://Animaciones/NPC-TundaMadre.tscn" id="16_fe1ta"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(1408, 51)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
+size = Vector2(81.66669, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51o8a"]
+size = Vector2(196.5, 120)
+
+[node name="bosque" type="Node2D" unique_id=862808274]
+
+[node name="fondo" type="Sprite2D" parent="." unique_id=1765904430]
+scale = Vector2(1, 1.1041666)
+texture = ExtResource("1_la78u")
+centered = false
+
+[node name="obstaculos" type="StaticBody2D" parent="." unique_id=243578904]
+
+[node name="bosque superior" type="CollisionPolygon2D" parent="obstaculos" unique_id=667674346]
+position = Vector2(-563, -304)
+polygon = PackedVector2Array(557, 650, 864, 589, 1215, 550, 1466, 577, 1738, 688, 1979, 684, 1975, 299, 560, 299)
+
+[node name="bosque izquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=2142746310]
+position = Vector2(-551, -298)
+polygon = PackedVector2Array(549, 643, 766, 597, 686, 751, 677, 903, 630, 1090, 551, 1091)
+
+[node name="bosque derecho" type="CollisionPolygon2D" parent="obstaculos" unique_id=1218895790]
+position = Vector2(-553, -300)
+polygon = PackedVector2Array(1734, 680, 1988, 666, 1969, 1094, 1897, 1095, 1888, 888, 1796, 880)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obstaculos" unique_id=202016412]
+position = Vector2(704, 822.5)
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="Bosque" type="Sprite2D" parent="." unique_id=1957779531]
+
+[node name="Sprite2D" type="Sprite2D" parent="Bosque" unique_id=250793408]
+position = Vector2(144, 425)
+texture = ExtResource("1_la78u")
+region_enabled = true
+region_rect = Rect2(70.8887, 269.39038, 144.52185, 230.05011)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Bosque" unique_id=1736901910]
+position = Vector2(135, 568)
+texture = ExtResource("1_la78u")
+region_enabled = true
+region_rect = Rect2(70.8887, 483.53134, 127.3746, 55.90213)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=532127960]
+position = Vector2(704, 620)
+scale = Vector2(0.5, 0.5)
+limit_left = 0
+limit_top = 0
+limit_right = 11152
+limit_bottom = 850
+
+[node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_la78u")]
+position = Vector2(1267, 712)
+scale = Vector2(0.6, 0.6)
+
+[node name="T_Madre" parent="." unique_id=549487446 instance=ExtResource("16_fe1ta")]
+position = Vector2(346, 358)
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="T_Madre" unique_id=1069189408]
+position = Vector2(2.5, 91.66669)
+shape = SubResource("RectangleShape2D_s7rlf")
+
+[node name="destinoMadre" type="Marker2D" parent="." unique_id=2063191994]
+position = Vector2(1030, 560)
+
+[node name="oscuridad" type="CanvasModulate" parent="." unique_id=1144906691]
+
+[node name="finalEscena" type="CanvasLayer" parent="." unique_id=1599031877]
+layer = 10
+
+[node name="pantallaNegra" type="ColorRect" parent="finalEscena" unique_id=1109381764]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_visual_only = false
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="textoFinal" type="Label" parent="finalEscena/pantallaNegra" unique_id=659548598]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Fin del Prólogo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TiggerEncuentro" type="Area2D" parent="." unique_id=1419559951 node_paths=PackedStringArray("tunda_madre")]
+position = Vector2(488, 392)
+script = ExtResource("4_i44vu")
+tunda_madre = NodePath("../T_Madre")
+escena_5_despertar = "uid://cvta7lmpk760r"
+retrato_esposa_burla = ExtResource("5_ldcho")
+sonido_golpe = ExtResource("6_fp705")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TiggerEncuentro" unique_id=1502360606]
+position = Vector2(-105, -11)
+shape = SubResource("RectangleShape2D_51o8a")

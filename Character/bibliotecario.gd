@@ -1,128 +1,78 @@
-extends Area2D
+extends StaticBody2D
 
-@export var nombre_npc: String = "Bibliotecario"
-@export var retrato: Texture2D
-@export_multiline var lineas: PackedStringArray = [
-	"Bienvenido. Si buscas algo concreto, dime.",
-	"Buscaba un libro sobre leyendas urbanas.",
-]
-@export var nombres_por_linea: PackedStringArray = [
-	"Bibliotecario",
-	"Padre",
-]
-@export var retrato_en_linea: PackedInt32Array = [0, -1]
-@export var objetivo_al_terminar: String = "Revisa el libro marcado en la estantería."
+@export_group("Retratos del NPC")
+@export var retrato_normal: Texture2D
+@export var retrato_hablando: Texture2D
 
-@onready var aviso: Label = get_node_or_null("Aviso") as Label
+@export_group("Retratos del Padre")
+@export var padre_normal: Texture2D
 
+var zona_interaccion: Area2D = null
+var cartel_hablar: Label = null
 var jugador_cerca: bool = false
-
-
-func _root(nombre: String) -> Node:
-	return get_tree().root.get_node_or_null(nombre)
-
-
-func _dialogue_ui() -> Node:
-	return _root("DialogueUI")
-
-
-func _quest_hud() -> Node:
-	return _root("QuestHUD")
-
-
-func _dialogo_activo() -> bool:
-	var dialogue_ui := _dialogue_ui()
-	return dialogue_ui != null and bool(dialogue_ui.get("activo"))
+var jugador_ref: CharacterBody2D = null
+var hablado: bool = false
 
 
 func _ready() -> void:
-	if aviso:
-		aviso.hide()
+	zona_interaccion = get_node_or_null("ZonaInteraccion") as Area2D
+	cartel_hablar = get_node_or_null("Cartel") as Label
 
-	if not body_entered.is_connected(_on_body_entered):
-		body_entered.connect(_on_body_entered)
+	if zona_interaccion == null:
+		push_error("Bibliotecario: falta el nodo hijo 'ZonaInteraccion' (Area2D)")
+		return
+	if cartel_hablar == null:
+		push_error("Bibliotecario: falta el nodo hijo 'Cartel' (Label)")
+		return
 
-	if not body_exited.is_connected(_on_body_exited):
-		body_exited.connect(_on_body_exited)
+	cartel_hablar.visible = false   # nace oculto; solo sale al acercarse
 
-	var dialogue_ui := _dialogue_ui()
-	if dialogue_ui != null \
-			and dialogue_ui.has_signal("dialogo_terminado") \
-			and not dialogue_ui.is_connected("dialogo_terminado", _on_dialogo_terminado):
-		dialogue_ui.connect("dialogo_terminado", _on_dialogo_terminado)
+	zona_interaccion.body_entered.connect(_on_body_entered)
+	zona_interaccion.body_exited.connect(_on_body_exited)
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("jugador"):
-		return
-	if _dialogo_activo():
-		return
-
-	jugador_cerca = true
-	_mostrar_aviso("E hablar")
+	if body is CharacterBody2D and not hablado:
+		jugador_cerca = true
+		jugador_ref = body
+		cartel_hablar.visible = true
 
 
 func _on_body_exited(body: Node2D) -> void:
-	if not body.is_in_group("jugador"):
-		return
-
-	jugador_cerca = false
-	if aviso:
-		aviso.hide()
+	if body is CharacterBody2D:
+		jugador_cerca = false
+		cartel_hablar.visible = false
 
 
-func _process(_delta: float) -> void:
-	if jugador_cerca and not _dialogo_activo():
-		if Input.is_action_just_pressed("interactuar"):
-			hablar()
+func _input(event: InputEvent) -> void:
+	if jugador_cerca and not hablado \
+			and event is InputEventKey and event.pressed and event.keycode == KEY_V:
+		var dialogo = get_node_or_null("/root/SistemaDe_dialogo")
+		if dialogo == null:
+			push_error("Falta el autoload /root/SistemaDe_dialogo")
+			return
+		if dialogo.activo:
+			return
+		get_viewport().set_input_as_handled()   # que la V no avance el diálogo al abrirlo
+		iniciar_dialogo_npc(dialogo)
 
 
-func hablar() -> void:
-	var dialogue_ui := _dialogue_ui()
-	if dialogue_ui == null or not dialogue_ui.has_method("iniciar"):
-		push_error("Bibliotecario: DialogueUI no está listo.")
-		return
+func iniciar_dialogo_npc(dialogo: Node) -> void:
+	cartel_hablar.visible = false
 
-	if aviso:
-		aviso.hide()
+	var lineas: Array = [
+		{"nombre": "Bibliotecario", "texto": "Buenas noches ¿Le puedo ayudar en algo?", "lado": "der", "retrato": retrato_normal},
+		{"nombre": "Padre", "texto": "Buenas noches ¿Tiene algún libro sobre leyendas del Ecuador?", "lado": "izq", "retrato": padre_normal},
+		{"nombre": "Bibliotecario", "texto": "Uhhhhhh por las webas, me parece teníamos un libro.", "lado": "der", "retrato": retrato_hablando},
+		{"nombre": "Bibliotecario", "texto": "¡Vea! Pasa que yo entré a trabajar hace no mucho, pongale hace 2 semanas.", "lado": "der", "retrato": retrato_hablando},
+		{"nombre": "Bibliotecario", "texto": "Entonces no se bien donde estén colocados algunos libros.", "lado": "der", "retrato": retrato_hablando},
+		{"nombre": "Padre", "texto": "Mmmm ¿Lo puedo tomar prestado si lo encuentro?", "lado": "izq", "retrato": padre_normal},
+		{"nombre": "Bibliotecario", "texto": "Bueno amigo, pero dele rápido que estamos hasta las cachimbas con la hora de cerrada.", "lado": "der", "retrato": retrato_hablando},
+		{"nombre": "Padre", "texto": "Ok ... gracias.", "lado": "izq", "retrato": padre_normal},
+		]
 
-	dialogue_ui.call("iniciar", _construir_lineas())
-
-	var quest_hud := _quest_hud()
-	if quest_hud != null and quest_hud.has_method("set_objetivo") and not objetivo_al_terminar.is_empty():
-		quest_hud.call("set_objetivo", objetivo_al_terminar)
-
-
-func _construir_lineas() -> Array[Dictionary]:
-	var resultado: Array[Dictionary] = []
-
-	for i in lineas.size():
-		var nombre_linea: String = nombre_npc
-		if i < nombres_por_linea.size() and not nombres_por_linea[i].is_empty():
-			nombre_linea = nombres_por_linea[i]
-
-		var textura_linea: Texture2D = null
-		if i < retrato_en_linea.size():
-			var indice_retrato: int = retrato_en_linea[i]
-			if indice_retrato == 0:
-				textura_linea = retrato
-
-		resultado.append({
-			"nombre": nombre_linea,
-			"texto": lineas[i],
-			"retrato": textura_linea,
-		})
-
-	return resultado
-
-
-func _on_dialogo_terminado() -> void:
-	if jugador_cerca and not _dialogo_activo():
-		_mostrar_aviso("E hablar")
-
-
-func _mostrar_aviso(texto: String) -> void:
-	if aviso == null:
-		return
-	aviso.text = texto
-	aviso.show()
+	dialogo.iniciar_dialogo(lineas, jugador_ref)   # ← pasa el jugador: así se congela
+	await dialogo.dialogo_terminado
+	hablado = true
+	if jugador_cerca:
+		cartel_hablar.visible = true

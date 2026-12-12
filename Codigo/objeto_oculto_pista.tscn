@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bl7qiq0t2djas"]
+
+[ext_resource type="Script" uid="uid://baoeoo54jnyj" path="res://Codigo/objeto_oculto_pista.gd" id="1_5w0yr"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1007104000]
+script = ExtResource("1_5w0yr")

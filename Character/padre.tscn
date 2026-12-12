@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dsipa80dse8le" path="res://Imagenes/Personajes/Padre/Padre.png" id="1_40xnp"]
 [ext_resource type="Script" uid="uid://j14nw8aonyk0" path="res://Scriptsss/padre.gd" id="1_wm818"]
-[ext_resource type="AudioStream" uid="uid://cooalocbsc2uq" path="res://Sonidos/universfield-footsteps-walking-278819.mp3.mp3" id="3_gjxfv"]
+[ext_resource type="AudioStream" uid="uid://cooalocbsc2uq" path="res://sonidos/universfield-footsteps-walking-278819.mp3.mp3" id="3_gjxfv"]
 [ext_resource type="Script" uid="uid://sx1chnwthlex" path="res://Scriptsss/pasos.gd" id="4_nf5so"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wm818"]
@@ -189,20 +189,20 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h4t55"]
-radius = 23.0
-height = 46.0
+radius = 36.0
+height = 134.0
 
 [node name="Padre" type="CharacterBody2D" unique_id=1504392199]
 script = ExtResource("1_wm818")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=483772927]
-position = Vector2(-0.99999905, 8)
+position = Vector2(4.9999995, 8)
 scale = Vector2(0.60622996, 0.5615016)
 sprite_frames = SubResource("SpriteFrames_8w0r3")
 animation = &"Default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1311067724]
-position = Vector2(-1, 36)
+position = Vector2(6, 15)
 shape = SubResource("CapsuleShape2D_h4t55")
 
 [node name="Pasos" type="AudioStreamPlayer2D" parent="." unique_id=1315180324]

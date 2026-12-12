@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://skgtidtryvxo" path="res://Imagenes/Fondo Biblioteca/Biblioteca outdoors.jpeg" id="1_j0175"]
 [ext_resource type="PackedScene" uid="uid://rrxk8xqn357g" path="res://Character/padre.tscn" id="2_bd1am"]
 [ext_resource type="Script" uid="uid://moxnar6h1epk" path="res://Scriptsss/Door.gd" id="3_l20ap"]
+[ext_resource type="PackedScene" uid="uid://bv7j8frwexrrh" path="res://Animaciones/NPC-Abuelo.tscn" id="4_8dcyr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l16nb"]
 texture = ExtResource("1_j0175")
@@ -5561,5 +5562,8 @@ text = "E para entrar"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/PuertaBloqueo" unique_id=1758719011]
 position = Vector2(745, 378.5)
 shape = SubResource("RectangleShape2D_h4t55")
+
+[node name="Abuelo" parent="." unique_id=2006460151 instance=ExtResource("4_8dcyr")]
+position = Vector2(962, 511)
 
 [connection signal="body_entered" from="Colisiones/Area2D" to="Colisiones/Area2D" method="_on_body_entered"]

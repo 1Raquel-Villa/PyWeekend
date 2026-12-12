@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://cmq63ojk0keno" path="res://Personajes/Juego - Abuelo.png" id="1_biqxv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
-radius = 78.0
-height = 222.0
+radius = 45.0
+height = 146.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lblrm"]
 atlas = ExtResource("1_biqxv")
@@ -126,12 +126,13 @@ animations = [{
 }]
 
 [node name="Abuelo" type="CharacterBody2D" unique_id=2006460151]
+motion_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455852944]
 shape = SubResource("CapsuleShape2D_s7wsd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1534333335]
-position = Vector2(-11, 1)
+position = Vector2(-9, 5)
+scale = Vector2(0.6666667, 0.6931818)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
 animation = &"Abuelo-Frente"
-frame_progress = 0.018486036
