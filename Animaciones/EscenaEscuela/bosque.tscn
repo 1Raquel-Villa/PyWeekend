@@ -14,6 +14,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
 size = Vector2(1408, 100)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_uj04i"]
+radius = 14.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_c4ipm"]
 atlas = ExtResource("5_ggjnf")
 region = Rect2(626, 626, 313, 313)
@@ -346,9 +349,55 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_uj04i"]
+resource_name = "res://Animaciones/EscenaEscuela/arbol_bosque1.gd"
+script/source = "extends Polygon2D
+
+func _ready():
+	texture = $\"../../fondo\".texture
+
+	var puntos = PackedVector2Array([
+		Vector2(1125, 278),
+		Vector2(1142, 308),
+		Vector2(1154, 327),
+		Vector2(1168, 348),
+		Vector2(1175, 365),
+		Vector2(1180, 378),
+		Vector2(1164, 387),
+		Vector2(1140, 394),
+		Vector2(1140, 405),
+		Vector2(1145, 415),
+		Vector2(1128, 423),
+		Vector2(1110, 417),
+		Vector2(1116, 404),
+		Vector2(1118, 393),
+		Vector2(1095, 389),
+		Vector2(1084, 380),
+		Vector2(1094, 366),
+		Vector2(1088, 353),
+		Vector2(1103, 339),
+		Vector2(1099, 326),
+		Vector2(1115, 306)
+	])
+
+	var puntos_locales = PackedVector2Array()
+
+	for punto in puntos:
+		puntos_locales.append(
+			punto - Vector2(1128, 420)
+		)
+
+	polygon = puntos_locales
+	uv = puntos
+
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+"
+
 [node name="bosque" type="Node2D" unique_id=862808274]
+y_sort_enabled = true
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=1765904430]
+z_index = -1
 texture = ExtResource("1_pt5ky")
 centered = false
 
@@ -356,7 +405,7 @@ centered = false
 
 [node name="bosque superior" type="CollisionPolygon2D" parent="obstaculos" unique_id=667674346]
 position = Vector2(-563, -304)
-polygon = PackedVector2Array(557, 650, 876, 667, 1215, 550, 1466, 577, 1738, 688, 1979, 684, 1975, 299, 560, 299)
+polygon = PackedVector2Array(557, 650, 876, 667, 1215, 550, 1466, 577, 1695, 597, 1725, 598, 1747, 684, 1979, 684, 1975, 299, 560, 299)
 
 [node name="bosque izquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=2142746310]
 position = Vector2(-551, -298)
@@ -369,6 +418,10 @@ polygon = PackedVector2Array(1734, 680, 1988, 666, 1971, 1056, 1896, 1058, 1888,
 [node name="CollisionShape2D" type="CollisionShape2D" parent="obstaculos" unique_id=202016412]
 position = Vector2(704, 798)
 shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="colisionArbol1" type="CollisionShape2D" parent="obstaculos" unique_id=1796095403]
+position = Vector2(1128, 409)
+shape = SubResource("CircleShape2D_uj04i")
 
 [node name="spawnJugador" type="Marker2D" parent="." unique_id=820132088]
 position = Vector2(704, 620)
@@ -545,5 +598,19 @@ theme_override_font_sizes/font_size = 32
 text = "Fin del Prólogo"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="gritoTunda" type="AudioStreamPlayer" parent="." unique_id=763835364]
+volume_db = -5.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="gritoTunda" unique_id=329978721]
+
+[node name="musicaSuspenso" type="AudioStreamPlayer" parent="." unique_id=286988458]
+volume_db = -8.0
+
+[node name="arbolBosque1" type="Node2D" parent="." unique_id=293783823]
+position = Vector2(1128, 420)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbolBosque1" unique_id=150236713]
+script = SubResource("GDScript_uj04i")
 
 [editable path="Amigo3"]
