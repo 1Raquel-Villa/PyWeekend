@@ -1,50 +1,411 @@
 [gd_scene format=3 uid="uid://bqiaiqd6eev30"]
 
-[ext_resource type="Texture2D" uid="uid://cxocfnhl28x4i" path="res://Escenas/Juego-Bosque.jpeg" id="1_doa2b"]
-[ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="2_dqvu0"]
+[ext_resource type="Texture2D" uid="uid://cxocfnhl28x4i" path="res://Escenas/Juego-Bosque.jpeg" id="1_pt5ky"]
+[ext_resource type="PackedScene" uid="uid://ciol880ov230e" path="res://Animaciones/EscenaEscuela/jugador_prueba.tscn" id="2_dqvu0"]
 [ext_resource type="Script" uid="uid://cxopyjw8iihj1" path="res://Animaciones/EscenaEscuela/dialogos.gd" id="3_2t5lx"]
 [ext_resource type="PackedScene" uid="uid://bp6wrwluvpnan" path="res://Animaciones/EscenaEscuela/amigo.tscn" id="4_mypcp"]
 [ext_resource type="Script" uid="uid://dohdjdjae7aqc" path="res://Animaciones/EscenaEscuela/encuentro_tunda.gd" id="5_6atdr"]
-[ext_resource type="Texture2D" uid="uid://euebweomx1tm" path="res://personajes para dialogos/amigo1/82 asustado sin título_20261204164242.png" id="5_386ek"]
-[ext_resource type="PackedScene" uid="uid://dqht6rldgtfdv" path="res://Animaciones/NPC-Amiga.tscn" id="5_p4dlc"]
-[ext_resource type="Texture2D" uid="uid://crlm00l8cxf8e" path="res://personajes para dialogos/amiga 2/82 asustada sin título_20261204164137.png" id="6_b38p5"]
-[ext_resource type="PackedScene" uid="uid://cifph3w53kcso" path="res://Animaciones/NPC-TundaMadre.tscn" id="9_b38p5"]
-[ext_resource type="AudioStream" uid="uid://bl1rdw06cu10v" path="res://sonidos/GritoNiños.mp3" id="9_ed8lp"]
-[ext_resource type="Texture2D" uid="uid://do6owun72b1us" path="res://personajes para dialogos/niño/79 sin título_20261202234927.png" id="9_necvl"]
-[ext_resource type="PackedScene" uid="uid://b18sv46146usv" path="res://Animaciones/NPC-Tunda.tscn" id="10_1ty0v"]
-[ext_resource type="AudioStream" uid="uid://becfc8syttpr7" path="res://sonidos/Suspenso.mp3" id="10_3xd27"]
-[ext_resource type="Texture2D" uid="uid://ce13ncl45suqa" path="res://personajes para dialogos/niño/79 sin título_20261202234912.png" id="10_nmfh6"]
-[ext_resource type="PackedScene" uid="uid://c8p76yr215xnj" path="res://Animaciones/Sala_EscenaPadre.tscn" id="11_3xd27"]
-[ext_resource type="Texture2D" uid="uid://crwse2bq5klvr" path="res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234827.png" id="11_ed8lp"]
-[ext_resource type="Texture2D" uid="uid://bej4ylqs6j8i6" path="res://personajes para dialogos/TundaReal (1).png" id="12_3xd27"]
+[ext_resource type="Texture2D" uid="uid://b8t24kbnytxv0" path="res://Personajes/Juego-Amiga (1).png" id="5_ggjnf"]
+[ext_resource type="Texture2D" uid="uid://dsdwy533463c5" path="res://icon.svg" id="6_ggjnf"]
+[ext_resource type="Texture2D" uid="uid://c1xwf7x4k4kql" path="res://Personajes/Juego-TundaPixel.png" id="8_og6dc"]
+[ext_resource type="Script" uid="uid://dxuekrwxw7cie" path="res://Animaciones/EscenaEscuela/animacion_personaje.gd" id="9_q51qx"]
+[ext_resource type="Texture2D" uid="uid://citopswkwo8sy" path="res://Personajes/Juego - Tunda.png" id="10_q51qx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
 size = Vector2(1408, 100)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
-size = Vector2(92.85718, 38.57141)
+[sub_resource type="CircleShape2D" id="CircleShape2D_uj04i"]
+radius = 14.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4ipm"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(626, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnj2g"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(939, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol2pj"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(626, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhd8q"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(313, 939, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrgj0"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(626, 0, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tteaw"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(313, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do4e1"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(313, 0, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1r2ty"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(313, 313, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jficl"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(626, 313, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk1oy"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(0, 939, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuons"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(0, 626, 313, 313)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btxsu"]
+atlas = ExtResource("5_ggjnf")
+region = Rect2(0, 313, 313, 313)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmi7l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4ipm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnj2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol2pj")
+}],
+"loop": 1,
+"name": &"Amiga-Abajo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhd8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrgj0")
+}],
+"loop": 1,
+"name": &"Amiga-Arriba",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tteaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do4e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1r2ty")
+}],
+"loop": 1,
+"name": &"Amiga-Derecha",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jficl")
+}],
+"loop": 1,
+"name": &"Amiga-Frente",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gk1oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuons")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btxsu")
+}],
+"loop": 1,
+"name": &"Amiga-Izquierda",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
 size = Vector2(220, 120)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
-size = Vector2(81.66669, 25)
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2tul"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(504, 528, 252, 264)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cvp5"]
-size = Vector2(74.166626, 20)
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkg6k"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(504, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v131c"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(252, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq6lr"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(504, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usqnk"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(252, 0, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f475"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(252, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1j70"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(252, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqp3"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(504, 264, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tq120"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(0, 528, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf4lu"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(0, 792, 252, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7scgc"]
+atlas = ExtResource("8_og6dc")
+region = Rect2(0, 264, 252, 264)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xvxw2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2tul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkg6k")
+}],
+"loop": 1,
+"name": &"TundaMadre-Abajo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v131c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aq6lr")
+}],
+"loop": 1,
+"name": &"TundaMadre-Arriba",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_usqnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f475")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1j70")
+}],
+"loop": 1,
+"name": &"TundaMadre-Derecha",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqp3")
+}],
+"loop": 1,
+"name": &"TundaMadre-Frente",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tq120")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf4lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7scgc")
+}],
+"loop": 1,
+"name": &"TundaMadre-Izquierda",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0v2d"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tdma"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(512, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh13i"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gipcf"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k73fj"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l12lj"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se7a0"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msysb"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clg24"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m8ur"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8lec"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ue0lu"]
+atlas = ExtResource("10_q51qx")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7u4ws"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0v2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tdma")
+}],
+"loop": 1,
+"name": &"Tunda-Abajo",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh13i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gipcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k73fj")
+}],
+"loop": 1,
+"name": &"Tunda-Arriba",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l12lj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se7a0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msysb")
+}],
+"loop": 1,
+"name": &"Tunda-Derecha",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clg24")
+}],
+"loop": 1,
+"name": &"Tunda-Frente",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m8ur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8lec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ue0lu")
+}],
+"loop": 1,
+"name": &"Tunda-Izquierda",
+"speed": 10.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_uj04i"]
+resource_name = "res://Animaciones/EscenaEscuela/arbol_bosque1.gd"
+script/source = "extends Polygon2D
+
+func _ready():
+	texture = $\"../../fondo\".texture
+
+	var puntos = PackedVector2Array([
+		Vector2(1125, 278),
+		Vector2(1142, 308),
+		Vector2(1154, 327),
+		Vector2(1168, 348),
+		Vector2(1175, 365),
+		Vector2(1180, 378),
+		Vector2(1164, 387),
+		Vector2(1140, 394),
+		Vector2(1140, 405),
+		Vector2(1145, 415),
+		Vector2(1128, 423),
+		Vector2(1110, 417),
+		Vector2(1116, 404),
+		Vector2(1118, 393),
+		Vector2(1095, 389),
+		Vector2(1084, 380),
+		Vector2(1094, 366),
+		Vector2(1088, 353),
+		Vector2(1103, 339),
+		Vector2(1099, 326),
+		Vector2(1115, 306)
+	])
+
+	var puntos_locales = PackedVector2Array()
+
+	for punto in puntos:
+		puntos_locales.append(
+			punto - Vector2(1128, 420)
+		)
+
+	polygon = puntos_locales
+	uv = puntos
+
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+"
 
 [node name="bosque" type="Node2D" unique_id=862808274]
+y_sort_enabled = true
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=1765904430]
-scale = Vector2(1, 1.1041666)
-texture = ExtResource("1_doa2b")
+z_index = -1
+texture = ExtResource("1_pt5ky")
 centered = false
 
 [node name="obstaculos" type="StaticBody2D" parent="." unique_id=243578904]
 
 [node name="bosque superior" type="CollisionPolygon2D" parent="obstaculos" unique_id=667674346]
 position = Vector2(-563, -304)
-polygon = PackedVector2Array(557, 650, 876, 667, 1215, 550, 1466, 577, 1738, 688, 1979, 684, 1975, 299, 560, 299)
+polygon = PackedVector2Array(557, 650, 876, 667, 1215, 550, 1466, 577, 1695, 597, 1725, 598, 1747, 684, 1979, 684, 1975, 299, 560, 299)
 
 [node name="bosque izquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=2142746310]
 position = Vector2(-551, -298)
@@ -58,6 +419,10 @@ polygon = PackedVector2Array(1734, 680, 1988, 666, 1971, 1056, 1896, 1058, 1888,
 position = Vector2(704, 798)
 shape = SubResource("RectangleShape2D_uj04i")
 
+[node name="colisionArbol1" type="CollisionShape2D" parent="obstaculos" unique_id=1796095403]
+position = Vector2(1128, 409)
+shape = SubResource("CircleShape2D_uj04i")
+
 [node name="spawnJugador" type="Marker2D" parent="." unique_id=820132088]
 position = Vector2(704, 620)
 
@@ -67,16 +432,11 @@ position = Vector2(650, 690)
 [node name="spawnJugador3" type="Marker2D" parent="." unique_id=1343080120]
 position = Vector2(758, 690)
 
-[node name="Ninuo" parent="." unique_id=2109329900 instance=ExtResource("2_dqvu0")]
+[node name="jugadorPrueba" parent="." unique_id=2109329900 instance=ExtResource("2_dqvu0")]
 position = Vector2(704, 620)
-scale = Vector2(0.5, 0.5)
 platform_wall_layers = 1
 
-[node name="Camera2D" type="Camera2D" parent="Ninuo" unique_id=532127960]
-limit_left = 0
-limit_top = 0
-limit_right = 11152
-limit_bottom = 850
+[node name="Camera2D" type="Camera2D" parent="jugadorPrueba" unique_id=532127960]
 
 [node name="dialogos" type="CanvasLayer" parent="." unique_id=572160891]
 script = ExtResource("3_2t5lx")
@@ -147,64 +507,48 @@ text = "Explora el bosque con tus amigos"
 
 [node name="Amigo2" parent="." unique_id=361027000 node_paths=PackedStringArray("objetivo") instance=ExtResource("4_mypcp")]
 position = Vector2(650, 690)
-scale = Vector2(0.7, 0.7)
-retrato_amigo = ExtResource("5_386ek")
-objetivo = NodePath("../Ninuo")
+dialogo = ""
+objetivo = NodePath("../jugadorPrueba")
 
 [node name="Amigo3" parent="." unique_id=439687585 node_paths=PackedStringArray("objetivo") instance=ExtResource("4_mypcp")]
 position = Vector2(758, 690)
-retrato_amigo = ExtResource("6_b38p5")
-objetivo = NodePath("../Ninuo")
+nombre = "Amigo3"
+dialogo = ""
+objetivo = NodePath("../Amigo2")
 
-[node name="NPC-Amigo" parent="Amigo3" index="0" unique_id=997118775]
-visible = false
+[node name="AnimatedSprite2D" parent="Amigo3" index="4" unique_id=1152095581]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_dmi7l")
+animation = &"Amiga-Izquierda"
 
-[node name="CollisionShape2D" parent="Amigo3/interaccion" parent_id_path=PackedInt32Array(439687585, 721800131) index="0" unique_id=707673625]
-position = Vector2(9, 9)
-scale = Vector2(0.65, 0.65)
-
-[node name="Amiga" parent="Amigo3" unique_id=1845115007 instance=ExtResource("5_p4dlc")]
-position = Vector2(9, 6)
-scale = Vector2(0.3, 0.3)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Amigo3/Amiga" unique_id=722146171]
-position = Vector2(5.7143555, 111.42863)
-scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_s7wsd")
-
-[node name="encuentroTunda" type="Area2D" parent="." unique_id=1023643071 node_paths=PackedStringArray("madre", "tunda_real")]
+[node name="encuentroTunda" type="Area2D" parent="." unique_id=1023643071]
 position = Vector2(704, 400)
 script = ExtResource("5_6atdr")
-sonido_grito = ExtResource("9_ed8lp")
-musica_suspenso = ExtResource("10_3xd27")
-madre = NodePath("../T_Madre")
-tunda_real = NodePath("../Tunda")
-siguiente_escena = ExtResource("11_3xd27")
-retrato_ninuo_normal = ExtResource("9_necvl")
-retrato_ninuo_asustado = ExtResource("10_nmfh6")
-retrato_amigo = ExtResource("5_386ek")
-retrato_amiga = ExtResource("6_b38p5")
-retrato_madre_falsa = ExtResource("11_ed8lp")
-retrato_tunda_real = ExtResource("12_3xd27")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroTunda" unique_id=1220938966]
 shape = SubResource("RectangleShape2D_p5viw")
 
-[node name="T_Madre" parent="." unique_id=549487446 instance=ExtResource("9_b38p5")]
-position = Vector2(851, 382)
-scale = Vector2(0.5, 0.5)
+[node name="madreFalsa" type="Sprite2D" parent="." unique_id=1643566874]
+visible = false
+position = Vector2(850, 390)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_ggjnf")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="T_Madre" unique_id=1069189408]
-position = Vector2(2.5, 91.66669)
-shape = SubResource("RectangleShape2D_s7rlf")
+[node name="animacionMadre" type="AnimatedSprite2D" parent="madreFalsa" unique_id=948996123]
+texture_filter = 1
+position = Vector2(-1, 5)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_xvxw2")
+animation = &"TundaMadre-Izquierda"
+script = ExtResource("9_q51qx")
 
-[node name="Tunda" parent="." unique_id=2126369294 instance=ExtResource("10_1ty0v")]
-position = Vector2(850.00006, 382)
-scale = Vector2(0.5, 0.5)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Tunda" unique_id=1694558046]
-position = Vector2(1.25, 91.66669)
-shape = SubResource("RectangleShape2D_0cvp5")
+[node name="animacionTunda" type="AnimatedSprite2D" parent="madreFalsa" unique_id=1019569538]
+visible = false
+texture_filter = 1
+position = Vector2(-1, 5)
+sprite_frames = SubResource("SpriteFrames_7u4ws")
+animation = &"Tunda-Izquierda"
+script = ExtResource("9_q51qx")
 
 [node name="destinoMadre" type="Marker2D" parent="." unique_id=2063191994]
 position = Vector2(1030, 560)
@@ -254,5 +598,19 @@ theme_override_font_sizes/font_size = 32
 text = "Fin del Prólogo"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="gritoTunda" type="AudioStreamPlayer" parent="." unique_id=763835364]
+volume_db = -5.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="gritoTunda" unique_id=329978721]
+
+[node name="musicaSuspenso" type="AudioStreamPlayer" parent="." unique_id=286988458]
+volume_db = -8.0
+
+[node name="arbolBosque1" type="Node2D" parent="." unique_id=293783823]
+position = Vector2(1128, 420)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbolBosque1" unique_id=150236713]
+script = SubResource("GDScript_uj04i")
 
 [editable path="Amigo3"]

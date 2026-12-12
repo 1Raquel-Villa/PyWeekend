@@ -6,53 +6,119 @@ extends Area2D
 @onready var fondo = $"../fondo"
 @onready var colision = $barrera/CollisionShape2D
 @onready var mensaje = $mensaje
-@onready var jugador = $"../Ninuo"
+@onready var jugador = $"../jugadorPrueba"
 
-var abierto: bool = true
-var jugador_cerca: bool = false
+@onready var visual = $"../portonVisual"
+@onready var cerrado = $"../portonVisual/cerrado"
+@onready var izquierdo = $"../portonVisual/abiertoIzquierdo"
+@onready var derecho = $"../portonVisual/abiertoDerecho"
+
+var abierto: bool = false
+
 
 func _ready():
-	if imagen_abierta:
-		fondo.texture = imagen_abierta
-	colision.disabled = true
+	configurar_profundidad()
+	actualizar_porton()
 	mensaje.hide()
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
 
-func _on_body_entered(body: Node2D) -> void:
-	if body == jugador or body is CharacterBody2D:
-		jugador_cerca = true
-
-func _on_body_exited(body: Node2D) -> void:
-	if body == jugador or body is CharacterBody2D:
-		jugador_cerca = false
-		mensaje.hide()
 
 func _physics_process(_delta):
 	if $"../dialogos".activo:
 		mensaje.hide()
 		return
 
-	mensaje.visible = jugador_cerca
+	var cerca = jugador in get_overlapping_bodies()
 
-	if abierto:
-		mensaje.text = "[E] Cerrar portón"
-	else:
-		mensaje.text = "[E] Abrir portón"
+	mensaje.visible = cerca
 
-	if jugador_cerca and (Input.is_action_just_pressed("interactuar") or Input.is_key_pressed(KEY_E)):
+	if cerca and Input.is_action_just_pressed("interactuar"):
 		cambiar_porton()
+
 
 func cambiar_porton():
 	if abierto:
 		if abs(jugador.global_position.y - global_position.y) < 30:
 			return
-		abierto = false
-		if imagen_cerrada:
-			fondo.texture = imagen_cerrada
-		colision.set_deferred("disabled", false)
-	else:
-		abierto = true
-		if imagen_abierta:
-			fondo.texture = imagen_abierta
+
+	abierto = not abierto
+
+	actualizar_porton()
+
+
+func actualizar_porton():
+	if abierto:
+		fondo.texture = imagen_abierta
 		colision.set_deferred("disabled", true)
+		mensaje.text = "[E] Cerrar portón"
+
+		cerrado.hide()
+		izquierdo.show()
+		derecho.show()
+
+	else:
+		fondo.texture = imagen_cerrada
+		colision.set_deferred("disabled", false)
+		mensaje.text = "[E] Abrir portón"
+
+		cerrado.show()
+		izquierdo.hide()
+		derecho.hide()
+
+
+func configurar_profundidad():
+	crear_poligono(
+		cerrado,
+		imagen_cerrada,
+		Vector2(704, 642),
+		PackedVector2Array([
+			Vector2(655, 605),
+			Vector2(673, 598),
+			Vector2(689, 592),
+			Vector2(704, 589),
+			Vector2(719, 592),
+			Vector2(735, 598),
+			Vector2(752, 605),
+			Vector2(752, 642),
+			Vector2(655, 642)
+		])
+	)
+
+	crear_poligono(
+		izquierdo,
+		imagen_abierta,
+		Vector2(673, 666),
+		PackedVector2Array([
+			Vector2(655, 607),
+			Vector2(683, 585),
+			Vector2(690, 589),
+			Vector2(690, 666),
+			Vector2(655, 642)
+		])
+	)
+
+	crear_poligono(
+		derecho,
+		imagen_abierta,
+		Vector2(735, 666),
+		PackedVector2Array([
+			Vector2(718, 589),
+			Vector2(725, 585),
+			Vector2(752, 607),
+			Vector2(752, 642),
+			Vector2(718, 666)
+		])
+	)
+
+
+func crear_poligono(nodo, imagen, origen, puntos):
+	nodo.texture = imagen
+	nodo.position = origen - visual.position
+
+	var locales = PackedVector2Array()
+
+	for punto in puntos:
+		locales.append(punto - origen)
+
+	nodo.polygon = locales
+	nodo.uv = puntos
+	nodo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
