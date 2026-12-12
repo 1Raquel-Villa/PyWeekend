@@ -1032,7 +1032,7 @@ agent_radius = 20.0
 radius = 85.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
-size = Vector2(160, 130)
+size = Vector2(102, 95)
 
 [sub_resource type="GDScript" id="GDScript_jc63w"]
 resource_name = "res://Escena9/Scripts/objeto_examinable.gd"
@@ -1111,36 +1111,30 @@ position_smoothing_enabled = true
 
 [node name="obstaculos" type="StaticBody2D" parent="." unique_id=287827091 groups=["obstaculos_escena9"]]
 
-[node name="arbusto1" type="CollisionPolygon2D" parent="obstaculos" unique_id=1276999217]
-polygon = PackedVector2Array(319, 705, 389, 711, 454, 710, 479, 679, 414, 672, 339, 678, 301, 683)
-
-[node name="arbusto2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1593401042]
-polygon = PackedVector2Array(254, 381, 307, 395, 365, 378, 355, 360, 294, 368)
-
-[node name="arbusto3" type="CollisionPolygon2D" parent="obstaculos" unique_id=509758269]
-polygon = PackedVector2Array(1183, 440, 1128, 447, 1096, 423, 1146, 409, 1193, 423)
-
 [node name="vegetacionCentral" type="CollisionPolygon2D" parent="obstaculos" unique_id=1004414998]
-polygon = PackedVector2Array(595, 494, 607, 478, 645, 451, 678, 432, 722, 421, 724, 395, 694, 374, 606, 416, 532, 438, 489, 412, 447, 393, 415, 397, 385, 425, 381, 481, 448, 498, 501, 503, 553, 504)
+polygon = PackedVector2Array(595, 494, 601, 465, 635, 437, 678, 422, 707, 406, 724, 395, 693, 379, 614, 426, 536, 452, 487, 435, 451, 361, 409, 361, 383, 415, 381, 481, 448, 498, 501, 503, 553, 504)
 
 [node name="rio" type="CollisionPolygon2D" parent="obstaculos" unique_id=615228183]
-polygon = PackedVector2Array(408, 234, 431, 299, 603, 293, 812, 301, 851, 287, 856, 254, 779, 234, 585, 241)
+polygon = PackedVector2Array(418, 262, 425, 287, 519, 286, 811, 296, 850, 285, 872, 271, 872, 246, 786, 257, 728, 256, 664, 250, 580, 251, 508, 258)
 
 [node name="rio2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1883717409]
-polygon = PackedVector2Array(976, 265, 985, 279, 1038, 274, 1067, 284, 1111, 278, 1163, 268, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1321, 159, 1255, 186, 1173, 202, 1091, 225, 971, 229)
+polygon = PackedVector2Array(972, 260, 979, 277, 1038, 274, 1067, 284, 1111, 278, 1163, 268, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1321, 159, 1255, 186, 1173, 202, 1073, 188, 1073, 229, 969, 235)
 
 [node name="limiteSuperior" type="CollisionPolygon2D" parent="obstaculos" unique_id=2144540759]
-polygon = PackedVector2Array(11, 208, 200, 177, 295, 138, 376, 138, 460, 142, 516, 171, 636, 188, 728, 172, 809, 185, 906, 161, 1049, 189, 1160, 211, 1339, 125, 1520, 118, 1685, 185, 1689, -6, -15, -4, -12, 217)
+polygon = PackedVector2Array(11, 208, 200, 183, 310, 150, 368, 148, 427, 163, 459, 183, 522, 182, 636, 188, 728, 172, 809, 185, 906, 161, 1049, 189, 1160, 211, 1317, 168, 1536, 164, 1685, 185, 1685, -28, -24, -47, -12, 217)
 
 [node name="limiteIzquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=1063511957]
-polygon = PackedVector2Array(-17, 214, 172, 211, 116, 309, 69, 417, 138, 465, 219, 510, 220, 551, 128, 651, 119, 728, 172, 743, 183, 824, -24, 895)
+polygon = PackedVector2Array(-17, 214, 194, 180, 175, 257, 152, 300, 138, 336, 117, 396, 147, 436, 235, 479, 247, 563, 165, 612, 164, 718, 172, 731, 197, 816, -24, 895)
 
 [node name="limiteInferior" type="CollisionPolygon2D" parent="obstaculos" unique_id=787225743]
 position = Vector2(0, -1)
-polygon = PackedVector2Array(-29, 893, 145, 752, 374, 806, 444, 784, 515, 798, 589, 763, 677, 768, 808, 825, 884, 803, 1030, 805, 1095, 839, 1184, 836, 1255, 813, 1313, 777, 1367, 801, 1576, 746, 1612, 672, 1693, 663, 1685, 951, -29, 944)
+polygon = PackedVector2Array(-29, 893, 145, 752, 334, 793, 370, 792, 460, 769, 515, 798, 589, 763, 677, 768, 808, 825, 836, 804, 877, 797, 1040, 780, 1074, 802, 1095, 839, 1184, 836, 1255, 813, 1286, 760, 1376, 746, 1456, 724, 1549, 726, 1594, 638, 1693, 663, 1685, 951, -29, 944)
 
 [node name="limiteDerecho" type="CollisionPolygon2D" parent="obstaculos" unique_id=1610184928]
-polygon = PackedVector2Array(1718, 673, 1624, 695, 1507, 536, 1418, 465, 1370, 352, 1530, 299, 1520, 135, 1732, 152)
+polygon = PackedVector2Array(1718, 673, 1624, 695, 1507, 536, 1389, 468, 1339, 486, 1339, 336, 1488, 274, 1504, 143, 1732, 152)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="obstaculos" unique_id=526855722]
+polygon = PackedVector2Array(1156, 541, 1435, 451, 1468, 487, 1153, 597, 1123, 550)
 
 [node name="arbustoVisual1" type="Node2D" parent="." unique_id=880778253]
 position = Vector2(370, 720)
@@ -1184,6 +1178,7 @@ position = Vector2(800, 220)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroTunda" unique_id=363365134]
+position = Vector2(42, -19)
 shape = SubResource("RectangleShape2D_uj04i")
 
 [node name="navegacionBosque" type="NavigationRegion2D" parent="." unique_id=1027957724]
@@ -1242,6 +1237,7 @@ position = Vector2(1360, 650)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroFinal" unique_id=1134547973]
+position = Vector2(37, -5)
 shape = SubResource("RectangleShape2D_p5viw")
 
 [node name="caidaJose" type="Marker2D" parent="." unique_id=793361487]
@@ -1377,6 +1373,10 @@ z_index = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -17.0
+offset_right = -5.0
+offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
