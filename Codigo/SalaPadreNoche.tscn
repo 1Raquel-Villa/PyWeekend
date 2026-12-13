@@ -9,7 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://coc4qrepx1a7" path="res://Escenas/CelularPixelArt (2).png" id="8_a5dnt"]
 [ext_resource type="Texture2D" uid="uid://ckfj3iqahqlhb" path="res://personajes para dialogos/papa/PadreDesesperado (1).png" id="8_podg1"]
 [ext_resource type="AudioStream" uid="uid://w7fbbgf4d22y" path="res://sonidos/Telefono.mp3" id="9_gh7me"]
+[ext_resource type="Texture2D" uid="uid://bf4u5cil2e4wf" path="res://personajes para dialogos/SiluetasLlamadas/SiluetaMamaCamila.png" id="9_kmrmc"]
 [ext_resource type="Texture2D" uid="uid://chvm04fwqlxcu" path="res://Escenas/NotaNumTeléfono3 (1).png" id="10_1i732"]
+[ext_resource type="Texture2D" uid="uid://caixev8834lsr" path="res://personajes para dialogos/SiluetasLlamadas/SiluetaPapaMateo 1.png" id="10_n23sx"]
 [ext_resource type="Script" uid="uid://cewmwrk7lw16s" path="res://Codigo/nota_noche.gd" id="10_n426q"]
 [ext_resource type="Texture2D" uid="uid://b7gei2m822trr" path="res://personajes para dialogos/papa/80 sin título_20261202235008.png" id="12_063u6"]
 [ext_resource type="Script" uid="uid://d2tsyokcsdpvg" path="res://Codigo/reloj_noche.gd" id="12_podg1"]
@@ -46,7 +48,7 @@ size = Vector2(41, 1021.9375)
 radius = 72.91776
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
-size = Vector2(97.74817, 154.00801)
+size = Vector2(91.73285, 211.96805)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(61.5, 51.5)
@@ -218,8 +220,8 @@ anchor_right = -0.38300002
 anchor_bottom = -0.592
 offset_left = -25.399963
 offset_top = 9.208008
-offset_right = -32.783997
-offset_bottom = 31.615997
+offset_right = 95.216
+offset_bottom = 8.615997
 offset_transform_enabled = true
 offset_transform_position = Vector2(20, 20)
 
@@ -250,11 +252,10 @@ anchor_bottom = 1.0
 offset_left = -7.9780273
 offset_top = -65.41202
 offset_right = -2.9780273
-offset_bottom = -38.896027
+offset_bottom = -70.00001
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 20
-text = "- Llamar a los padres de
-Mateo y Camila"
+text = "- Llamar a los padres deMateo y Camila"
 
 [node name="Tarea2" type="Label" parent="HUD/Objetivos" unique_id=1684330584]
 layout_mode = 1
@@ -263,14 +264,13 @@ anchor_left = 0.082
 anchor_top = 0.67600006
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -7.9780273
-offset_top = -7.412018
-offset_right = -2.9780273
-offset_bottom = 19.103973
+offset_left = -8.473999
+offset_top = -16.412018
+offset_right = -3.473999
+offset_bottom = -16.0
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 20
-text = "- Buscar los números de
-teléfono"
+text = "- Buscar los números de teléfono"
 
 [node name="Telefono" type="Area2D" parent="." unique_id=1372760547]
 position = Vector2(-369.00003, -313.00003)
@@ -279,6 +279,8 @@ script = ExtResource("4_gi7qp")
 imagen_telefono_zoom = ExtResource("8_a5dnt")
 retrato_padre_preocupado = ExtResource("7_gs04w")
 retrato_padre_desesperado = ExtResource("8_podg1")
+retrato_silueta_madreC = ExtResource("9_kmrmc")
+retrato_silueta_padreM = ExtResource("10_n23sx")
 
 [node name="CelularPixelArt(2)" type="Sprite2D" parent="Telefono" unique_id=2010224616]
 position = Vector2(7.519127, -14.903915)
@@ -286,7 +288,7 @@ scale = Vector2(1.0229008, 0.97599965)
 texture = ExtResource("8_a5dnt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Telefono" unique_id=653901932]
-position = Vector2(5.2634277, -12.419922)
+position = Vector2(2.2558594, 16.560059)
 scale = Vector2(0.9999999, 0.99999976)
 shape = SubResource("RectangleShape2D_s7rlf")
 

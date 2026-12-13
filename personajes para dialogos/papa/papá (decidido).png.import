@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cen20s681btdr"
-path="res://.godot/imported/SiluetaSecretaria (1).png-cd3a5f89cdba44a11146948c0d87faaf.ctex"
+uid="uid://rkvxn871ilkp"
+path="res://.godot/imported/papá (decidido).png-bcc942652b490d0c6e0ce996ce2f3055.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://personajes para dialogos/SiluetasLlamadas/SiluetaSecretaria (1).png"
-dest_files=["res://.godot/imported/SiluetaSecretaria (1).png-cd3a5f89cdba44a11146948c0d87faaf.ctex"]
+source_file="res://personajes para dialogos/papa/papá (decidido).png"
+dest_files=["res://.godot/imported/papá (decidido).png-bcc942652b490d0c6e0ce996ce2f3055.ctex"]
 
 [params]
 

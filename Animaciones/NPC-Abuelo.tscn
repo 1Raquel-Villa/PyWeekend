@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bv7j8frwexrrh"]
 
-[ext_resource type="Texture2D" uid="uid://cmq63ojk0keno" path="res://Personajes/Juego - Abuelo.png" id="1_biqxv"]
+[ext_resource type="Texture2D" uid="uid://bdb00efas2pk5" path="res://Personajes/NPC-Abuelo.png" id="1_biqxv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7wsd"]
 radius = 45.0
@@ -8,55 +8,55 @@ height = 146.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lblrm"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(504, 528, 252, 264)
+region = Rect2(612, 321, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q224l"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(756, 528, 252, 264)
+region = Rect2(612, 642, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x38tw"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(504, 792, 252, 264)
+region = Rect2(612, 963, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xngox"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(504, 528, 252, 264)
+region = Rect2(0, 0, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w00af"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(0, 0, 252, 264)
+region = Rect2(612, 0, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1fke"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(252, 792, 252, 264)
+region = Rect2(306, 963, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xc4wy"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(504, 0, 252, 264)
+region = Rect2(0, 0, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uxelk"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(0, 528, 252, 264)
+region = Rect2(306, 0, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lf5mr"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(252, 264, 252, 264)
+region = Rect2(0, 321, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nqttb"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(0, 264, 252, 264)
+region = Rect2(306, 321, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yl88x"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(252, 0, 252, 264)
+region = Rect2(918, 321, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w18mr"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(756, 264, 252, 264)
+region = Rect2(0, 963, 306, 321)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_belq3"]
 atlas = ExtResource("1_biqxv")
-region = Rect2(0, 792, 252, 264)
+region = Rect2(0, 642, 306, 321)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
 animations = [{
@@ -69,15 +69,15 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x38tw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xngox")
 }],
 "loop": 1,
 "name": &"Abuelo-Abajo",
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xngox")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_w00af")
 }, {
@@ -100,9 +100,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nqttb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yl88x")
 }],
 "loop": 1,
 "name": &"Abuelo-Derecha",
@@ -110,13 +107,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_w18mr")
+"texture": SubResource("AtlasTexture_yl88x")
 }],
 "loop": 1,
 "name": &"Abuelo-Frente",
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w18mr")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_belq3")
 }],
@@ -132,7 +132,8 @@ motion_mode = 1
 shape = SubResource("CapsuleShape2D_s7wsd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1534333335]
-position = Vector2(-9, 5)
-scale = Vector2(0.6666667, 0.6931818)
+position = Vector2(0, 15)
+scale = Vector2(0.50236183, 0.47481132)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
-animation = &"Abuelo-Frente"
+animation = &"Abuelo-Izquierda"
+frame_progress = 0.5266608

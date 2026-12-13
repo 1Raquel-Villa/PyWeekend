@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bej4ylqs6j8i6"
-path="res://.godot/imported/TundaReal (1).png-e80c6736ba88e6078290dcb9da0a1c29.ctex"
+uid="uid://bf4u5cil2e4wf"
+path="res://.godot/imported/SiluetaMamaCamila.png-9b504d4f61cd9eda1288243cd421dcf7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://personajes para dialogos/TundaReal (1).png"
-dest_files=["res://.godot/imported/TundaReal (1).png-e80c6736ba88e6078290dcb9da0a1c29.ctex"]
+source_file="res://personajes para dialogos/SiluetasLlamadas/SiluetaMamaCamila.png"
+dest_files=["res://.godot/imported/SiluetaMamaCamila.png-9b504d4f61cd9eda1288243cd421dcf7.ctex"]
 
 [params]
 
