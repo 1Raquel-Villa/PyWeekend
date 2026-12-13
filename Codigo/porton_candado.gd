@@ -25,11 +25,19 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	
 	cartel = Label.new()
-	cartel.text = "Entrar [E]"
-	cartel.position = Vector2(-35, -45)
-	cartel.visible = false
+	cartel.text = "[E] Revisar candado"
+	cartel.top_level = true
+	cartel.size = Vector2(300, 40)
+	cartel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cartel.add_theme_font_size_override("font_size", 24)
+	cartel.add_theme_color_override("font_color", Color.WHITE)
+	cartel.add_theme_color_override("font_outline_color", Color.BLACK)
+	cartel.add_theme_constant_override("outline_size", 6)
+	cartel.z_index = 20
 	add_child(cartel)
-	
+	cartel.global_position = global_position + Vector2(-150, -110)
+	cartel.hide()
+
 	construir_interfaz_candado()
 
 func construir_interfaz_candado() -> void:
@@ -77,11 +85,21 @@ func _on_body_exited(body: Node2D) -> void:
 		jugador_cerca = false
 		cartel.visible = false
 
-func _process(_delta: float) -> void:
-	if jugador_cerca and not porton_abierto and not en_zoom and Input.is_key_pressed(KEY_E):
-		var sistema = get_node_or_null("/root/SistemaDe_dialogo")
-		if sistema and sistema.activo:
-			return
+func _unhandled_input(event: InputEvent) -> void:
+	if not jugador_cerca or porton_abierto or en_zoom:
+		return
+
+	if SistemaDe_dialogo.activo:
+		return
+
+	if not is_instance_valid(jugador_ref):
+		return
+
+	if not jugador_ref.puede_moverse:
+		return
+
+	if event.is_action_pressed("interactuar") and not event.is_echo():
+		get_viewport().set_input_as_handled()
 		abrir_zoom_candado()
 
 func abrir_zoom_candado() -> void:
@@ -118,7 +136,7 @@ func _on_usar_llave_presionado() -> void:
 	capa_candado.visible = false
 	en_zoom = false
 	porton_abierto = true
-	
+	InventarioGlobal.retirar_objeto("Llave de la Escuela")
 	# Cambia el dibujo del portón a abierto y desactiva la colisión que bloqueaba el paso
 	if fondo_escuela and fondo_escuela_abierta:
 		fondo_escuela.texture = fondo_escuela_abierta
@@ -127,9 +145,13 @@ func _on_usar_llave_presionado() -> void:
 			if hijo is CollisionShape2D:
 				hijo.set_deferred("disabled", true)
 	
-	var tarea = get_parent().find_child("Tarea", true, false)
-	if tarea:
-		tarea.text = "Busca pistas de los niños dentro de la escuela."
+	if get_parent().has_method("actualizar_objetivos"):
+		get_parent().actualizar_objetivos()
+	else:
+		var tarea = get_parent().find_child("Tarea", true, false)
+		if tarea:
+			tarea.text = "Busca pistas de los niños dentro de la escuela."
+
 	
 	if jugador_ref:
 		jugador_ref.puede_moverse = true

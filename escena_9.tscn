@@ -1118,7 +1118,7 @@ polygon = PackedVector2Array(595, 494, 601, 465, 635, 437, 678, 422, 707, 406, 7
 polygon = PackedVector2Array(418, 262, 425, 287, 519, 286, 811, 296, 850, 285, 872, 271, 872, 246, 786, 257, 728, 256, 664, 250, 580, 251, 508, 258)
 
 [node name="rio2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1883717409]
-polygon = PackedVector2Array(972, 260, 979, 277, 1038, 274, 1067, 284, 1111, 278, 1163, 268, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1321, 159, 1255, 186, 1173, 202, 1073, 188, 1073, 229, 969, 235)
+polygon = PackedVector2Array(968, 262, 967, 278, 1042, 272, 1075, 278, 1111, 271, 1163, 263, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1321, 159, 1255, 186, 1173, 202, 1073, 188, 1073, 229, 969, 235)
 
 [node name="limiteSuperior" type="CollisionPolygon2D" parent="obstaculos" unique_id=2144540759]
 polygon = PackedVector2Array(11, 208, 200, 183, 310, 150, 368, 148, 427, 163, 459, 183, 522, 182, 636, 188, 728, 172, 809, 185, 906, 161, 1049, 189, 1160, 211, 1317, 168, 1536, 164, 1685, 185, 1685, -28, -24, -47, -12, 217)
@@ -1233,15 +1233,15 @@ theme_override_font_sizes/font_size = 18
 text = "[E] Esconderse"
 
 [node name="encuentroFinal" type="Area2D" parent="." unique_id=107914592]
-position = Vector2(1360, 650)
+position = Vector2(1315, 667)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="encuentroFinal" unique_id=1134547973]
-position = Vector2(37, -5)
+position = Vector2(65, 19)
 shape = SubResource("RectangleShape2D_p5viw")
 
 [node name="caidaJose" type="Marker2D" parent="." unique_id=793361487]
-position = Vector2(1460, 680)
+position = Vector2(1451, 684)
 
 [node name="VisionMadre" type="Sprite2D" parent="." unique_id=544843522]
 visible = false

@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var jugador = $"../jugadorPrueba"
 
 func _ready():
+	mensaje.text = "[F] Hablar"
 	mensaje.hide()
 
 func _physics_process(_delta):
@@ -46,7 +47,7 @@ func _unhandled_input(event):
 		return
 
 	if mensaje.visible and not dialogos.activo:
-		if event.is_action_pressed("interactuar") and not event.is_echo():
+		if event.is_action_pressed("hablar") and not event.is_echo():
 
 			dialogos.iniciar_conversacion([
 				["Amigo 1", "Ñaños Confirmen! ¿Y si nos fugamos a clases hoy?"],

@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://c8sj0uusbo337"]
 
+[ext_resource type="Script" uid="uid://dnp2y84xn1acc" path="res://Codigo/gestor_escuela_noche.gd" id="1_aklyr"]
 [ext_resource type="Texture2D" uid="uid://qp4o8bk82rca" path="res://Escenas/Juego - EscuelaNoche.png" id="1_wqlhj"]
 [ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="2_tchld"]
 [ext_resource type="Script" uid="uid://baoeoo54jnyj" path="res://Codigo/objeto_oculto_pista.gd" id="3_hkxtd"]
 [ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="3_me43p"]
+[ext_resource type="Script" uid="uid://csux5pp0jmsk6" path="res://Animaciones/hud_padre.gd" id="4_6m5m4"]
 [ext_resource type="Texture2D" uid="uid://d0yb3keleeo2b" path="res://Escenas/LlaveAntiguaEscuela.png" id="4_wqlhj"]
 [ext_resource type="Texture2D" uid="uid://dxc85nx8ooea0" path="res://personajes para dialogos/papa/80 sin título_20261202235017.png" id="5_wqlhj"]
 [ext_resource type="Script" uid="uid://c732svhl8wt51" path="res://Codigo/porton_candado.gd" id="6_kfokh"]
@@ -13,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dknvygryj08hu" path="res://Escenas/ZapatoMateo.png" id="10_1kvhn"]
 [ext_resource type="Texture2D" uid="uid://ckfj3iqahqlhb" path="res://personajes para dialogos/papa/PadreDesesperado (1).png" id="11_0gi3d"]
 [ext_resource type="Texture2D" uid="uid://dlfpyycik8mja" path="res://Escenas/DiademaCamila.png" id="12_0gi3d"]
+[ext_resource type="Script" uid="uid://b2d43rgmxy0bh" path="res://Codigo/arbol_noche_profundidad.gd" id="16_pwqxs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5viw"]
 size = Vector2(96, 32)
@@ -33,8 +36,11 @@ size = Vector2(44, 56)
 size = Vector2(59, 55)
 
 [node name="EscuelaNoche" type="Node2D" unique_id=1314491361]
+y_sort_enabled = true
+script = ExtResource("1_aklyr")
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=192329061]
+z_index = -1
 scale = Vector2(0.8297998, 0.83585316)
 texture = ExtResource("1_wqlhj")
 centered = false
@@ -42,7 +48,7 @@ centered = false
 [node name="obstaculos" type="StaticBody2D" parent="." unique_id=182810282]
 
 [node name="edificio" type="CollisionPolygon2D" parent="obstaculos" unique_id=947245987]
-position = Vector2(492, 296)
+position = Vector2(497, 324)
 polygon = PackedVector2Array(-2, -1, 101, -3, 102, -41, 322, -40, 324, -1, 426, 0, 429, 154, 408, 153, 409, 169, 250, 168, 250, 178, 172, 179, 172, 168, 16, 167, 17, 149, 2, 151, 1, 17)
 
 [node name="bosque izquieda abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=1614896639]
@@ -54,21 +60,16 @@ position = Vector2(1196, 590)
 polygon = PackedVector2Array(214, 17, 213, -83, 211, -222, 30, -200, 34, 11)
 
 [node name="paredIzquierda" type="CollisionPolygon2D" parent="obstaculos" unique_id=958126476]
-position = Vector2(3, 609)
+position = Vector2(-1, 624)
 polygon = PackedVector2Array(22, 2, 657, 6, 655, 31, 466, 30, 467, 57, 346, 57, 348, 29, -5, 29, -5, 2)
 
 [node name="paredDerecha" type="CollisionPolygon2D" parent="obstaculos" unique_id=860342292]
-position = Vector2(1419, 611)
+position = Vector2(1420, 623)
 polygon = PackedVector2Array(-4, -1, -665, -1, -665, 34, -541, 28, -541, 52, -484, 50, -484, 28, -452, 29, -453, 50, -398, 50, -395, 22, -380, 25, -380, 50, -360, 49, -361, 29, -122.992676, 29, -10, 29)
 
 [node name="bosqueArriba" type="CollisionPolygon2D" parent="obstaculos" unique_id=1597289102]
 position = Vector2(-10, 404)
 polygon = PackedVector2Array(6, -3, 249, -7, 502, -107, 606, -148, 824, -151, 1036, -139, 1219, -77, 1421, -39, 1421, -406, 8, -406)
-
-[node name="planta" type="CollisionPolygon2D" parent="obstaculos" unique_id=1619159524]
-position = Vector2(43.344967, 158.20288)
-scale = Vector2(0.9110724, 0.6837245)
-polygon = PackedVector2Array(398.1114, 518.35956, 490.31726, 517.76776, 491.33585, 482.37048, 397.62762, 483.41156)
 
 [node name="borde" type="CollisionPolygon2D" parent="obstaculos" unique_id=1494126413]
 position = Vector2(-392, 134)
@@ -84,26 +85,25 @@ polygon = PackedVector2Array(-926, 575, 490, 578, 490, 569, -926, 569)
 
 [node name="poste4" type="CollisionPolygon2D" parent="obstaculos" unique_id=772215389]
 position = Vector2(-159, -268)
-polygon = PackedVector2Array(597, 754, 612, 752, 611, 700, 598, 702)
+polygon = PackedVector2Array(598, 778, 615, 783, 614, 764, 600, 763)
 
 [node name="poste3" type="CollisionPolygon2D" parent="obstaculos" unique_id=1894226720]
-position = Vector2(-234.99939, -14.569031)
+position = Vector2(-238, 47)
 scale = Vector2(0.99999905, 0.6923074)
-polygon = PackedVector2Array(598, 745, 606, 745, 604, 693, 599, 693, 598.427, 722.79224)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=258322597]
-position = Vector2(-144, 43)
-scale = Vector2(0.45, 0.45)
-zoom = Vector2(0.82, 0.85)
-limit_left = 0
-limit_top = 2
-limit_right = 9991207
-limit_bottom = 9993662
-rotation_smoothing_enabled = true
+polygon = PackedVector2Array(598, 745, 621.0006, 743.88916, 617.0006, 725.1114, 601.00055, 726.55585, 598.427, 722.79224)
 
 [node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_tchld")]
 position = Vector2(1317, 701)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.3, 0.3)
+speed = 180.0
+
+[node name="Camera2D" type="Camera2D" parent="Padre" unique_id=258322597]
+zoom = Vector2(1.25, 1.25)
+limit_left = 0
+limit_top = 0
+limit_right = 1409
+limit_bottom = 774
+limit_smoothed = true
 
 [node name="BarreraPorton" type="StaticBody2D" parent="." unique_id=1803964649]
 position = Vector2(704, 625)
@@ -111,7 +111,6 @@ position = Vector2(704, 625)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraPorton" unique_id=1863319699]
 position = Vector2(3, -4)
 shape = SubResource("RectangleShape2D_p5viw")
-disabled = true
 
 [node name="EntradaBosque" type="Area2D" parent="." unique_id=1326884586]
 position = Vector2(1139, 401)
@@ -120,12 +119,14 @@ escena_destino = "uid://dxwsab3c65jbx"
 automatico_al_pisar = false
 texto_cartel = "[E] Entrar al bosque"
 mensaje_bloqueo = ""
+requiere_pistas_escuela = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EntradaBosque" unique_id=1785819301]
 position = Vector2(37, -18)
 shape = SubResource("RectangleShape2D_jc63w")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1462139218]
+script = ExtResource("4_6m5m4")
 
 [node name="Objetivos" type="Panel" parent="HUD" unique_id=1671637861]
 anchors_preset = -1
@@ -157,8 +158,7 @@ offset_top = 0.06799698
 offset_right = -81.360016
 offset_bottom = -24.463005
 scale = Vector2(1.5, 1.5)
-text = "Buscar la manera de 
-entrar a la escuela"
+text = "Encuentra una manera de entrar a la escuela"
 
 [node name="LlaveArbusto" type="Area2D" parent="." unique_id=1068959428]
 position = Vector2(479, 675)
@@ -244,3 +244,15 @@ scale = Vector2(0.8641358, 0.8214304)
 texture = ExtResource("1_wqlhj")
 region_enabled = true
 region_rect = Rect2(969.63135, 812.8419, 23.092163, 14.233459)
+
+[node name="arbol1" type="Node2D" parent="." unique_id=1887338855]
+position = Vector2(365, 535)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbol1" unique_id=1111373409]
+script = ExtResource("16_pwqxs")
+
+[node name="arbol2" type="Node2D" parent="." unique_id=1246101061]
+position = Vector2(444, 491)
+
+[node name="Polygon2D" type="Polygon2D" parent="arbol2" unique_id=1201203072]
+script = ExtResource("16_pwqxs")

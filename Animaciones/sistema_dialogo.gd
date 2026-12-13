@@ -131,7 +131,7 @@ func _input(event: InputEvent) -> void:
 	
 	# Avanza el diálogo con Espacio, Enter, V o clic izquierdo del mouse
 	var avanzar: bool = event.is_action_pressed("ui_accept") \
-		or (event is InputEventKey and event.pressed and event.keycode == KEY_V) \
+		or (event is InputEventKey and event.pressed and event.keycode == KEY_F and not event.echo) \
 		or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
 	
 	if avanzar:

@@ -23,6 +23,7 @@ var texto_nota: Label
 func _ready() -> void:
 	layer = 8
 	construir_interfaz()
+	hide()
 
 func construir_interfaz() -> void:
 	# Barra inferior derecha con 3 ranuras clicables
@@ -125,12 +126,22 @@ func tiene_objeto(nombre: String) -> bool:
 	return false
 
 func _on_ranura_presionada(indice: int) -> void:
-	# Si la casilla está vacía, no hace nada
 	if indice >= objetos.size():
 		return
+
+	var nombre = objetos[indice]["nombre"]
+
+	if nombre in [
+		"Llave de la Escuela",
+		"Zapato de Mateo",
+		"Bincha de Camila"
+	]:
+		return
+
 	indice_a_botar = indice
-	texto_confirmacion.text = "¿Botar " + objetos[indice]["nombre"] + "?"
+	texto_confirmacion.text = "¿Botar " + nombre + "?"
 	panel_confirmacion.visible = true
+
 
 func confirmar_botar() -> void:
 	if indice_a_botar >= 0 and indice_a_botar < objetos.size():
@@ -162,3 +173,10 @@ func _input(event: InputEvent) -> void:
 					texto_nota.text = obj["descripcion"] + "\n[Presiona I para cerrar]"
 					visor_nota.visible = true
 					break
+
+func retirar_objeto(nombre: String) -> void:
+	for i in range(objetos.size()):
+		if objetos[i]["nombre"] == nombre:
+			objetos.remove_at(i)
+			actualizar_ranuras()
+			return

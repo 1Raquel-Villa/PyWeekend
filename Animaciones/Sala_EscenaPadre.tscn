@@ -107,6 +107,18 @@ shape = SubResource("RectangleShape2D_7a6fs")
 position = Vector2(486, -8)
 shape = SubResource("RectangleShape2D_7a6fs")
 
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2136765295]
+position = Vector2(-1, -45)
+polygon = PackedVector2Array(-71, -275, -68, -385, -389, -384, -397, -273)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=992010077]
+position = Vector2(-5, -45)
+polygon = PackedVector2Array(-35, -275, -41, -384, 103, -388, 102, -274)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=15008009]
+position = Vector2(24, -12)
+polygon = PackedVector2Array(269, -234, 274, -361, 403, -319, 434, -246, 423, -144, 347, -91, 251, -154)
+
 [node name="MarcoPuerta" type="Sprite2D" parent="." unique_id=85658119]
 z_index = 2
 
@@ -134,13 +146,19 @@ texture = ExtResource("1_qnoik")
 region_enabled = true
 region_rect = Rect2(757.73395, 640.4, 17.01892, 100.70184)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=565815155]
-position = Vector2(-144, 43)
-zoom = Vector2(0.85, 0.5)
-
 [node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_xcys8")]
 z_index = 2
 position = Vector2(94, -16)
+
+[node name="Camera2D" type="Camera2D" parent="Padre" unique_id=565815155]
+position = Vector2(0, -100)
+zoom = Vector2(0.75, 0.75)
+limit_left = -830
+limit_top = -592
+limit_right = 505
+limit_bottom = 639
+limit_smoothed = true
+position_smoothing_enabled = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=819258854]
 script = ExtResource("3_qt3od")

@@ -16,6 +16,60 @@ size = Vector2(81.66669, 25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_51o8a"]
 size = Vector2(196.5, 120)
 
+[sub_resource type="GDScript" id="GDScript_stih5"]
+resource_name = "res://Animaciones/hud_objetivos.gd"
+script/source = "extends CanvasLayer
+
+@export var objetivo: String = \"Ve a la escuela.\"
+@export var calle_nocturna: bool = false
+
+var texto_objetivo: Label
+
+
+func _ready() -> void:
+	layer = 5
+
+	var panel = PanelContainer.new()
+	panel.position = Vector2(24, 24)
+	panel.custom_minimum_size = Vector2(350, 85)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel)
+
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.04, 0.04, 0.04, 0.85)
+	estilo.set_corner_radius_all(6)
+	estilo.set_content_margin_all(14)
+	panel.add_theme_stylebox_override(\"panel\", estilo)
+
+	var contenido = VBoxContainer.new()
+	contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(contenido)
+
+	var titulo = Label.new()
+	titulo.text = \"OBJETIVO ACTUAL\"
+	titulo.add_theme_font_size_override(\"font_size\", 14)
+	titulo.add_theme_color_override(\"font_color\", Color(\"#D8C69D\"))
+	contenido.add_child(titulo)
+
+	texto_objetivo = Label.new()
+	texto_objetivo.text = objetivo
+	texto_objetivo.add_theme_font_size_override(\"font_size\", 20)
+	texto_objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
+	contenido.add_child(texto_objetivo)
+	if calle_nocturna:
+		if Global.libro_leido:
+			actualizar_objetivo(\"Busca al anciano para realizar el ritual.\")
+		elif Global.biblioteca_habilitada:
+			actualizar_objetivo(\"Investiga en la biblioteca.\")
+		else:
+			actualizar_objetivo(\"Ve a la escuela.\")
+
+
+func actualizar_objetivo(nuevo_objetivo: String) -> void:
+	objetivo = nuevo_objetivo
+	texto_objetivo.text = nuevo_objetivo
+"
+
 [node name="bosque" type="Node2D" unique_id=862808274]
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=1765904430]
@@ -55,28 +109,30 @@ texture = ExtResource("1_la78u")
 region_enabled = true
 region_rect = Rect2(70.8887, 483.53134, 127.3746, 55.90213)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=532127960]
-position = Vector2(704, 620)
-scale = Vector2(0.5, 0.5)
+[node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_la78u")]
+position = Vector2(157, 733)
+scale = Vector2(0.3, 0.3)
+speed = 175.0
+
+[node name="Camera2D" type="Camera2D" parent="Padre" unique_id=532127960]
+zoom = Vector2(1.4, 1.4)
 limit_left = 0
 limit_top = 0
-limit_right = 11152
+limit_right = 1376
 limit_bottom = 850
-
-[node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_la78u")]
-position = Vector2(1267, 712)
-scale = Vector2(0.6, 0.6)
+limit_smoothed = true
+position_smoothing_enabled = true
 
 [node name="T_Madre" parent="." unique_id=549487446 instance=ExtResource("16_fe1ta")]
-position = Vector2(346, 358)
+position = Vector2(955, 389)
 scale = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="T_Madre" unique_id=1069189408]
-position = Vector2(2.5, 91.66669)
+position = Vector2(-32, 146)
 shape = SubResource("RectangleShape2D_s7rlf")
 
 [node name="destinoMadre" type="Marker2D" parent="." unique_id=2063191994]
-position = Vector2(1030, 560)
+position = Vector2(946, 494)
 
 [node name="oscuridad" type="CanvasModulate" parent="." unique_id=1144906691]
 
@@ -104,7 +160,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TiggerEncuentro" type="Area2D" parent="." unique_id=1419559951 node_paths=PackedStringArray("tunda_madre")]
-position = Vector2(488, 392)
+position = Vector2(1045, 418)
 script = ExtResource("4_i44vu")
 tunda_madre = NodePath("../T_Madre")
 escena_5_despertar = "uid://cvta7lmpk760r"
@@ -112,5 +168,9 @@ retrato_esposa_burla = ExtResource("5_ldcho")
 sonido_golpe = ExtResource("6_fp705")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TiggerEncuentro" unique_id=1502360606]
-position = Vector2(-105, -11)
+position = Vector2(-102, -24)
 shape = SubResource("RectangleShape2D_51o8a")
+
+[node name="Objetivos" type="CanvasLayer" parent="." unique_id=170827765]
+script = SubResource("GDScript_stih5")
+objetivo = "Busca señales de José"

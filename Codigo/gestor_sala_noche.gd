@@ -3,6 +3,7 @@ extends Node2D
 var paso_actual: int = 0
 
 func _ready() -> void:
+	InventarioGlobal.show()
 	# Recupera el paso guardado si el jugador ya había avanzado antes
 	if has_node("/root/Global"):
 		paso_actual = get_node("/root/Global").paso_sala_noche

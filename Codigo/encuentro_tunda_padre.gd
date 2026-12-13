@@ -28,7 +28,13 @@ func _ready() -> void:
 		tunda_madre.visible = false
 
 func _on_body_entered(body: Node2D) -> void:
-	if body == jugador and fase == 0 and not procesando_evento:
+	if body != jugador or fase != 0 or procesando_evento:
+		return
+
+	if not Global.ritual_completado:
+		procesando_evento = true
+		busqueda_sin_resultado.call_deferred()
+	else:
 		iniciar_primer_encuentro()
 
 func iniciar_primer_encuentro() -> void:
@@ -148,3 +154,54 @@ func reproducir_efecto(stream: AudioStream) -> void:
 	add_child(audio)
 	audio.play()
 	audio.finished.connect(audio.queue_free)
+
+func busqueda_sin_resultado() -> void:
+	SistemaDe_dialogo.iniciar_dialogo([
+		{"nombre": "Papá", "texto": "¡José! ¡José!", "lado": "ninguno"},
+		{"nombre": "Papá", "texto": "¿Dónde estás, hijo?", "lado": "ninguno"},
+		{"nombre": "Papá", "texto": "He buscado por todas partes... No encuentro a nadie.", "lado": "ninguno"},
+		{"nombre": "Papá", "texto": "Esto no puede ser una simple desaparición.", "lado": "ninguno"},
+		{"nombre": "Papá", "texto": "Tal vez alguien del pueblo sepa algo sobre los niños desaparecidos.", "lado": "ninguno"}
+	], jugador)
+
+	await SistemaDe_dialogo.dialogo_terminado
+
+	jugador.puede_moverse = false
+
+	var capa = CanvasLayer.new()
+	capa.layer = 20
+	add_child(capa)
+
+	var telon = ColorRect.new()
+	telon.color = Color(0, 0, 0, 0)
+	capa.add_child(telon)
+	telon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var texto = Label.new()
+	texto.text = "A la mañana siguiente..."
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	texto.add_theme_font_size_override("font_size", 32)
+	texto.modulate.a = 0.0
+	capa.add_child(texto)
+	texto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var tween = create_tween()
+	tween.tween_property(telon, "color:a", 1.0, 1.2)
+	tween.tween_property(texto, "modulate:a", 1.0, 0.6)
+	tween.tween_interval(2.5)
+	tween.tween_property(texto, "modulate:a", 0.0, 0.6)
+
+	await tween.finished
+
+	Global.biblioteca_habilitada = true
+
+	var error = get_tree().change_scene_to_file(
+		"res://Escena - Biblioteca/Biblioteca.tscn"
+	)
+
+	if error != OK:
+		Global.biblioteca_habilitada = false
+		capa.queue_free()
+		jugador.puede_moverse = true
+		procesando_evento = false

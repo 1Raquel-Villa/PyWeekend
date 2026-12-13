@@ -38,6 +38,7 @@ var final_iniciado: bool = false
 @export var textura_tunda: Texture2D
 
 func _ready():
+	mensaje.text = "[F] Hablar"
 	madre.hide()
 	mensaje.hide()
 	aviso_salida.hide()
@@ -74,7 +75,6 @@ func mostrar_madre():
 
 func _physics_process(_delta):
 
-	# Persecucion de La Tunda
 	if persecucion_activa:
 		perseguir_jugador(_delta)
 		return
@@ -92,12 +92,10 @@ func _physics_process(_delta):
 		and not segunda_conversacion
 	)
 
-	# Revelacion de La Tunda
 	if revelacion_lista and not revelacion_iniciada:
 		if distancia <= 70 and not dialogos.activo:
 			iniciar_revelacion()
 
-	# Regreso con los amigos
 	if regreso_habilitado and not desaparicion_iniciada:
 		var distancia_regreso = jugador.global_position.distance_to(
 			punto_regreso
@@ -106,56 +104,10 @@ func _physics_process(_delta):
 		if distancia_regreso <= 65 and not dialogos.activo:
 			iniciar_desaparicion()
 
-
-	mensaje.global_position = madre.global_position + Vector2(-100, -65)
-
-	mensaje.visible = (
-		puede_hablar
-		and distancia <= 80
-		and not dialogos.activo
-		and not segunda_conversacion
-	)
-
-	if revelacion_lista and not revelacion_iniciada:
-		if distancia <= 70 and not dialogos.activo:
-			iniciar_revelacion()
-
-	# Detectar el regreso a donde estaban los amigos
-	if regreso_habilitado and not desaparicion_iniciada:
-
-		var distancia_regreso = jugador.global_position.distance_to(
-			punto_regreso
-		)
-
-		if distancia_regreso <= 65 and not dialogos.activo:
-			iniciar_desaparicion()
-
-
-	mensaje.global_position = madre.global_position + Vector2(-100, -65)
-
-	mensaje.visible = (
-		puede_hablar
-		and distancia <= 80
-		and not dialogos.activo
-		and not segunda_conversacion
-	)
-
-	if revelacion_lista and not revelacion_iniciada:
-		if distancia <= 70 and not dialogos.activo:
-			iniciar_revelacion()
-
-	mensaje.global_position = madre.global_position + Vector2(-100, -65)
-
-	mensaje.visible = (
-		puede_hablar
-		and distancia <= 80
-		and not dialogos.activo
-		and not segunda_conversacion
-	)
 
 func _unhandled_input(event):
 	if mensaje.visible and not dialogos.activo:
-		if event.is_action_pressed("interactuar") and not event.is_echo():
+		if event.is_action_pressed("hablar") and not event.is_echo():
 			hablar_madre()
 			get_viewport().set_input_as_handled()
 
@@ -454,6 +406,7 @@ func final_captura():
 
 	final_iniciado = true
 	persecucion_activa = false
+	set_physics_process(false)
 
 	jugador.velocity = Vector2.ZERO
 	jugador.set_physics_process(false)

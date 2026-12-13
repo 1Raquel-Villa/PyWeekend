@@ -405,7 +405,7 @@ centered = false
 
 [node name="bosque superior" type="CollisionPolygon2D" parent="obstaculos" unique_id=667674346]
 position = Vector2(-563, -304)
-polygon = PackedVector2Array(557, 650, 876, 667, 1215, 550, 1466, 577, 1695, 597, 1725, 598, 1747, 684, 1979, 684, 1975, 299, 560, 299)
+polygon = PackedVector2Array(557, 650, 890, 687, 924, 668, 1222, 566, 1448, 593, 1560, 604, 1627, 625, 1690, 615, 1721, 628, 1747, 684, 1979, 684, 1975, 299, 560, 299)
 
 [node name="bosque izquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=2142746310]
 position = Vector2(-551, -298)
@@ -413,7 +413,7 @@ polygon = PackedVector2Array(549, 643, 875, 658, 747, 780, 677, 903, 626, 1062, 
 
 [node name="bosque derecho" type="CollisionPolygon2D" parent="obstaculos" unique_id=1218895790]
 position = Vector2(-553, -300)
-polygon = PackedVector2Array(1734, 680, 1988, 666, 1971, 1056, 1896, 1058, 1888, 888, 1796, 880)
+polygon = PackedVector2Array(1734, 680, 1988, 666, 1971, 1056, 1896, 1058, 1888, 888, 1796, 880, 1737, 850, 1756, 788)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="obstaculos" unique_id=202016412]
 position = Vector2(704, 798)
@@ -437,6 +437,13 @@ position = Vector2(704, 620)
 platform_wall_layers = 1
 
 [node name="Camera2D" type="Camera2D" parent="jugadorPrueba" unique_id=532127960]
+zoom = Vector2(1.4, 1.4)
+limit_left = 0
+limit_top = 0
+limit_right = 1408
+limit_bottom = 768
+limit_smoothed = true
+position_smoothing_enabled = true
 
 [node name="dialogos" type="CanvasLayer" parent="." unique_id=572160891]
 script = ExtResource("3_2t5lx")

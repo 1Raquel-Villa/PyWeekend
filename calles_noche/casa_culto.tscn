@@ -63,6 +63,60 @@ size = Vector2(111, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k02re"]
 size = Vector2(102.5, 94)
 
+[sub_resource type="GDScript" id="GDScript_stih5"]
+resource_name = "res://Animaciones/hud_objetivos.gd"
+script/source = "extends CanvasLayer
+
+@export var objetivo: String = \"Ve a la escuela.\"
+@export var calle_nocturna: bool = false
+
+var texto_objetivo: Label
+
+
+func _ready() -> void:
+	layer = 5
+
+	var panel = PanelContainer.new()
+	panel.position = Vector2(24, 24)
+	panel.custom_minimum_size = Vector2(350, 85)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel)
+
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.04, 0.04, 0.04, 0.85)
+	estilo.set_corner_radius_all(6)
+	estilo.set_content_margin_all(14)
+	panel.add_theme_stylebox_override(\"panel\", estilo)
+
+	var contenido = VBoxContainer.new()
+	contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(contenido)
+
+	var titulo = Label.new()
+	titulo.text = \"OBJETIVO ACTUAL\"
+	titulo.add_theme_font_size_override(\"font_size\", 14)
+	titulo.add_theme_color_override(\"font_color\", Color(\"#D8C69D\"))
+	contenido.add_child(titulo)
+
+	texto_objetivo = Label.new()
+	texto_objetivo.text = objetivo
+	texto_objetivo.add_theme_font_size_override(\"font_size\", 20)
+	texto_objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
+	contenido.add_child(texto_objetivo)
+	if calle_nocturna:
+		if Global.libro_leido:
+			actualizar_objetivo(\"Busca al anciano para realizar el ritual.\")
+		elif Global.biblioteca_habilitada:
+			actualizar_objetivo(\"Investiga en la biblioteca.\")
+		else:
+			actualizar_objetivo(\"Ve a la escuela.\")
+
+
+func actualizar_objetivo(nuevo_objetivo: String) -> void:
+	objetivo = nuevo_objetivo
+	texto_objetivo.text = nuevo_objetivo
+"
+
 [node name="CasaCulto" type="Node2D" unique_id=1038429075]
 position = Vector2(577, 326)
 
@@ -71,7 +125,7 @@ position = Vector2(577, 326)
 [node name="Abuelo" parent="." unique_id=2006460151 instance=ExtResource("1_njfu4")]
 z_index = 2
 position = Vector2(-153, -72)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.5, 0.5)
 
 [node name="EscenaY" type="Node2D" parent="." unique_id=829077119]
 y_sort_enabled = true
@@ -321,3 +375,7 @@ offset_right = 62.41748
 offset_bottom = 322.4546
 scale = Vector2(0.84000003, 0.83999515)
 text = "[E] salir"
+
+[node name="Objetivos" type="CanvasLayer" parent="." unique_id=2067025246]
+script = SubResource("GDScript_stih5")
+objetivo = "Libera espacio para el ritual"

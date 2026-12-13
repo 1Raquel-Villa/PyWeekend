@@ -4,7 +4,7 @@ extends StaticBody2D
 @export var padre_normal: Texture2D
 @export var padre_enojado: Texture2D
 
-@export_group("Retratos de Ninuo")
+@export_group("Retratos de José")
 @export var nino_normal: Texture2D
 @export var nino_triste_o_molesto: Texture2D
 
@@ -16,26 +16,26 @@ var jugador_ref: CharacterBody2D = null
 var discusion_completada: bool = false
 
 func _ready() -> void:
-	# Busca el Area2D y el Label dentro de NPC-Padre
-	zona_interaccion = find_child("*", true, false) as Area2D
-	for hijo in get_children():
-		if hijo is Area2D:
-			zona_interaccion = hijo
-		elif hijo is Label:
-			cartel_hablar = hijo
-	
-	# Si no pusiste un Label, lo crea automáticamente encima de su cabeza
-	if cartel_hablar == null:
-		cartel_hablar = Label.new()
-		cartel_hablar.text = "[V] Hablar"
-		cartel_hablar.position = Vector2(-35, -55)
-		add_child(cartel_hablar)
-	
-	cartel_hablar.visible = false
-	
+	zona_interaccion = find_child("ZonaInteración", true, false) as Area2D
+	cartel_hablar = find_child("CartelHablar", true, false) as Label
+
+	if cartel_hablar:
+		cartel_hablar.text = "[F] Hablar"
+		cartel_hablar.label_settings = null
+		cartel_hablar.position = Vector2(-100, -200)
+		cartel_hablar.size = Vector2(200, 40)
+		cartel_hablar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cartel_hablar.add_theme_font_size_override("font_size", 28)
+		cartel_hablar.add_theme_color_override("font_color", Color.WHITE)
+		cartel_hablar.add_theme_color_override("font_outline_color", Color.BLACK)
+		cartel_hablar.add_theme_constant_override("outline_size", 6)
+		cartel_hablar.z_index = 10
+		cartel_hablar.hide()
+
 	if zona_interaccion:
 		zona_interaccion.body_entered.connect(_on_body_entered)
 		zona_interaccion.body_exited.connect(_on_body_exited)
+
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
@@ -48,8 +48,8 @@ func _on_body_exited(body: Node2D) -> void:
 		jugador_cerca = false
 		cartel_hablar.visible = false
 
-func _input(event: InputEvent) -> void:
-	if jugador_cerca and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+func _unhandled_input(event: InputEvent) -> void:
+	if jugador_cerca and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
 		var dialogo = get_node_or_null("/root/SistemaDe_dialogo")
 		if dialogo == null:
 			push_warning("Falta añadir SistemaDe_dialogo.tscn en Proyecto -> Configuración del proyecto -> Globales")
@@ -70,7 +70,7 @@ func iniciar_discusion(dialogo: Node) -> void:
 			"retrato": padre_enojado
 		},
 		{
-			"nombre": "Ninuo",
+			"nombre": "José",
 			"texto": "Solo estaba viendo la foto de mamá... Si que molestas.",
 			"lado": "izq",
 			"retrato": nino_triste_o_molesto
@@ -82,7 +82,7 @@ func iniciar_discusion(dialogo: Node) -> void:
 			"retrato": padre_enojado
 		},
 		{
-			"nombre": "Ninuo",
+			"nombre": "José",
 			"texto": "¡Está bien, ya me voy!",
 			"lado": "izq",
 			"retrato": nino_triste_o_molesto

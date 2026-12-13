@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://rrxk8xqn357g" path="res://Character/padre.tscn" id="2_bd1am"]
 [ext_resource type="Script" uid="uid://moxnar6h1epk" path="res://Scriptsss/Door.gd" id="3_l20ap"]
 [ext_resource type="PackedScene" uid="uid://bv7j8frwexrrh" path="res://Animaciones/NPC-Abuelo.tscn" id="4_8dcyr"]
+[ext_resource type="Script" uid="uid://c8ldu8jywkik4" path="res://Animaciones/anciano_biblioteca.gd" id="5_36mej"]
+[ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="6_1h6x7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l16nb"]
 texture = ExtResource("1_j0175")
@@ -5513,10 +5515,67 @@ tile_size = Vector2i(12, 12)
 sources/0 = SubResource("TileSetAtlasSource_l16nb")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
-size = Vector2(130.5, 198)
+size = Vector2(136.25, 170)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
 size = Vector2(134, 151)
+
+[sub_resource type="GDScript" id="GDScript_stih5"]
+resource_name = "res://Animaciones/hud_objetivos.gd"
+script/source = "extends CanvasLayer
+
+@export var objetivo: String = \"Ve a la escuela.\"
+@export var calle_nocturna: bool = false
+
+var texto_objetivo: Label
+
+
+func _ready() -> void:
+	layer = 5
+
+	var panel = PanelContainer.new()
+	panel.position = Vector2(24, 24)
+	panel.custom_minimum_size = Vector2(350, 85)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel)
+
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.04, 0.04, 0.04, 0.85)
+	estilo.set_corner_radius_all(6)
+	estilo.set_content_margin_all(14)
+	panel.add_theme_stylebox_override(\"panel\", estilo)
+
+	var contenido = VBoxContainer.new()
+	contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(contenido)
+
+	var titulo = Label.new()
+	titulo.text = \"OBJETIVO ACTUAL\"
+	titulo.add_theme_font_size_override(\"font_size\", 14)
+	titulo.add_theme_color_override(\"font_color\", Color(\"#D8C69D\"))
+	contenido.add_child(titulo)
+
+	texto_objetivo = Label.new()
+	texto_objetivo.text = objetivo
+	texto_objetivo.add_theme_font_size_override(\"font_size\", 20)
+	texto_objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
+	contenido.add_child(texto_objetivo)
+	if calle_nocturna:
+		if Global.libro_leido:
+			actualizar_objetivo(\"Busca al anciano para realizar el ritual.\")
+		elif Global.biblioteca_habilitada:
+			actualizar_objetivo(\"Investiga en la biblioteca.\")
+		else:
+			actualizar_objetivo(\"Ve a la escuela.\")
+
+
+func actualizar_objetivo(nuevo_objetivo: String) -> void:
+	objetivo = nuevo_objetivo
+	texto_objetivo.text = nuevo_objetivo
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(120, 120)
 
 [node name="Node2D" type="Node2D" unique_id=625446742]
 
@@ -5544,9 +5603,10 @@ position = Vector2(-4, -43)
 script = ExtResource("3_l20ap")
 next_scene_path = "uid://bydv78gidei4d"
 requiere_interaccion = true
+requiere_biblioteca_habilitada = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/Area2D" unique_id=937953764]
-position = Vector2(747, 445)
+position = Vector2(749.875, 431)
 shape = SubResource("RectangleShape2D_8w0r3")
 
 [node name="TextoPuerta" type="Label" parent="Colisiones/Area2D" unique_id=1711021237]
@@ -5555,7 +5615,7 @@ offset_top = 359.0
 offset_right = 844.0
 offset_bottom = 394.0
 theme_override_font_sizes/font_size = 25
-text = "E para entrar"
+text = "[E] para entrar"
 
 [node name="PuertaBloqueo" type="StaticBody2D" parent="Colisiones" unique_id=1506227608]
 
@@ -5565,5 +5625,21 @@ shape = SubResource("RectangleShape2D_h4t55")
 
 [node name="Abuelo" parent="." unique_id=2006460151 instance=ExtResource("4_8dcyr")]
 position = Vector2(962, 511)
+script = ExtResource("5_36mej")
+
+[node name="Objetivos" type="CanvasLayer" parent="." unique_id=868540812]
+script = SubResource("GDScript_stih5")
+objetivo = "Habla con el anciano"
+calle_nocturna = true
+
+[node name="SalidaCalle" type="Area2D" parent="." unique_id=2115152988]
+monitoring = false
+script = ExtResource("6_1h6x7")
+escena_destino = "uid://d33mduydwd2dd"
+automatico_al_pisar = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaCalle" unique_id=1990129595]
+position = Vector2(145, 540)
+shape = SubResource("RectangleShape2D_uj04i")
 
 [connection signal="body_entered" from="Colisiones/Area2D" to="Colisiones/Area2D" method="_on_body_entered"]

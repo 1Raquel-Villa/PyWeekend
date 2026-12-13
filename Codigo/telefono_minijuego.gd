@@ -20,6 +20,7 @@ var cartel: Label
 var capa_zoom: CanvasLayer
 var etiqueta_numeros: Label
 var etiqueta_guia: Label
+var verificando_numero: bool = false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -27,9 +28,18 @@ func _ready() -> void:
 	
 	cartel = Label.new()
 	cartel.text = "[E] Usar teléfono"
-	cartel.position = Vector2(-50, -45)
-	cartel.visible = false
+	cartel.top_level = true
+	cartel.size = Vector2(240, 40)
+	cartel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cartel.add_theme_font_size_override("font_size", 28)
+	cartel.add_theme_color_override("font_color", Color.WHITE)
+	cartel.add_theme_color_override("font_outline_color", Color.BLACK)
+	cartel.add_theme_constant_override("outline_size", 6)
+	cartel.z_index = 20
 	add_child(cartel)
+	cartel.global_position = global_position + Vector2(-120, -100)
+	cartel.hide()
+
 	
 	var timbre = find_child("SonidoTimbre", true, false)
 	if timbre:
@@ -80,20 +90,38 @@ func _on_body_exited(body: Node2D) -> void:
 		jugador_cerca = false
 		cartel.visible = false
 
-func _process(_delta: float) -> void:
-	if jugador_cerca and not en_minijuego and not (llamo_camila and llamo_mateo) and Input.is_key_pressed(KEY_E):
-		var sistema = get_node_or_null("/root/SistemaDe_dialogo")
-		if sistema and sistema.activo:
-			return
-		
+func _unhandled_input(event: InputEvent) -> void:
+	if not jugador_cerca or en_minijuego:
+		return
+
+	if llamo_camila and llamo_mateo:
+		return
+
+	if SistemaDe_dialogo.activo:
+		return
+
+	if not is_instance_valid(jugador_ref):
+		return
+
+	if not jugador_ref.puede_moverse:
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		get_viewport().set_input_as_handled()
+
 		if not InventarioGlobal.tiene_objeto("Nota de Teléfonos"):
-			if sistema:
-				sistema.iniciar_dialogo([
-					{"nombre": "Papá", "texto": "No me sé los números de memoria... Debo buscar la nota donde los anoté.", "lado": "izq", "retrato": retrato_padre_preocupado}
-				], jugador_ref)
+			SistemaDe_dialogo.iniciar_dialogo([
+				{
+					"nombre": "Papá",
+					"texto": "No recuerdo los números. Debo buscar la nota donde los anoté.",
+					"lado": "izq",
+					"retrato": retrato_padre_preocupado
+				}
+			], jugador_ref)
 			return
-		
+
 		abrir_minijuego()
+
 
 func abrir_minijuego() -> void:
 	en_minijuego = true
@@ -116,24 +144,45 @@ func actualizar_pantalla_marcador() -> void:
 func _input(event: InputEvent) -> void:
 	if not en_minijuego:
 		return
-	
+
+	if SistemaDe_dialogo.activo:
+		return
+
+	if verificando_numero:
+		return
+
 	if event is InputEventKey and event.pressed and not event.echo:
+
 		get_viewport().set_input_as_handled()
+
 		if event.keycode == KEY_ESCAPE:
 			cerrar_minijuego()
+			cartel.visible = jugador_cerca
 			return
-		
+
+		if event.keycode == KEY_BACKSPACE:
+			marcando_actual = marcando_actual.left(
+				maxi(0, marcando_actual.length() - 1)
+			)
+			actualizar_pantalla_marcador()
+			return
+
 		var digito := ""
+
 		if event.keycode >= KEY_0 and event.keycode <= KEY_9:
 			digito = str(event.keycode - KEY_0)
+
 		elif event.keycode >= KEY_KP_0 and event.keycode <= KEY_KP_9:
 			digito = str(event.keycode - KEY_KP_0)
-		
-		if digito != "":
+
+		if digito != "" and marcando_actual.length() < 5:
 			marcando_actual += digito
 			actualizar_pantalla_marcador()
+
 			if marcando_actual.length() == 5:
+				verificando_numero = true
 				verificar_numero()
+
 
 func verificar_numero() -> void:
 	await get_tree().create_timer(0.25).timeout
@@ -159,20 +208,24 @@ func verificar_numero() -> void:
 		capa_zoom.visible = false
 		if sistema:
 			sistema.iniciar_dialogo([
-				{"nombre": "Papá", "texto": "¿Aló? Buenas noches, soy el papá de Ninuo... ¿Camila ya regresó?", "lado": "izq", "retrato": retrato_padre_preocupado},
-				{"nombre": "Madre de Camila (Voz)", "texto": "¡No! Pensábamos que seguía en casa de ustedes. ¡Estoy muy preocupada!", "lado": "ninguno"},
-				{"nombre": "Papá", "texto": "Tampoco está aquí... Llamaré a la casa de Mateo ahora mismo.", "lado": "izq", "retrato": retrato_padre_desesperado}
-			], jugador_ref)
+	{"nombre": "Papá", "texto": "Buenas noches, soy el padre de José. ¿Camila ya regresó a casa?", "lado": "izq", "retrato": retrato_padre_preocupado},
+	{"nombre": "Madre de Camila", "texto": "¡No! La estamos buscando desde esta mañana. Ya denunciamos su desaparición a la policía.", "lado": "ninguno"},
+	{"nombre": "Papá", "texto": "¿Desde esta mañana...? Pensé que José regresaría por su cuenta.", "lado": "izq"},
+	{"nombre": "Madre de Camila", "texto": "Por favor, avíseme si encuentra algo.", "lado": "ninguno"},
+	{"nombre": "Papá", "texto": "¿Cómo pude quedarme esperando sin hacer nada?", "lado": "izq", "retrato": retrato_padre_desesperado}
+], jugador_ref)
 			await sistema.dialogo_terminado
 	elif marcando_actual == numero_mateo and not llamo_mateo:
 		llamo_mateo = true
 		capa_zoom.visible = false
 		if sistema:
 			sistema.iniciar_dialogo([
-				{"nombre": "Papá", "texto": "¿Aló? Buenas noches, ¿Mateo está ahí con ustedes?", "lado": "izq", "retrato": retrato_padre_preocupado},
-				{"nombre": "Padre de Mateo (Voz)", "texto": "No señor, no ha llegado desde que salió para la escuela esta mañana.", "lado": "ninguno"},
-				{"nombre": "Papá", "texto": "Ninguno de los tres volvió... ¿Qué hora es ya?", "lado": "izq", "retrato": retrato_padre_desesperado}
-			], jugador_ref)
+	{"nombre": "Papá", "texto": "Buenas noches. ¿Mateo está en casa?", "lado": "izq", "retrato": retrato_padre_preocupado},
+	{"nombre": "Padre de Mateo", "texto": "No. Esta mañana dijo que iba a jugar al bosque detrás de la escuela.", "lado": "ninguno"},
+	{"nombre": "Papá", "texto": "¿Al bosque? ¿Y todavía no ha regresado?", "lado": "izq"},
+	{"nombre": "Padre de Mateo", "texto": "Seguro está en casa de algún amigo. Ya volverá.", "lado": "ninguno"},
+	{"nombre": "Papá", "texto": "Algo no está bien... No puedo seguir esperando.", "lado": "izq", "retrato": retrato_padre_desesperado}
+], jugador_ref)
 			await sistema.dialogo_terminado
 	else:
 		capa_zoom.visible = false
@@ -189,8 +242,15 @@ func verificar_numero() -> void:
 		get_parent().avanzar_paso(2, "Revisa la hora en el reloj.")
 	else:
 		marcando_actual = ""
+
+		if is_instance_valid(jugador_ref):
+			jugador_ref.puede_moverse = false
+
 		actualizar_pantalla_marcador()
 		capa_zoom.visible = true
+
+	verificando_numero = false
+
 
 func cerrar_minijuego() -> void:
 	en_minijuego = false

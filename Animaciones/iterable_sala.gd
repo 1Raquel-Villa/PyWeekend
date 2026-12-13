@@ -37,12 +37,21 @@ func _on_body_exited(body: Node2D) -> void:
 			cerrar_foto()
 		cartel_observar.visible = false
 
-func _input(event: InputEvent) -> void:
-	if jugador_cerca and (event.is_action_pressed("ui_accept") or (event is InputEventKey and event.pressed and event.keycode == KEY_E)):
-		if not viendo_foto:
-			abrir_foto()
-		else:
+func _unhandled_input(event: InputEvent) -> void:
+	if not jugador_cerca:
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		if SistemaDe_dialogo.activo:
+			return
+
+		get_viewport().set_input_as_handled()
+
+		if viendo_foto:
 			cerrar_foto()
+		else:
+			abrir_foto()
+
 
 func abrir_foto() -> void:
 	viendo_foto = true

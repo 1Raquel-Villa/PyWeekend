@@ -1,68 +1,74 @@
 extends CharacterBody2D
 
-const speed = 150
-var current_dir = "none"
+@export var speed: float = 150.0
+
+var current_dir = "down"
 var puede_moverse: bool = true
 
-func _physics_process(delta):
-	player_movement(delta)
-	
-func player_movement(delta):
-	
-	if Input.is_action_pressed("ui_right"):
-		current_dir = "right"
-		play_anim(1)
-		velocity.x = speed
-		velocity.y = 0
-	elif Input.is_action_pressed("ui_left"):
-		current_dir = "left"
-		play_anim(1)
-		velocity.x = -speed
-		velocity.y = 0
-	elif Input.is_action_pressed("ui_down"):
-		current_dir = "down"
-		play_anim(1)
-		velocity.y = speed
-		velocity.x = 0
-	elif Input.is_action_pressed("ui_up"):
-		current_dir = "up"
-		play_anim(1)
-		velocity.y = -speed
-		velocity.x = 0
-	else:
+@onready var anim = $AnimatedSprite2D
+
+
+func _physics_process(_delta: float) -> void:
+
+	if not puede_moverse:
+		velocity = Vector2.ZERO
 		play_anim(0)
-		velocity.x = 0
-		velocity.y = 0
+		return
+
+	var direccion = Vector2.ZERO
+
+	if Input.is_physical_key_pressed(KEY_D) or Input.is_action_pressed("ui_right"):
+		direccion.x += 1
+
+	if Input.is_physical_key_pressed(KEY_A) or Input.is_action_pressed("ui_left"):
+		direccion.x -= 1
+
+	if Input.is_physical_key_pressed(KEY_S) or Input.is_action_pressed("ui_down"):
+		direccion.y += 1
+
+	if Input.is_physical_key_pressed(KEY_W) or Input.is_action_pressed("ui_up"):
+		direccion.y -= 1
+
+	if direccion != Vector2.ZERO:
+
+		if abs(direccion.x) > abs(direccion.y):
+			if direccion.x > 0:
+				current_dir = "right"
+			else:
+				current_dir = "left"
+		else:
+			if direccion.y > 0:
+				current_dir = "down"
+			else:
+				current_dir = "up"
+
+		velocity = direccion.normalized() * speed
+		play_anim(1)
+
+	else:
+		velocity = Vector2.ZERO
+		play_anim(0)
+
 	move_and_slide()
 
-func play_anim(movement):
-	var dir = current_dir
-	var anim = $AnimatedSprite2D 
-	
-	if dir == "right":
-		anim.flip_h = false
-		if movement == 1:
-			anim.play ("Padre-Derecha")
-		elif movement == 0:
-			anim.play("Padre-frente")
-	
-	if dir == "left":
-		anim.flip_h = false
-		if movement == 1:
-			anim.play ("Padre-Izquierda")
-		elif movement == 0:
-			anim.play("Padre-frente")
-			
-	if dir == "up":
-		anim.flip_h = false
-		if movement == 1:
-			anim.play ("Padre-Arriba")
-		elif movement == 0:
-			anim.play("Padre-frente")
-			
-	if dir == "down":
-		anim.flip_h = false
-		if movement == 1:
-			anim.play ("Padre-Abajo")
-		elif movement == 0:
-			anim.play("Padre-frente")
+
+func play_anim(movement: int) -> void:
+
+	anim.flip_h = false
+
+	if movement == 0:
+		anim.play("Padre-frente")
+		return
+
+	match current_dir:
+		"right":
+			anim.play("Padre-Derecha")
+
+		"left":
+			anim.play("Padre-Izquierda")
+
+		"up":
+			anim.play("Padre-Arriba")
+
+		"down":
+			anim.play("Padre-Abajo")

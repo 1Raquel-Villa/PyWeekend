@@ -29,8 +29,8 @@ const RETRATOS = {
 func _ready():
 	configurar_interfaz()
 	configurar_objetivos()
+	continuar.text = "[F] Continuar"
 	caja.hide()
-
 
 func configurar_interfaz():
 	var estilo = StyleBoxFlat.new()
@@ -121,7 +121,7 @@ func mostrar_linea():
 
 
 func _input(event):
-	if activo and event.is_action_pressed("interactuar"):
+	if activo and event.is_action_pressed("hablar"):
 
 		if not event.is_echo():
 
@@ -161,52 +161,22 @@ func configurar_objetivos():
 	var titulo: Label = $objetivos/titulo
 
 	var estilo = StyleBoxFlat.new()
-
-	estilo.bg_color = Color(0.04, 0.05, 0.07, 0.92)
-	estilo.border_color = Color(0.65, 0.55, 0.4, 0.7)
-
-	estilo.set_border_width_all(1)
-	estilo.set_corner_radius_all(8)
-
-	estilo.shadow_color = Color(0, 0, 0, 0.5)
-	estilo.shadow_size = 5
+	estilo.bg_color = Color(0.04, 0.04, 0.04, 0.85)
+	estilo.set_corner_radius_all(6)
 
 	panel.add_theme_stylebox_override("panel", estilo)
+	panel.position = Vector2(24, 24)
+	panel.size = Vector2(350, 85)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	panel.position = Vector2(20, 20)
-	panel.size = Vector2(440, 105)
+	titulo.text = "OBJETIVO ACTUAL"
+	titulo.position = Vector2(14, 10)
+	titulo.size = Vector2(322, 22)
+	titulo.add_theme_font_size_override("font_size", 14)
+	titulo.add_theme_color_override("font_color", Color("#D8C69D"))
 
-	titulo.text = "◆  OBJETIVO ACTUAL"
-	titulo.position = Vector2(20, 12)
-	titulo.size = Vector2(400, 25)
-
-	titulo.add_theme_font_size_override("font_size", 15)
-
-	titulo.add_theme_color_override(
-		"font_color",
-		Color(1.0, 0.82, 0.55)
-	)
-
-	mision.position = Vector2(20, 45)
-	mision.size = Vector2(400, 50)
-
+	mision.position = Vector2(14, 34)
+	mision.size = Vector2(322, 46)
 	mision.add_theme_font_size_override("font_size", 20)
 	mision.add_theme_color_override("font_color", Color.WHITE)
-
 	mision.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-
-	var linea = ColorRect.new()
-	linea.color = Color(0.7, 0.6, 0.4, 0.35)
-	linea.position = Vector2(20, 38)
-	linea.size = Vector2(400, 1)
-	linea.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	panel.add_child(linea)
-
-	var detalle = ColorRect.new()
-	detalle.color = Color(1.0, 0.82, 0.55)
-	detalle.position = Vector2(0, 15)
-	detalle.size = Vector2(4, 75)
-	detalle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	panel.add_child(detalle)

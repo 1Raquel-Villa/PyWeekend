@@ -5,32 +5,70 @@
 [ext_resource type="PackedScene" uid="uid://vbgt6rv0t0k6" path="res://Animaciones/Jugador-Niño.tscn" id="2_yf0vr"]
 [ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="4_1yhcc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgah6"]
-size = Vector2(186.8125, 84)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ijthc"]
 size = Vector2(10.5, 670)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgah6"]
+size = Vector2(185.40625, 57)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wqigk"]
 size = Vector2(1170, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_prkoi"]
-size = Vector2(228, 109)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oj3gv"]
-size = Vector2(141, 64)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h3oci"]
-size = Vector2(218, 197)
+size = Vector2(957.25, 94.875)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjdka"]
-size = Vector2(19.5, 195)
+size = Vector2(15.75, 124)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahioh"]
-size = Vector2(90.5, 130)
+size = Vector2(97.5, 113)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rapls"]
 size = Vector2(23, 649)
+
+[sub_resource type="GDScript" id="GDScript_uj04i"]
+resource_name = "res://Animaciones/hud_objetivos.gd"
+script/source = "extends CanvasLayer
+
+@export var objetivo: String = \"Ve a la escuela\"
+
+var texto_objetivo: Label
+
+func _ready() -> void:
+	layer = 5
+
+	var panel = PanelContainer.new()
+	panel.position = Vector2(24, 24)
+	panel.custom_minimum_size = Vector2(290, 75)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel)
+
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.04, 0.04, 0.04, 0.85)
+	estilo.set_corner_radius_all(6)
+	estilo.set_content_margin_all(14)
+	panel.add_theme_stylebox_override(\"panel\", estilo)
+
+	var contenido = VBoxContainer.new()
+	panel.add_child(contenido)
+
+	var titulo = Label.new()
+	titulo.text = \"OBJETIVO ACTUAL\"
+	titulo.add_theme_font_size_override(\"font_size\", 14)
+	titulo.add_theme_color_override(\"font_color\", Color(\"#D8C69D\"))
+	contenido.add_child(titulo)
+
+	texto_objetivo = Label.new()
+	texto_objetivo.text = objetivo
+	texto_objetivo.add_theme_font_size_override(\"font_size\", 20)
+	texto_objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
+	contenido.add_child(texto_objetivo)
+
+
+func actualizar_objetivo(nuevo_objetivo: String) -> void:
+	objetivo = nuevo_objetivo
+	texto_objetivo.text = nuevo_objetivo
+"
 
 [node name="Calle_casas" type="Node2D" unique_id=1333425598]
 script = ExtResource("1_yf0vr")
@@ -50,59 +88,38 @@ texture = ExtResource("1_hqycb")
 z_index = 2
 position = Vector2(320, 581)
 scale = Vector2(0.6, 0.6)
+velocidad = 180.0
 
 [node name="SueloYlimites" type="StaticBody2D" parent="." unique_id=1100399066]
 position = Vector2(5, -5)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SueloYlimites" unique_id=887674318]
-position = Vector2(637, 404)
-shape = SubResource("RectangleShape2D_kgah6")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="SueloYlimites" unique_id=1025417804]
 position = Vector2(1145.75, 327)
 shape = SubResource("RectangleShape2D_ijthc")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="SueloYlimites" unique_id=1416215844]
-position = Vector2(467, 446)
-shape = SubResource("RectangleShape2D_kgah6")
-
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="SueloYlimites" unique_id=450288953]
-position = Vector2(337, 406)
-shape = SubResource("RectangleShape2D_kgah6")
-
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="SueloYlimites" unique_id=139210500]
-position = Vector2(190.99997, 376)
+position = Vector2(174, 327)
 rotation = 0.34906584
-shape = SubResource("RectangleShape2D_kgah6")
-
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="SueloYlimites" unique_id=268961688]
-position = Vector2(42, 389.00003)
-rotation = 0.012642657
-scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_kgah6")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="SueloYlimites" unique_id=516686509]
 position = Vector2(575, 647)
 shape = SubResource("RectangleShape2D_wqigk")
 
-[node name="CollisionShape2D9" type="CollisionShape2D" parent="SueloYlimites" unique_id=504195065]
-position = Vector2(816, 427)
-shape = SubResource("RectangleShape2D_prkoi")
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="SueloYlimites" unique_id=1115127847]
+position = Vector2(574, 5)
+shape = SubResource("RectangleShape2D_wqigk")
 
-[node name="CollisionShape2D10" type="CollisionShape2D" parent="SueloYlimites" unique_id=1646296455]
-position = Vector2(987, 423)
-shape = SubResource("RectangleShape2D_oj3gv")
-
-[node name="CollisionShape2D11" type="CollisionShape2D" parent="SueloYlimites" unique_id=2131451398]
-position = Vector2(1136, 373)
+[node name="pared centra" type="CollisionShape2D" parent="SueloYlimites" unique_id=2131451398]
+position = Vector2(699, 393)
 shape = SubResource("RectangleShape2D_h3oci")
 
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="SueloYlimites" unique_id=2096030212]
-position = Vector2(106, 406)
+position = Vector2(106, 415)
 shape = SubResource("RectangleShape2D_kjdka")
 
 [node name="CollisionShape2D13" type="CollisionShape2D" parent="SueloYlimites" unique_id=1160571997]
-position = Vector2(888, 389)
+position = Vector2(887, 349)
 shape = SubResource("RectangleShape2D_kjdka")
 
 [node name="PuertaCasaAzul" type="Area2D" parent="." unique_id=1013634671]
@@ -111,7 +128,7 @@ escena_destino = "uid://eguvib7ka5ab"
 automatico_al_pisar = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaCasaAzul" unique_id=668665848]
-position = Vector2(319.75, 394)
+position = Vector2(324, 329)
 shape = SubResource("RectangleShape2D_ahioh")
 
 [node name="Label" type="Label" parent="PuertaCasaAzul" unique_id=1171838810]
@@ -133,6 +150,9 @@ shape = SubResource("RectangleShape2D_rapls")
 
 [node name="PuntoDesdeTiendas" type="Marker2D" parent="." unique_id=241458996]
 position = Vector2(74, 595)
+
+[node name="Objetivos" type="CanvasLayer" parent="." unique_id=1203489801]
+script = SubResource("GDScript_uj04i")
 
 [connection signal="body_entered" from="PuertaCasaAzul" to="Ninuo" method="_on_puerta_casa_azul_body_entered"]
 [connection signal="body_exited" from="PuertaCasaAzul" to="Ninuo" method="_on_puerta_casa_azul_body_exited"]

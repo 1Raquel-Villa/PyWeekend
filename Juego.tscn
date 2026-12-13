@@ -6,10 +6,155 @@
 [ext_resource type="PackedScene" uid="uid://ikb5wxsw0gcg" path="res://Animaciones/NPC-Padre.tscn" id="4_sbve1"]
 [ext_resource type="Script" uid="uid://dny0pvj5jvylt" path="res://puerta_salida.gd" id="5_5q1ir"]
 
+[sub_resource type="GDScript" id="GDScript_5q1ir"]
+resource_name = "res://Animaciones/controlador_escena_1.gd"
+script/source = "extends Node2D
+
+@onready var padre = $\"NPC-Padre\"
+
+var texto_objetivo: Label
+var objetivo_actual: String = \"\"
+
+func _ready() -> void:
+	InventarioGlobal.hide()
+	crear_interfaz()
+	actualizar_objetivo(\"Habla con papá\")
+
+
+func crear_interfaz() -> void:
+	var capa = CanvasLayer.new()
+	capa.layer = 5
+	add_child(capa)
+
+	var panel = PanelContainer.new()
+	panel.position = Vector2(24, 24)
+	panel.custom_minimum_size = Vector2(290, 75)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(panel)
+
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.04, 0.04, 0.04, 0.85)
+	estilo.set_corner_radius_all(6)
+	estilo.set_content_margin_all(14)
+	panel.add_theme_stylebox_override(\"panel\", estilo)
+
+	var contenido = VBoxContainer.new()
+	contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(contenido)
+
+	var titulo = Label.new()
+	titulo.text = \"OBJETIVO ACTUAL\"
+	titulo.add_theme_font_size_override(\"font_size\", 14)
+	titulo.add_theme_color_override(\"font_color\", Color(\"#D8C69D\"))
+	contenido.add_child(titulo)
+
+	texto_objetivo = Label.new()
+	texto_objetivo.add_theme_font_size_override(\"font_size\", 20)
+	texto_objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
+	contenido.add_child(texto_objetivo)
+
+
+func _process(_delta: float) -> void:
+	if padre.discusion_completada:
+		actualizar_objetivo(\"Ve a la escuela\")
+
+
+func actualizar_objetivo(nuevo_objetivo: String) -> void:
+	if objetivo_actual == nuevo_objetivo:
+		return
+
+	objetivo_actual = nuevo_objetivo
+	texto_objetivo.text = nuevo_objetivo
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(212, 74)
 
+[sub_resource type="GDScript" id="GDScript_uj04i"]
+resource_name = "res://Animaciones/television.gd"
+script/source = "extends Area2D
+
+var jugador_ref: CharacterBody2D = null
+var cartel: Label
+var noticia_vista: bool = false
+
+func _ready() -> void:
+	var colision = CollisionShape2D.new()
+	var forma = RectangleShape2D.new()
+	forma.size = Vector2(170, 160)
+	colision.shape = forma
+	add_child(colision)
+
+	cartel = Label.new()
+	cartel.text = \"[E] Ver noticias\"
+	cartel.position = Vector2(-120, -155)
+	cartel.size = Vector2(240, 40)
+	cartel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cartel.add_theme_font_size_override(\"font_size\", 28)
+	cartel.add_theme_color_override(\"font_color\", Color.WHITE)
+	cartel.add_theme_color_override(\"font_outline_color\", Color.BLACK)
+	cartel.add_theme_constant_override(\"outline_size\", 6)
+	cartel.z_index = 10
+	add_child(cartel)
+	cartel.hide()
+
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		jugador_ref = body
+		cartel.show()
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body == jugador_ref:
+		jugador_ref = null
+		cartel.hide()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not jugador_ref:
+		return
+
+	if SistemaDe_dialogo.activo:
+		return
+
+	if not jugador_ref.puede_moverse:
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		get_viewport().set_input_as_handled()
+		cartel.hide()
+
+		SistemaDe_dialogo.iniciar_dialogo([
+			{
+				\"nombre\": \"Televisión\",
+				\"texto\": \"Continúa la búsqueda de varios niños desaparecidos en la región.\",
+				\"lado\": \"ninguno\"
+			},
+			{
+				\"nombre\": \"Televisión\",
+				\"texto\": \"Las autoridades recomiendan no adentrarse en los bosques sin compañía.\",
+				\"lado\": \"ninguno\"
+			},
+			{
+				\"nombre\": \"José\",
+				\"texto\": \"Qué aburridas son las noticias...\",
+				\"lado\": \"ninguno\"
+			}
+		], jugador_ref)
+
+		await SistemaDe_dialogo.dialogo_terminado
+		noticia_vista = true
+
+		if jugador_ref:
+			cartel.show()
+"
+
 [node name="Juego" type="Node2D" unique_id=1678785963]
+script = SubResource("GDScript_5q1ir")
 
 [node name="Fondo Sala" parent="." unique_id=141656712 instance=ExtResource("1_bgojs")]
 position = Vector2(829, 609)
@@ -23,15 +168,17 @@ scale = Vector2(1.2, 1.2)
 
 [node name="Camera2D" type="Camera2D" parent="Ninuo" unique_id=1087635801]
 position = Vector2(2, -117)
-enabled = false
+zoom = Vector2(0.75, 0.75)
 limit_left = 27
 limit_top = 9
 limit_right = 1366
 limit_bottom = 1299
+limit_smoothed = true
+position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
 [node name="NPC-Padre" parent="." unique_id=418779415 instance=ExtResource("4_sbve1")]
-position = Vector2(521, 359)
+position = Vector2(321, 359)
 
 [node name="PuertaSalida" type="Area2D" parent="." unique_id=1993366550]
 position = Vector2(664, 1194)
@@ -41,3 +188,7 @@ escena_destino = "uid://cajgkkj20ytow"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaSalida" unique_id=2066238184]
 position = Vector2(3, 4)
 shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="Television" type="Area2D" parent="." unique_id=1284564218]
+position = Vector2(610, 315)
+script = SubResource("GDScript_uj04i")
