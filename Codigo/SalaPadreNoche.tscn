@@ -48,7 +48,7 @@ size = Vector2(41, 1021.9375)
 radius = 72.91776
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7rlf"]
-size = Vector2(97.74817, 154.00801)
+size = Vector2(91.73285, 211.96805)
 
 [sub_resource type="SystemFont" id="SystemFont_qt3od"]
 font_weight = 600
@@ -272,7 +272,7 @@ scale = Vector2(1.0229008, 0.97599965)
 texture = ExtResource("8_a5dnt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Telefono" unique_id=653901932]
-position = Vector2(5.2634277, -12.419922)
+position = Vector2(2.2558594, 16.560059)
 scale = Vector2(0.9999999, 0.99999976)
 shape = SubResource("RectangleShape2D_s7rlf")
 
