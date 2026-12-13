@@ -56,7 +56,7 @@ func contestar_llamada(sistema: Node) -> void:
 	
 	var conversacion := [
 		{"nombre": "Jhon", "texto": "¿Aló? Buenos días, ¿con quién hablo?", "lado": "izq", "retrato": retrato_padre_normal},
-		{"nombre": "Secretaria (Voz)", "texto": "Buenos días señor. Le llamamos de la escuela para informarle que Ninuo no asistió hoy a las primeras clases.", "lado": "der", "retrato": retrato_secretaria},
+		{"nombre": "Secretaria (Voz)", "texto": "Buenos días señor. Le llamamos de la escuela para informarle que su hijo no asistió hoy a las primeras clases.", "lado": "der", "retrato": retrato_secretaria},
 		{"nombre": "Jhon", "texto": "¿Cómo que no fue? Si salió temprano de la casa...", "lado": "izq", "retrato": retrato_padre_enojado},
 		{"nombre": "Secretaria (Voz)", "texto": "Tampoco vinieron sus compañeros Mateo y Camila. Queríamos avisarle por si usted sabía algo.", "lado": "der","retrado":retrato_secretaria},
 		{"nombre": "Jhon", "texto": "Ay ese muchacho... no, señora, no se nada... muchas gracias por avisarme. Se han de haber escapado, mas tarde han de aparecer", "lado": "izq", "retrato": retrato_padre_enojado}

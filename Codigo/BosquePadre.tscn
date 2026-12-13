@@ -3,8 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://c1ujuntmpv6us" path="res://Imagenes/Bosques/Bosque_de_noche.jpeg" id="1_la78u"]
 [ext_resource type="PackedScene" uid="uid://dlfcxold0uf5i" path="res://Animaciones/Jugador-Padre.tscn" id="2_la78u"]
 [ext_resource type="Script" uid="uid://byv6j4sk8gswy" path="res://Codigo/encuentro_tunda_padre.gd" id="4_i44vu"]
+[ext_resource type="Texture2D" uid="uid://cayw0kheylqtk" path="res://personajes para dialogos/papa/papá (confundido) (1).png" id="5_kulcn"]
 [ext_resource type="Texture2D" uid="uid://cxumf3c5aqns1" path="res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234757.png" id="5_ldcho"]
 [ext_resource type="AudioStream" uid="uid://oksm843naljx" path="res://sonidos/GritoPadre.mp3" id="6_fp705"]
+[ext_resource type="Texture2D" uid="uid://q2ptkkfkmp0i" path="res://personajes para dialogos/papa/papá (asustado).png" id="6_yqxgg"]
+[ext_resource type="Texture2D" uid="uid://crwse2bq5klvr" path="res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234827.png" id="7_0hdlh"]
 [ext_resource type="PackedScene" uid="uid://cifph3w53kcso" path="res://Animaciones/NPC-TundaMadre.tscn" id="16_fe1ta"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
@@ -108,6 +111,9 @@ position = Vector2(488, 392)
 script = ExtResource("4_i44vu")
 tunda_madre = NodePath("../T_Madre")
 escena_5_despertar = "uid://cvta7lmpk760r"
+retrato_padre_sorprendido = ExtResource("5_kulcn")
+retrato_padre_asustado = ExtResource("6_yqxgg")
+retrato_esposa_seria = ExtResource("7_0hdlh")
 retrato_esposa_burla = ExtResource("5_ldcho")
 sonido_golpe = ExtResource("6_fp705")
 
