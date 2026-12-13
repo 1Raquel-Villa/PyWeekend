@@ -26,6 +26,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	if tunda_madre:
 		tunda_madre.visible = false
+	actualizar_objetivo_bosque.call_deferred()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body != jugador or fase != 0 or procesando_evento:
@@ -43,17 +44,22 @@ func iniciar_primer_encuentro() -> void:
 		tunda_madre.visible = true
 	
 	reproducir_efecto(sonido_risa)
-	
+	await vibrar_camara(4.0, 0.5)
 	var sistema = get_node_or_null("/root/SistemaDe_dialogo")
 	if sistema:
 		sistema.iniciar_dialogo([
-			{"nombre": "Papá", "texto": "¿Q-qué...? No puede ser... ¿Elena? ¿Qué estoy viendo?", "lado": "izq", "retrato": retrato_padre_sorprendido},
-			{"nombre": "Esposa (?)", "texto": "Jajaja... ¿Sorprendido de verme?", "lado": "der", "retrato": retrato_esposa_burla}
+			{"nombre": "Papá", "texto": "¿Elena...? No... No puede ser.", "lado": "izq", "retrato": retrato_padre_sorprendido},
+			{"nombre": "Elena (?)", "texto": "Ha pasado mucho tiempo, ¿verdad?", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Papá", "texto": "Pero tú... Tú estás muerta.", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Elena (?)", "texto": "Dime... ¿Dónde está nuestro hijo?", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Papá", "texto": "Estoy buscándolo...", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Elena (?)", "texto": "Siempre llegas demasiado tarde.", "lado": "der", "retrato": retrato_esposa_burla}
 		], jugador)
-		await sistema.dialogo_terminado
+
 	
 	# Deja correr al Padre por primera vez
 	fase = 1
+	cambiar_objetivo("Aléjate de ella.")
 	posicion_inicio_huida = jugador.global_position
 	procesando_evento = false
 
@@ -81,32 +87,47 @@ func segundo_corte_de_paso() -> void:
 	procesando_evento = true
 	aparecer_frente_al_jugador()
 	reproducir_efecto(sonido_risa)
-	
+	await vibrar_camara(8.0, 0.8)
 	var sistema = get_node_or_null("/root/SistemaDe_dialogo")
 	if sistema:
 		sistema.iniciar_dialogo([
-			{"nombre": "Esposa (?)", "texto": "¿Por qué te alejas? ¿No te gusta verme? Oh, es verdad, te asusta ver a tu esposa muerta de nuevo.", "lado": "der", "retrato": retrato_esposa_burla},
-			{"nombre": "Papá", "texto": "¡Tú no eres ella! ¡Aléjate de mí!", "lado": "izq", "retrato": retrato_padre_asustado}
+			{"nombre": "Elena (?)", "texto": "¿Por qué huyes de mí?", "lado": "der", "retrato": retrato_esposa_burla},
+			{"nombre": "Papá", "texto": "¡Tú no eres Elena!", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Elena (?)", "texto": "José solamente quería que le prestaras atención.", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Elena (?)", "texto": "Pero estabas demasiado ocupado lamentándote por tu propia vida.", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Papá", "texto": "¡Cállate! ¡No sabes nada de nosotros!", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Elena (?)", "texto": "¿Y si él tampoco vuelve a casa?", "lado": "der", "retrato": retrato_esposa_burla},
+			{"nombre": "Elena (?)", "texto": "¿Vas a esperar a que sea demasiado tarde otra vez?", "lado": "der", "retrato": retrato_esposa_burla}
 		], jugador)
+
 		await sistema.dialogo_terminado
 	
 	# Deja correr al Padre por segunda vez
 	fase = 2
+	cambiar_objetivo("¡Huye de ella!")
 	posicion_inicio_huida = jugador.global_position
 	procesando_evento = false
 
 func tercer_corte_y_empuje() -> void:
 	procesando_evento = true
 	fase = 3
+	cambiar_objetivo("Resiste.")
 	aparecer_frente_al_jugador()
-	
+	await vibrar_camara(14.0, 1.2)
 	var sistema = get_node_or_null("/root/SistemaDe_dialogo")
 	if sistema:
 		sistema.iniciar_dialogo([
-			{"nombre": "Esposa (?)", "texto": "Oh vamos, no corriste así cuando descubrí que me fuiste infiel.", "lado": "der", "retrato": retrato_esposa_seria}
+			{"nombre": "Elena (?)", "texto": "¿Recuerdas aquella noche?", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Papá", "texto": "No... Por favor...", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Elena (?)", "texto": "Cuando descubrí que me habías sido infiel.", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Elena (?)", "texto": "Salí de casa llorando. Nunca volví.", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Papá", "texto": "¡Fue un accidente! ¡Yo nunca quise que sucediera!", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Elena (?)", "texto": "Primero me perdiste a mí. Ahora estás perdiendo a nuestro hijo.", "lado": "der", "retrato": retrato_esposa_burla},
+			{"nombre": "Papá", "texto": "¡BASTA! ¡TÚ NO ERES ELLA!", "lado": "izq", "retrato": retrato_padre_asustado}
 		], jugador)
+
 		await sistema.dialogo_terminado
-	
+	await mostrar_recuerdos()
 	# Empuje físico hacia atrás
 	jugador.puede_moverse = false
 	reproducir_efecto(sonido_golpe)
@@ -122,29 +143,82 @@ func tercer_corte_y_empuje() -> void:
 	# Pensamiento antes de desmayarse
 	if sistema:
 		sistema.iniciar_dialogo([
-			{"nombre": "Papá", "texto": "No... no puedo desmayarme...", "lado": "izq", "retrato": retrato_padre_asustado}
+			{"nombre": "Papá", "texto": "Elena... Perdóname...", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Papá", "texto": "José... No puedo perderte también a ti.", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Papá", "texto": "Tengo que... encontrarte...", "lado": "izq", "retrato": retrato_padre_asustado}
 		], jugador)
+
 		await sistema.dialogo_terminado
 	
 	desmayar_y_cambiar_escena()
 
 func desmayar_y_cambiar_escena() -> void:
+	jugador.puede_moverse = false
+	jugador.velocity = Vector2.ZERO
+
 	var capa := CanvasLayer.new()
-	capa.layer = 20
+	capa.layer = 30
+	add_child(capa)
+
 	var telon := ColorRect.new()
 	telon.color = Color(0, 0, 0, 0)
-	telon.size = Vector2(1152, 648)
+	telon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	capa.add_child(telon)
-	get_tree().root.add_child(capa)
-	
+	telon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# El padre comienza a perder la visión
 	var tween := create_tween()
-	tween.tween_property(telon, "color:a", 1.0, 1.2)
+
+	tween.tween_property(telon, "color:a", 0.35, 0.8)
+	tween.tween_property(telon, "color:a", 0.15, 0.6)
+	tween.tween_property(telon, "color:a", 0.75, 1.2)
+	tween.tween_property(telon, "color:a", 0.45, 0.8)
+	tween.tween_property(telon, "color:a", 1.0, 2.0)
+
 	await tween.finished
-	await get_tree().create_timer(1.0).timeout
-	
-	if escena_5_despertar != "":
-		get_tree().change_scene_to_file(escena_5_despertar)
-	capa.queue_free()
+	await get_tree().create_timer(1.5).timeout
+	var voz_jose := Label.new()
+	voz_jose.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	voz_jose.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	voz_jose.add_theme_font_size_override("font_size", 30)
+	voz_jose.add_theme_color_override("font_color", Color.WHITE)
+	voz_jose.modulate.a = 0.0
+
+	capa.add_child(voz_jose)
+	voz_jose.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# Primera voz lejana
+	voz_jose.text = "¿Papá...?"
+
+	var voz_1 := create_tween()
+	voz_1.tween_property(voz_jose, "modulate:a", 0.55, 1.2)
+	voz_1.tween_interval(1.5)
+	voz_1.tween_property(voz_jose, "modulate:a", 0.0, 1.0)
+
+	await voz_1.finished
+	await get_tree().create_timer(0.8).timeout
+
+	# José grita pidiendo ayuda
+	voz_jose.text = "¡Papá! ¡Ayúdame!"
+	voz_jose.add_theme_font_size_override("font_size", 40)
+
+	var voz_2 := create_tween()
+	voz_2.tween_property(voz_jose, "modulate:a", 1.0, 0.4)
+	voz_2.tween_interval(2.0)
+	voz_2.tween_property(voz_jose, "modulate:a", 0.0, 1.2)
+
+	await voz_2.finished
+	await get_tree().create_timer(0.8).timeout
+
+	# Transición directa a la escena 9
+	var error = get_tree().change_scene_to_file("res://escena_9.tscn")
+
+	if error != OK:
+		push_error("No se pudo cargar la escena 9.")
+		capa.queue_free()
+		jugador.puede_moverse = true
+
+
 
 func reproducir_efecto(stream: AudioStream) -> void:
 	if stream == null:
@@ -205,3 +279,92 @@ func busqueda_sin_resultado() -> void:
 		capa.queue_free()
 		jugador.puede_moverse = true
 		procesando_evento = false
+
+func actualizar_objetivo_bosque() -> void:
+	var hud = get_parent().get_node_or_null("Objetivos")
+
+	if hud:
+		if Global.ritual_completado:
+			hud.actualizar_objetivo("Continúa buscando a José.")
+		else:
+			hud.actualizar_objetivo("Busca señales de José.")
+
+func cambiar_objetivo(texto: String) -> void:
+	var hud = get_parent().get_node_or_null("Objetivos")
+
+	if hud:
+		hud.actualizar_objetivo(texto)
+		
+		
+
+func mostrar_recuerdos() -> void:
+	jugador.puede_moverse = false
+	jugador.velocity = Vector2.ZERO
+
+	var capa := CanvasLayer.new()
+	capa.layer = 30
+	add_child(capa)
+
+	var fondo := ColorRect.new()
+	fondo.color = Color(0, 0, 0, 0)
+	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(fondo)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var texto := Label.new()
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	texto.add_theme_font_size_override("font_size", 32)
+	texto.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9))
+	texto.modulate.a = 0.0
+	capa.add_child(texto)
+	texto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# Destello inicial
+	fondo.color = Color(0.8, 0.8, 0.8, 0.65)
+
+	var destello := create_tween()
+	destello.tween_property(fondo, "color", Color.BLACK, 0.7)
+	await destello.finished
+
+	var recuerdos := [
+		"¿Cómo pudiste hacerme esto?",
+		"Todo fue mi culpa...",
+		"Debí haberla detenido...",
+		"¡No quiero perder a José también!"
+	]
+
+	for frase in recuerdos:
+		texto.text = frase
+
+		var animacion := create_tween()
+		animacion.tween_property(texto, "modulate:a", 1.0, 0.5)
+		animacion.tween_interval(1.8)
+		animacion.tween_property(texto, "modulate:a", 0.0, 0.5)
+		await animacion.finished
+
+	var regreso := create_tween()
+	regreso.tween_property(fondo, "color:a", 0.0, 0.7)
+	await regreso.finished
+
+	capa.queue_free()
+
+func vibrar_camara(intensidad: float, duracion: float) -> void:
+	var camara := jugador.get_node_or_null("Camera2D") as Camera2D
+
+	if camara == null:
+		return
+
+	var posicion_original := camara.offset
+	var tiempo := 0.0
+
+	while tiempo < duracion:
+		camara.offset = posicion_original + Vector2(
+			randf_range(-intensidad, intensidad),
+			randf_range(-intensidad, intensidad)
+		)
+
+		await get_tree().create_timer(0.04).timeout
+		tiempo += 0.04
+
+	camara.offset = posicion_original

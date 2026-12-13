@@ -22,8 +22,7 @@ const RETRATOS = {
 	"Amigo 1": preload("res://personajes para dialogos/amigo1/82 sin título_20261203092918.png"),
 	"Amigo 2": preload("res://personajes para dialogos/amiga 2/82 sin título_20261203092905.png"),
 	"Mamá": preload("res://personajes para dialogos/tunda escena secuestro/84 sin título_20261202234757.png"),
-	"La Tunda": preload("res://personajes para dialogos/TundaReal (1).png")
-}
+	"La Tunda": preload("res://personajes para dialogos/TundaReal/Tunda (malvada).png")}
 
 
 func _ready():

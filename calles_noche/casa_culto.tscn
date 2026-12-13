@@ -71,6 +71,60 @@ size = Vector2(111, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k02re"]
 size = Vector2(102.5, 94)
 
+[sub_resource type="GDScript" id="GDScript_jqtgh"]
+resource_name = "res://Animaciones/hud_objetivos.gd"
+script/source = "extends CanvasLayer
+
+@export var objetivo: String = \"Ve a la escuela.\"
+@export var calle_nocturna: bool = false
+
+var texto_objetivo: Label
+
+
+func _ready() -> void:
+	layer = 5
+
+	var panel = PanelContainer.new()
+	panel.position = Vector2(24, 24)
+	panel.custom_minimum_size = Vector2(350, 85)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel)
+
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.04, 0.04, 0.04, 0.85)
+	estilo.set_corner_radius_all(6)
+	estilo.set_content_margin_all(14)
+	panel.add_theme_stylebox_override(\"panel\", estilo)
+
+	var contenido = VBoxContainer.new()
+	contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(contenido)
+
+	var titulo = Label.new()
+	titulo.text = \"OBJETIVO ACTUAL\"
+	titulo.add_theme_font_size_override(\"font_size\", 14)
+	titulo.add_theme_color_override(\"font_color\", Color(\"#D8C69D\"))
+	contenido.add_child(titulo)
+
+	texto_objetivo = Label.new()
+	texto_objetivo.text = objetivo
+	texto_objetivo.add_theme_font_size_override(\"font_size\", 20)
+	texto_objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
+	contenido.add_child(texto_objetivo)
+	if calle_nocturna:
+		if Global.libro_leido:
+			actualizar_objetivo(\"Busca al anciano para realizar el ritual.\")
+		elif Global.biblioteca_habilitada:
+			actualizar_objetivo(\"Investiga en la biblioteca.\")
+		else:
+			actualizar_objetivo(\"Ve a la escuela.\")
+
+
+func actualizar_objetivo(nuevo_objetivo: String) -> void:
+	objetivo = nuevo_objetivo
+	texto_objetivo.text = nuevo_objetivo
+"
+
 [node name="CasaCulto" type="Node2D" unique_id=1038429075]
 script = ExtResource("1_g1qhs")
 fondo_sala_normal = ExtResource("2_2bik8")
@@ -83,6 +137,7 @@ retrato_abuelo_serio = ExtResource("8_xrlmf")
 sonido_rezos = ExtResource("9_qk6jx")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2119187706]
+zoom = Vector2(1.25, 1.25)
 
 [node name="Abuelo" parent="." unique_id=2006460151 instance=ExtResource("1_njfu4")]
 z_index = 2
@@ -307,12 +362,12 @@ shape = SubResource("RectangleShape2D_k18jb")
 position = Vector2(-110, -60)
 shape = SubResource("RectangleShape2D_k18jb")
 
-[node name="CollisionShape2D24" type="CollisionShape2D" parent="sueloylimites" unique_id=619667884]
-position = Vector2(-4, -108)
-shape = SubResource("RectangleShape2D_k18jb")
-
 [node name="CollisionShape2D25" type="CollisionShape2D" parent="sueloylimites" unique_id=1151562052]
 position = Vector2(97, -58)
+shape = SubResource("RectangleShape2D_k18jb")
+
+[node name="CollisionShape2D24" type="CollisionShape2D" parent="sueloylimites" unique_id=619667884]
+position = Vector2(-4, -108)
 shape = SubResource("RectangleShape2D_k18jb")
 
 [node name="CollisionShape2D26" type="CollisionShape2D" parent="sueloylimites" unique_id=414232224]
@@ -324,17 +379,25 @@ position = Vector2(2.5, 301)
 shape = SubResource("RectangleShape2D_qlmmh")
 
 [node name="ZonaSalida" type="Area2D" parent="." unique_id=163055400]
+monitoring = false
 script = ExtResource("12_jqtgh")
+escena_destino = "uid://dxwsab3c65jbx"
 automatico_al_pisar = false
+texto_cartel = "[E] Salir al bosque"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaSalida" unique_id=1895518810]
 position = Vector2(1.75, 279)
 shape = SubResource("RectangleShape2D_k02re")
 
 [node name="Label" type="Label" parent="ZonaSalida" unique_id=582272092]
+visible = false
 offset_left = -23.0
 offset_top = 279.0
 offset_right = 62.41748
 offset_bottom = 322.4546
 scale = Vector2(0.84000003, 0.83999515)
 text = "[E] salir"
+
+[node name="Objetivos" type="CanvasLayer" parent="." unique_id=3078630]
+script = SubResource("GDScript_jqtgh")
+objetivo = "Libera espacio para el ritual"

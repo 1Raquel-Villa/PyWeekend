@@ -21,6 +21,8 @@ extends Node2D
 var ritual_terminado: bool = false
 var zona_ritual: Area2D
 var cartel_ritual: Label
+var capa_telon: CanvasLayer = null
+var telon: ColorRect = null
 
 func _ready() -> void:
 	# 1. Pone el fondo inicial (sala normal)
@@ -142,9 +144,15 @@ func abrir_minijuego_ritual() -> void:
 		await sistema.dialogo_terminado
 	
 	ritual_terminado = true
+	Global.ritual_completado = true
+
+	$ZonaSalida.monitoring = true
+
 	if padre and "puede_moverse" in padre:
 		padre.puede_moverse = true
+
 	actualizar_mision("Regresa al bosque a buscar a tu hijo.")
+
 
 func reproducir_rezos() -> void:
 	if sonido_rezos == null:
@@ -155,15 +163,10 @@ func reproducir_rezos() -> void:
 	audio.play()
 
 func actualizar_mision(texto: String) -> void:
-	var hud = find_child("HUD", true, false)
-	if hud:
-		hud.visible = true
-		var tarea = hud.find_child("Tarea", true, false)
-		if tarea:
-			tarea.text = texto
+	var hud = get_node_or_null("Objetivos")
 
-var capa_telon: CanvasLayer
-var telon: ColorRect
+	if hud:
+		hud.actualizar_objetivo(texto)
 
 func fundido_negro(oscurecer: bool, duracion: float) -> void:
 	if capa_telon == null:

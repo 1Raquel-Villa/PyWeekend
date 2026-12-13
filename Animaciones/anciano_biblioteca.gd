@@ -80,9 +80,10 @@ func iniciar_conversacion() -> void:
 
 	Global.anciano_escuchado = true
 	Global.biblioteca_habilitada = true
-	conversando = false
 	actualizar_objetivo()
-	
+
+	ir_a_casa_culto()
+
 
 func actualizar_objetivo() -> void:
 	var hud = get_parent().get_node_or_null("Objetivos")
@@ -98,3 +99,43 @@ func actualizar_objetivo() -> void:
 		hud.actualizar_objetivo("Entra en la biblioteca")
 	else:
 		hud.actualizar_objetivo("Ve a la escuela")
+
+func ir_a_casa_culto() -> void:
+	jugador.puede_moverse = false
+
+	var capa = CanvasLayer.new()
+	capa.layer = 20
+	add_child(capa)
+
+	var telon = ColorRect.new()
+	telon.color = Color(0, 0, 0, 0)
+	capa.add_child(telon)
+	telon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var texto = Label.new()
+	texto.text = "Un rato después..."
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	texto.add_theme_font_size_override("font_size", 32)
+	texto.modulate.a = 0.0
+	capa.add_child(texto)
+	texto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var tween = create_tween()
+	tween.tween_property(telon, "color:a", 1.0, 1.0)
+	tween.tween_property(texto, "modulate:a", 1.0, 0.6)
+	tween.tween_interval(2.0)
+	tween.tween_property(texto, "modulate:a", 0.0, 0.6)
+
+	await tween.finished
+
+	var error = get_tree().change_scene_to_file(
+		"res://calles_noche/casa_culto.tscn"
+	)
+
+	if error != OK:
+		capa.queue_free()
+		jugador.puede_moverse = true
+		Global.anciano_escuchado = false
+		conversando = false
+		actualizar_objetivo()

@@ -112,7 +112,8 @@ func _ready():
 
 	objetivo.add_theme_color_override(\"font_color\", Color.WHITE)
 	progreso.add_theme_color_override(\"font_color\", Color.WHITE)
-
+	despertar_padre()
+	
 func _physics_process(delta):
 	actualizar_objetivo()
 	actualizar_progreso()
@@ -735,6 +736,11 @@ func fundido_final():
 	musica_escena.stop()
 
 	print(\"Escena 9 finalizada\")
+	await get_tree().create_timer(1.5).timeout
+
+	get_tree().change_scene_to_file(
+		\"res://Animaciones/escena_10.tscn\"
+	)
 
 func puede_examinar() -> bool:
 	return (
@@ -992,6 +998,68 @@ func efecto_impacto(fuerza: float):
 		impacto, \"color:a\", 0.0, 0.5
 	)
 	
+func despertar_padre():
+	dialogando = true
+	padre.set_physics_process(false)
+	padre.velocity = Vector2.ZERO
+	padre.play_anim(0)
+	set_physics_process(false)
+
+	$interfazObjetivos.hide()
+
+	var sprite_padre = padre.get_node(\"AnimatedSprite2D\")
+	var rotacion_original = sprite_padre.rotation_degrees
+	sprite_padre.rotation_degrees = 75.0
+
+	var capa = CanvasLayer.new()
+	capa.layer = 50
+	add_child(capa)
+
+	var pantalla = ColorRect.new()
+	pantalla.color = Color.BLACK
+	pantalla.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(pantalla)
+
+	pantalla.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	await get_tree().create_timer(1.0).timeout
+
+	# El padre recupera lentamente la visión
+	var despertar = create_tween()
+	despertar.tween_property(pantalla, \"color:a\", 0.6, 1.5)
+	despertar.tween_property(pantalla, \"color:a\", 0.85, 0.5)
+	despertar.tween_property(pantalla, \"color:a\", 0.0, 2.0)
+
+	await despertar.finished
+	capa.queue_free()
+
+	# El padre se levanta
+	var levantarse = create_tween()
+	levantarse.tween_property(
+		sprite_padre,
+		\"rotation_degrees\",
+		rotacion_original,
+		1.0
+	)
+
+	await levantarse.finished
+
+	SistemaDe_dialogo.iniciar_dialogo([
+		linea_jose(\"¿Papá...? ¡Despierta!\"),
+		linea_padre(\"¿José...? ¿Eres tú de verdad?\"),
+		linea_jose(\"Papá, tengo mucho miedo...\"),
+		linea_padre(\"Tranquilo, hijo. Estoy contigo.\"),
+		linea_padre(\"Tenemos que salir de este lugar.\")
+	])
+
+	await SistemaDe_dialogo.dialogo_terminado
+
+	$interfazObjetivos.show()
+	dialogando = false
+	padre.set_physics_process(true)
+	set_physics_process(true)
 "
 
 [sub_resource type="GDScript" id="GDScript_uj04i"]
