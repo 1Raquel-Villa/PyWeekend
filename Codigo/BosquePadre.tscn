@@ -81,15 +81,15 @@ centered = false
 
 [node name="bosque superior" type="CollisionPolygon2D" parent="obstaculos" unique_id=667674346]
 position = Vector2(-563, -304)
-polygon = PackedVector2Array(557, 650, 864, 589, 1215, 550, 1466, 577, 1738, 688, 1979, 684, 1975, 299, 560, 299)
+polygon = PackedVector2Array(557, 650, 864, 589, 1215, 550, 1466, 577, 1610, 637, 1628, 691, 1650, 769, 1704, 778, 1979, 684, 1975, 299, 560, 299)
 
 [node name="bosque izquierdo" type="CollisionPolygon2D" parent="obstaculos" unique_id=2142746310]
-position = Vector2(-551, -298)
-polygon = PackedVector2Array(549, 643, 766, 597, 686, 751, 677, 903, 630, 1090, 551, 1091)
+position = Vector2(-547, -306)
+polygon = PackedVector2Array(549, 643, 834, 572, 905, 559, 899, 546, 1257, 538, 1449, 568, 1442, 628, 875, 686, 630, 1090, 551, 1091)
 
 [node name="bosque derecho" type="CollisionPolygon2D" parent="obstaculos" unique_id=1218895790]
 position = Vector2(-553, -300)
-polygon = PackedVector2Array(1734, 680, 1988, 666, 1969, 1094, 1897, 1095, 1888, 888, 1796, 880)
+polygon = PackedVector2Array(1710, 647, 1988, 666, 1969, 1094, 1868, 1104, 1868, 1020, 1884, 886, 1702, 916)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="obstaculos" unique_id=202016412]
 position = Vector2(704, 822.5)

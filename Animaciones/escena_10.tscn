@@ -152,6 +152,7 @@ position_smoothing_enabled = true
 
 [node name="Jose" parent="." unique_id=1109815488 instance=ExtResource("3_lcm2b")]
 process_mode = 4
-position = Vector2(347, 422)
+position = Vector2(275, 100)
 
 [node name="SalidaJose" type="Marker2D" parent="." unique_id=839969739]
+position = Vector2(-165, 600)

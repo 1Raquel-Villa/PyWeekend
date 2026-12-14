@@ -48,8 +48,7 @@ func iniciar_primer_encuentro() -> void:
 	var sistema = get_node_or_null("/root/SistemaDe_dialogo")
 	if sistema:
 		sistema.iniciar_dialogo([
-			{"nombre": "Papá", "texto": "¿Elena...? No... No puede ser.", "lado": "izq", "retrato": retrato_padre_sorprendido},
-			{"nombre": "Elena (?)", "texto": "Ha pasado mucho tiempo, ¿verdad?", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Papá", "texto": "¿Elena...? No... No puede ser.", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/asustado.png")},			{"nombre": "Elena (?)", "texto": "Ha pasado mucho tiempo, ¿verdad?", "lado": "der", "retrato": retrato_esposa_seria},
 			{"nombre": "Papá", "texto": "Pero tú... Tú estás muerta.", "lado": "izq", "retrato": retrato_padre_asustado},
 			{"nombre": "Elena (?)", "texto": "Dime... ¿Dónde está nuestro hijo?", "lado": "der", "retrato": retrato_esposa_seria},
 			{"nombre": "Papá", "texto": "Estoy buscándolo...", "lado": "izq", "retrato": retrato_padre_asustado},
@@ -92,7 +91,7 @@ func segundo_corte_de_paso() -> void:
 	if sistema:
 		sistema.iniciar_dialogo([
 			{"nombre": "Elena (?)", "texto": "¿Por qué huyes de mí?", "lado": "der", "retrato": retrato_esposa_burla},
-			{"nombre": "Papá", "texto": "¡Tú no eres Elena!", "lado": "izq", "retrato": retrato_padre_asustado},
+			{"nombre": "Papá", "texto": "¡Tú no eres Elena!", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/asustado.png")},
 			{"nombre": "Elena (?)", "texto": "José solamente quería que le prestaras atención.", "lado": "der", "retrato": retrato_esposa_seria},
 			{"nombre": "Elena (?)", "texto": "Pero estabas demasiado ocupado lamentándote por tu propia vida.", "lado": "der", "retrato": retrato_esposa_seria},
 			{"nombre": "Papá", "texto": "¡Cállate! ¡No sabes nada de nosotros!", "lado": "izq", "retrato": retrato_padre_asustado},
@@ -118,12 +117,11 @@ func tercer_corte_y_empuje() -> void:
 	if sistema:
 		sistema.iniciar_dialogo([
 			{"nombre": "Elena (?)", "texto": "¿Recuerdas aquella noche?", "lado": "der", "retrato": retrato_esposa_seria},
-			{"nombre": "Papá", "texto": "No... Por favor...", "lado": "izq", "retrato": retrato_padre_asustado},
-			{"nombre": "Elena (?)", "texto": "Cuando descubrí que me habías sido infiel.", "lado": "der", "retrato": retrato_esposa_seria},
+			{"nombre": "Papá", "texto": "No... Por favor...", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/asustado.png")},			{"nombre": "Elena (?)", "texto": "Cuando descubrí que me habías sido infiel.", "lado": "der", "retrato": retrato_esposa_seria},
 			{"nombre": "Elena (?)", "texto": "Salí de casa llorando. Nunca volví.", "lado": "der", "retrato": retrato_esposa_seria},
 			{"nombre": "Papá", "texto": "¡Fue un accidente! ¡Yo nunca quise que sucediera!", "lado": "izq", "retrato": retrato_padre_asustado},
-			{"nombre": "Elena (?)", "texto": "Primero me perdiste a mí. Ahora estás perdiendo a nuestro hijo.", "lado": "der", "retrato": retrato_esposa_burla},
-			{"nombre": "Papá", "texto": "¡BASTA! ¡TÚ NO ERES ELLA!", "lado": "izq", "retrato": retrato_padre_asustado}
+			{"nombre": "Papá", "texto": "¡Fue un accidente! ¡Yo nunca quise que sucediera!", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/asustado.png")},
+			{"nombre": "Papá", "texto": "¡BASTA! ¡TÚ NO ERES ELLA!", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/enojado.png")}
 		], jugador)
 
 		await sistema.dialogo_terminado
@@ -155,6 +153,38 @@ func tercer_corte_y_empuje() -> void:
 func desmayar_y_cambiar_escena() -> void:
 	jugador.puede_moverse = false
 	jugador.velocity = Vector2.ZERO
+
+	# El padre pierde el equilibrio
+	jugador.set_physics_process(false)
+
+	var sprite_padre = jugador.get_node("AnimatedSprite2D")
+	sprite_padre.play("Padre-frente")
+	sprite_padre.pause()
+
+	await vibrar_camara(3.0, 0.4)
+
+	var mareo := create_tween()
+	mareo.tween_property(sprite_padre, "rotation_degrees", -10.0, 0.35)
+	mareo.tween_property(sprite_padre, "rotation_degrees", 15.0, 0.4)
+	mareo.tween_property(sprite_padre, "rotation_degrees", -5.0, 0.3)
+
+	await mareo.finished
+
+	# El padre cae inconsciente
+	var caida := create_tween()
+	caida.tween_property(
+		sprite_padre,
+		"rotation_degrees",
+		75.0,
+		0.65
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	await caida.finished
+
+	reproducir_efecto(sonido_golpe)
+	await vibrar_camara(6.0, 0.25)
+	await get_tree().create_timer(0.8).timeout
+
 
 	var capa := CanvasLayer.new()
 	capa.layer = 30
@@ -223,20 +253,24 @@ func desmayar_y_cambiar_escena() -> void:
 func reproducir_efecto(stream: AudioStream) -> void:
 	if stream == null:
 		return
+
 	var audio := AudioStreamPlayer.new()
 	audio.stream = stream
+	audio.volume_db = -12.0
 	add_child(audio)
 	audio.play()
 	audio.finished.connect(audio.queue_free)
 
 func busqueda_sin_resultado() -> void:
+
 	SistemaDe_dialogo.iniciar_dialogo([
-		{"nombre": "Papá", "texto": "¡José! ¡José!", "lado": "ninguno"},
-		{"nombre": "Papá", "texto": "¿Dónde estás, hijo?", "lado": "ninguno"},
-		{"nombre": "Papá", "texto": "He buscado por todas partes... No encuentro a nadie.", "lado": "ninguno"},
-		{"nombre": "Papá", "texto": "Esto no puede ser una simple desaparición.", "lado": "ninguno"},
-		{"nombre": "Papá", "texto": "Tal vez alguien del pueblo sepa algo sobre los niños desaparecidos.", "lado": "ninguno"}
+		{"nombre": "Papá", "texto": "¡José! ¡José!", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/enojado.png")},
+		{"nombre": "Papá", "texto": "¿Dónde estás, hijo?", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/asustado.png")},
+		{"nombre": "Papá", "texto": "He buscado por todas partes... No encuentro a nadie.", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/triste.png")},
+		{"nombre": "Papá", "texto": "Esto no puede ser una simple desaparición.", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/confundido.png")},
+		{"nombre": "Papá", "texto": "Tal vez alguien del pueblo sepa algo sobre los niños desaparecidos.", "lado": "izq", "retrato": preload("res://RetratosUnificados/padre/decidido.png")}
 	], jugador)
+
 
 	await SistemaDe_dialogo.dialogo_terminado
 
@@ -305,49 +339,133 @@ func mostrar_recuerdos() -> void:
 	capa.layer = 30
 	add_child(capa)
 
+	# Musica exclusiva de los recuerdos
+	var ambiente = get_node_or_null("/root/MusicaAmbiente") as AudioStreamPlayer
+	var musica_recuerdo := AudioStreamPlayer.new()
+	var reanudar_ambiente: bool = false
+	var ruta_musica = "res://sonidos/musica_triste.mp3"
+
+	capa.add_child(musica_recuerdo)
+
+	if ResourceLoader.exists(ruta_musica):
+		musica_recuerdo.stream = load(ruta_musica)
+
+		if ambiente != null and ambiente.playing:
+			if not ambiente.stream_paused:
+				ambiente.stream_paused = true
+				reanudar_ambiente = true
+
+		musica_recuerdo.volume_db = -45.0
+		musica_recuerdo.play()
+
+		var entrada_musica := create_tween()
+		entrada_musica.tween_property(
+			musica_recuerdo, "volume_db", -17.0, 1.5
+		)
+
+
+	# Fondo de la cinematica
 	var fondo := ColorRect.new()
-	fondo.color = Color(0, 0, 0, 0)
+	fondo.color = Color.BLACK
 	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	capa.add_child(fondo)
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	# Imagen a pantalla completa
+	var imagen := TextureRect.new()
+	imagen.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	imagen.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	imagen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	imagen.modulate.a = 0.0
+	capa.add_child(imagen)
+	imagen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# Subtitulos
 	var texto := Label.new()
 	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	texto.add_theme_font_size_override("font_size", 32)
-	texto.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9))
+	texto.add_theme_font_size_override("font_size", 26)
+	texto.add_theme_color_override("font_color", Color.WHITE)
+	texto.add_theme_color_override("font_shadow_color", Color.BLACK)
+	texto.add_theme_constant_override("shadow_offset_x", 2)
+	texto.add_theme_constant_override("shadow_offset_y", 2)
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texto.modulate.a = 0.0
+
 	capa.add_child(texto)
-	texto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	texto.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	texto.offset_left = 40
+	texto.offset_right = -40
+	texto.offset_top = -110
+	texto.offset_bottom = -30
 
-	# Destello inicial
-	fondo.color = Color(0.8, 0.8, 0.8, 0.65)
+	# Imagenes de los recuerdos
+	var imagenes = [
+		preload("res://CinematicaMadre/01.png"),
+		preload("res://CinematicaMadre/02.png"),
+		preload("res://CinematicaMadre/03.png"),
+		preload("res://CinematicaMadre/04.png"),
+		preload("res://CinematicaMadre/05.png")
+	]
 
-	var destello := create_tween()
-	destello.tween_property(fondo, "color", Color.BLACK, 0.7)
-	await destello.finished
-
-	var recuerdos := [
+	var frases = [
 		"¿Cómo pudiste hacerme esto?",
+		"",
 		"Todo fue mi culpa...",
 		"Debí haberla detenido...",
 		"¡No quiero perder a José también!"
 	]
 
-	for frase in recuerdos:
-		texto.text = frase
+	var duraciones = [
+		3.5,
+		2.5,
+		3.0,
+		4.0,
+		3.0
+	]
 
-		var animacion := create_tween()
-		animacion.tween_property(texto, "modulate:a", 1.0, 0.5)
-		animacion.tween_interval(1.8)
-		animacion.tween_property(texto, "modulate:a", 0.0, 0.5)
-		await animacion.finished
+	# Destello inicial
+	fondo.color = Color(0.8, 0.8, 0.8)
 
+	var destello := create_tween()
+	destello.tween_property(fondo, "color", Color.BLACK, 0.7)
+	await destello.finished
+
+	# Reproducir la cinematica
+	for i in range(imagenes.size()):
+		imagen.texture = imagenes[i]
+		texto.text = frases[i]
+
+		var entrada := create_tween().set_parallel(true)
+		entrada.tween_property(imagen, "modulate:a", 1.0, 0.6)
+		entrada.tween_property(texto, "modulate:a", 1.0, 0.6)
+		await entrada.finished
+
+		await get_tree().create_timer(duraciones[i]).timeout
+
+		var salida := create_tween().set_parallel(true)
+		salida.tween_property(imagen, "modulate:a", 0.0, 0.6)
+		salida.tween_property(texto, "modulate:a", 0.0, 0.6)
+		await salida.finished
+
+	# Regresar al bosque
 	var regreso := create_tween()
-	regreso.tween_property(fondo, "color:a", 0.0, 0.7)
+	regreso.tween_property(fondo, "color:a", 0.0, 1.0)
+
+	if musica_recuerdo.playing:
+		regreso.parallel().tween_property(
+			musica_recuerdo, "volume_db", -45.0, 1.0
+		)
+
 	await regreso.finished
 
+	musica_recuerdo.stop()
+
+	if reanudar_ambiente and is_instance_valid(ambiente):
+		ambiente.stream_paused = false
+
 	capa.queue_free()
+
 
 func vibrar_camara(intensidad: float, duracion: float) -> void:
 	var camara := jugador.get_node_or_null("Camera2D") as Camera2D

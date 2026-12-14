@@ -66,34 +66,51 @@ func cinematica_manana() -> void:
 
 	capa_telon.queue_free()
 
+
 func despedida_jose() -> void:
 	var retrato_padre = preload("res://personajes para dialogos/papa/PadreAliviado (1).png")
-	var retrato_jose = preload("res://personajes para dialogos/niño/79 sin título_20261202234912.png")
+	var retrato_jose = preload("res://RetratosUnificados/jose/normal_2.png")
 
 	SistemaDe_dialogo.iniciar_dialogo([
-		{"nombre": "José", "texto": "¡Papá! Ya me tengo que ir.", "lado": "izq", "retrato": retrato_jose},
-		{"nombre": "Papá", "texto": "Espera, hijo. ¿No olvidas algo?", "lado": "der", "retrato": retrato_padre},
-		{"nombre": "José", "texto": "¿Mi mochila?", "lado": "izq", "retrato": retrato_jose},
-		{"nombre": "Papá", "texto": "No. Decirte que te quiero.", "lado": "der", "retrato": retrato_padre},
-		{"nombre": "José", "texto": "¡Yo también te quiero, papá!", "lado": "izq", "retrato": retrato_jose},
-		{"nombre": "Papá", "texto": "Cuídate mucho. Estaré aquí cuando regreses.", "lado": "der", "retrato": retrato_padre},
-		{"nombre": "José", "texto": "¡Hasta luego!", "lado": "izq", "retrato": retrato_jose}
+		{"nombre": "José", "texto": "¡Papá! Ya me tengo que ir.", "lado": "der", "retrato": retrato_jose},
+		{"nombre": "Papá", "texto": "Espera, hijo. ¿No olvidas algo?", "lado": "izq", "retrato": retrato_padre},
+		{"nombre": "José", "texto": "¿Mi mochila?", "lado": "der", "retrato": retrato_jose},
+		{"nombre": "Papá", "texto": "No. Decirte que te quiero.", "lado": "izq", "retrato": retrato_padre},
+		{"nombre": "José", "texto": "¡Yo también te quiero, papá!", "lado": "der", "retrato": retrato_jose},
+		{"nombre": "Papá", "texto": "Cuídate mucho. Estaré aquí cuando regreses.", "lado": "izq", "retrato": retrato_padre},
+		{"nombre": "José", "texto": "¡Hasta luego!", "lado": "der", "retrato": retrato_jose}
 	])
 
 	await SistemaDe_dialogo.dialogo_terminado
 
 	var animacion_jose = jose.get_node("Movimiento_Ninuo")
-	animacion_jose.play("Movimiento Abajo")
 
-	var destino = $SalidaJose.global_position
-	var duracion = jose.global_position.distance_to(destino) / 120.0
+	var puntos = [
+		Vector2(275, 470),
+		Vector2(-140, 470),
+		$SalidaJose.global_position
+	]
 
-	var caminar = create_tween()
-	caminar.tween_property(jose, "global_position", destino, duracion)
+	var animaciones = [
+		"Movimiento Abajo",
+		"Movimiento Izquierda",
+		"Movimiento Abajo"
+	]
 
-	await caminar.finished
+	for i in range(puntos.size()):
+		animacion_jose.play(animaciones[i])
+
+		var duracion = jose.global_position.distance_to(puntos[i]) / 180.0
+
+		var caminar = create_tween()
+		caminar.tween_property(
+			jose, "global_position", puntos[i], duracion
+		)
+
+		await caminar.finished
 
 	jose.queue_free()
+
 
 func revelar_cicatriz() -> void:
 	padre.puede_moverse = false
@@ -159,20 +176,40 @@ func pantalla_final() -> void:
 
 	await titulo.finished
 
-	# Créditos
+	
+	# Creditos generales
 	texto.add_theme_font_size_override("font_size", 28)
 	texto.add_theme_color_override("font_color", Color.WHITE)
 
-	texto.text = "MEMORIAS\n\nDesarrollado por\nEquipo PyWeekend\n\nGracias por jugar."
+	texto.text = "MEMORIAS\n\nESPOL - PyWeekend 19.ª edición\n\nInspirado en la leyenda de La Tunda\nEsmeraldas, Ecuador"
 
 	var creditos = create_tween()
 	creditos.tween_property(texto, "modulate:a", 1.0, 2.0)
+	creditos.tween_interval(6.0)
+	creditos.tween_property(texto, "modulate:a", 0.0, 1.5)
 
 	await creditos.finished
 
-	await get_tree().create_timer(5.0).timeout
+	# Creditos musicales
+	texto.add_theme_font_size_override("font_size", 24)
 
-	texto.text += "\n\nPresiona ENTER para salir."
+	texto.text = "BANDA SONORA\n\nKevin MacLeod\n\nEvening Fall (Piano)\nCheery Monday\nHalf Mystery\nDarkest Child\nChase Pulse Faster\nEvening\n\nFuente: incompetech.com\nLicencia: CC BY 4.0\ncreativecommons.org/licenses/by/4.0/\nAjustes de volumen y reproducción"
+
+	var creditos_musica = create_tween()
+	creditos_musica.tween_property(texto, "modulate:a", 1.0, 2.0)
+	creditos_musica.tween_interval(12.0)
+	creditos_musica.tween_property(texto, "modulate:a", 0.0, 1.5)
+
+	await creditos_musica.finished
+
+	# Agradecimiento final
+	texto.add_theme_font_size_override("font_size", 32)
+	texto.text = "Gracias por jugar.\n\nPresiona ENTER para salir."
+
+	var agradecimiento = create_tween()
+	agradecimiento.tween_property(texto, "modulate:a", 1.0, 2.0)
+
+	await agradecimiento.finished
 
 	while not Input.is_physical_key_pressed(KEY_ENTER):
 		await get_tree().process_frame

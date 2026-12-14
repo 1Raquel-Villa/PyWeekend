@@ -157,10 +157,21 @@ func abrir_minijuego_ritual() -> void:
 func reproducir_rezos() -> void:
 	if sonido_rezos == null:
 		return
+
 	var audio := AudioStreamPlayer.new()
 	audio.stream = sonido_rezos
+	audio.volume_db = -22.0
 	add_child(audio)
 	audio.play()
+
+	await get_tree().create_timer(3.0).timeout
+
+	var salida := create_tween()
+	salida.tween_property(audio, "volume_db", -60.0, 1.0)
+	await salida.finished
+
+	audio.stop()
+	audio.queue_free()
 
 func actualizar_mision(texto: String) -> void:
 	var hud = get_node_or_null("Objetivos")

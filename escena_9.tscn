@@ -50,8 +50,15 @@ const GRITO_PADRE = preload(\"res://sonidos/GritoPadre.mp3\")
 
 var musica_global_activa: bool = false
 
-const MUSICA_AMBIENTE = preload(\"res://sonidos/AmbienteGeneral.mp3\")
-const MUSICA_PERSECUCION = preload(\"res://sonidos/Suspenso.mp3\")
+var MUSICA_AMBIENTE: AudioStream = seleccionar_pista(
+	\"res://sonidos/musica_bosque.mp3\",
+	preload(\"res://sonidos/AmbienteGeneral.mp3\")
+)
+
+var MUSICA_PERSECUCION: AudioStream = seleccionar_pista(
+	\"res://sonidos/musica_terror.mp3\",
+	preload(\"res://sonidos/Suspenso.mp3\")
+)
 
 var final_iniciado: bool = false
 var final_preparado: bool = false
@@ -99,7 +106,7 @@ func _ready():
 		musica_global_activa = musica_global.playing
 		musica_global.stop()
 
-	cambiar_musica(MUSICA_AMBIENTE, -14.0)
+	cambiar_musica(MUSICA_AMBIENTE, -20.0)
 	fondo_objetivo.z_index = -1
 	objetivo.z_index = 2
 	progreso.z_index = 2
@@ -223,7 +230,7 @@ func iniciar_encuentro(body: Node2D):
 	await get_tree().create_timer(0.4).timeout
 
 	# Comienza la persecucion
-	cambiar_musica(MUSICA_PERSECUCION, -8.0)
+	cambiar_musica(MUSICA_PERSECUCION, -15.0)
 
 	tunda.process_mode = Node.PROCESS_MODE_INHERIT
 	agente_tunda.target_position = padre.global_position
@@ -376,7 +383,7 @@ func entrar_escondite(zona: Area2D):
 	actualizar_mensajes_escondites()
 
 func salir_escondite():
-	musica_escena.volume_db = -8.0
+	musica_escena.volume_db = -15.0
 	escondido = false
 	escondite_actual = null
 
@@ -442,21 +449,22 @@ func iniciar_conversacion():
 	actualizar_mensajes_escondites()
 
 
-func linea_padre(texto: String) -> Dictionary:
+
+func linea_padre(texto: String, emocion: String = \"triste\") -> Dictionary:
 	return {
 		\"nombre\": \"Papá\",
 		\"texto\": texto,
-		\"lado\": \"der\",
-		\"retrato\": retrato_padre
+		\"lado\": \"izq\",
+		\"retrato\": load(\"res://RetratosUnificados/padre/\" + emocion + \".png\")
 	}
 
 
-func linea_jose(texto: String) -> Dictionary:
+func linea_jose(texto: String, emocion: String = \"asustado_2\") -> Dictionary:
 	return {
 		\"nombre\": \"José\",
 		\"texto\": texto,
-		\"lado\": \"izq\",
-		\"retrato\": retrato_jose
+		\"lado\": \"der\",
+		\"retrato\": load(\"res://RetratosUnificados/jose/\" + emocion + \".png\")
 	}
 
 func comprobar_encuentro_final():
@@ -978,10 +986,22 @@ func actualizar_progreso():
 	else:
 		fondo_objetivo.size.y = 75.0
 
+
 func efecto_impacto(fuerza: float):
 	impacto_activo = true
+
+	# Fijar el efecto a la pantalla
+	$interfazTerror.follow_viewport_enabled = false
+
+	impacto.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	impacto.position = Vector2.ZERO
+	impacto.size = get_viewport().get_visible_rect().size
 	impacto.color = Color(0.7, 0.0, 0.0, 0.45)
 
+	# Vibracion de la camara
 	for i in range(10):
 		camara.offset = Vector2(
 			randf_range(-fuerza, fuerza),
@@ -993,11 +1013,12 @@ func efecto_impacto(fuerza: float):
 	camara.offset = Vector2.ZERO
 	impacto_activo = false
 
+	# Desvanecimiento del efecto rojo
 	var desvanecer = create_tween()
 	desvanecer.tween_property(
 		impacto, \"color:a\", 0.0, 0.5
 	)
-	
+
 func despertar_padre():
 	dialogando = true
 	padre.set_physics_process(false)
@@ -1047,12 +1068,13 @@ func despertar_padre():
 	await levantarse.finished
 
 	SistemaDe_dialogo.iniciar_dialogo([
-		linea_jose(\"¿Papá...? ¡Despierta!\"),
-		linea_padre(\"¿José...? ¿Eres tú de verdad?\"),
-		linea_jose(\"Papá, tengo mucho miedo...\"),
-		linea_padre(\"Tranquilo, hijo. Estoy contigo.\"),
-		linea_padre(\"Tenemos que salir de este lugar.\")
+		linea_jose(\"¿Papá...? ¡Despierta!\", \"asustado_2\"),
+		linea_padre(\"¿José...? ¿Eres tú de verdad?\", \"asustado\"),
+		linea_jose(\"Papá, tengo mucho miedo...\", \"asustado_2\"),
+		linea_padre(\"Tranquilo, hijo. Estoy contigo.\", \"triste\"),
+		linea_padre(\"Tenemos que salir de este lugar.\", \"decidido\")
 	])
+
 
 	await SistemaDe_dialogo.dialogo_terminado
 
@@ -1060,6 +1082,12 @@ func despertar_padre():
 	dialogando = false
 	padre.set_physics_process(true)
 	set_physics_process(true)
+
+func seleccionar_pista(ruta: String, respaldo: AudioStream) -> AudioStream:
+	if ResourceLoader.exists(ruta):
+		return load(ruta) as AudioStream
+
+	return respaldo
 "
 
 [sub_resource type="GDScript" id="GDScript_uj04i"]
@@ -1159,7 +1187,6 @@ retrato_jose = ExtResource("2_h4kqt")
 [node name="fondo" type="Sprite2D" parent="." unique_id=1511623226]
 z_index = -1
 texture_filter = 1
-position = Vector2(0, -14)
 texture = ExtResource("1_w7t1e")
 centered = false
 
@@ -1183,9 +1210,11 @@ position_smoothing_enabled = true
 polygon = PackedVector2Array(595, 494, 601, 465, 635, 437, 678, 422, 707, 406, 724, 395, 693, 379, 614, 426, 536, 452, 487, 435, 451, 361, 409, 361, 383, 415, 381, 481, 448, 498, 501, 503, 553, 504)
 
 [node name="rio" type="CollisionPolygon2D" parent="obstaculos" unique_id=615228183]
+position = Vector2(-12, 15)
 polygon = PackedVector2Array(418, 262, 425, 287, 519, 286, 811, 296, 850, 285, 872, 271, 872, 246, 786, 257, 728, 256, 664, 250, 580, 251, 508, 258)
 
 [node name="rio2" type="CollisionPolygon2D" parent="obstaculos" unique_id=1883717409]
+position = Vector2(1, 10)
 polygon = PackedVector2Array(968, 262, 967, 278, 1042, 272, 1075, 278, 1111, 271, 1163, 263, 1197, 268, 1280, 236, 1376, 195, 1404, 157, 1364, 147, 1321, 159, 1255, 186, 1173, 202, 1073, 188, 1073, 229, 969, 235)
 
 [node name="limiteSuperior" type="CollisionPolygon2D" parent="obstaculos" unique_id=2144540759]
@@ -1423,6 +1452,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_uj04i")
 volume_db = -14.0
 
 [node name="efectosSonido" type="AudioStreamPlayer" parent="." unique_id=150280885]
+volume_db = -12.0
 
 [node name="interfazTerror" type="CanvasLayer" parent="." unique_id=1428766042]
 layer = 4

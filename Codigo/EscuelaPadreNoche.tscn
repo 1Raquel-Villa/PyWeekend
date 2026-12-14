@@ -7,10 +7,10 @@
 [ext_resource type="Script" uid="uid://cs6jl12cpjlpp" path="res://transicion_zona.gd" id="3_me43p"]
 [ext_resource type="Script" uid="uid://csux5pp0jmsk6" path="res://Animaciones/hud_padre.gd" id="4_6m5m4"]
 [ext_resource type="Texture2D" uid="uid://d0yb3keleeo2b" path="res://Escenas/LlaveAntiguaEscuela.png" id="4_wqlhj"]
-[ext_resource type="Texture2D" uid="uid://dxc85nx8ooea0" path="res://personajes para dialogos/papa/80 sin título_20261202235017.png" id="5_wqlhj"]
 [ext_resource type="Script" uid="uid://c732svhl8wt51" path="res://Codigo/porton_candado.gd" id="6_kfokh"]
 [ext_resource type="Texture2D" uid="uid://cvp4vt5sh0rfg" path="res://Escenas/CandadoDorado.png" id="7_rulov"]
 [ext_resource type="Texture2D" uid="uid://ba18lp8huq24y" path="res://Escenas/Juego - EscuelaAbiertaNoche.png" id="8_5tjgr"]
+[ext_resource type="Texture2D" uid="uid://rkvxn871ilkp" path="res://personajes para dialogos/papa/papá (decidido).png" id="8_lkrr1"]
 [ext_resource type="Texture2D" uid="uid://dcvqsece1mbhs" path="res://personajes para dialogos/papa/PadrePreocupado (1).png" id="9_1kvhn"]
 [ext_resource type="Texture2D" uid="uid://dknvygryj08hu" path="res://Escenas/ZapatoMateo.png" id="10_1kvhn"]
 [ext_resource type="Texture2D" uid="uid://ckfj3iqahqlhb" path="res://personajes para dialogos/papa/PadreDesesperado (1).png" id="11_0gi3d"]
@@ -53,11 +53,11 @@ polygon = PackedVector2Array(-2, -1, 101, -3, 102, -41, 322, -40, 324, -1, 426, 
 
 [node name="bosque izquieda abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=1614896639]
 position = Vector2(243, 594)
-polygon = PackedVector2Array(-85, 12, -52, -51, -31, -130, -2, -197, -243, -190, -243, 12)
+polygon = PackedVector2Array(-85, 12, -23, -57, 8, -84, 141, -227, -243, -190, -243, 12)
 
 [node name="bosque derecha abajo" type="CollisionPolygon2D" parent="obstaculos" unique_id=340586118]
 position = Vector2(1196, 590)
-polygon = PackedVector2Array(214, 17, 213, -83, 211, -222, 30, -200, 34, 11)
+polygon = PackedVector2Array(214, 17, 213, -83, 211, -222, 29, -272, 36, -165, 9, -123, 34, 11)
 
 [node name="paredIzquierda" type="CollisionPolygon2D" parent="obstaculos" unique_id=958126476]
 position = Vector2(-1, 624)
@@ -69,7 +69,7 @@ polygon = PackedVector2Array(-4, -1, -665, -1, -665, 34, -541, 28, -541, 52, -48
 
 [node name="bosqueArriba" type="CollisionPolygon2D" parent="obstaculos" unique_id=1597289102]
 position = Vector2(-10, 404)
-polygon = PackedVector2Array(6, -3, 249, -7, 502, -107, 606, -148, 824, -151, 1036, -139, 1219, -77, 1421, -39, 1421, -406, 8, -406)
+polygon = PackedVector2Array(6, -3, 249, -7, 407, -15, 456, -53, 536, -39, 502, -107, 606, -148, 824, -151, 902, -90, 1012, -86, 1015, -22, 1053, -10, 1130, 12, 1143, -75, 1219, -77, 1255, -57, 1421, -39, 1421, -406, 8, -406)
 
 [node name="borde" type="CollisionPolygon2D" parent="obstaculos" unique_id=1494126413]
 position = Vector2(-392, 134)
@@ -164,7 +164,7 @@ text = "Encuentra una manera de entrar a la escuela"
 position = Vector2(479, 675)
 script = ExtResource("3_hkxtd")
 icono_inventario = ExtResource("4_wqlhj")
-retrato_padre = ExtResource("5_wqlhj")
+retrato_padre = ExtResource("8_lkrr1")
 texto_cartel_cerca = "[E] Revisar Biciparqueadero"
 nueva_mision_al_recoger = "Abre el candado del portón"
 

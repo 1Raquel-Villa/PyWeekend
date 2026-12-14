@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c7cea3gs1advj"]
 
 [ext_resource type="AudioStream" uid="uid://b8wf58fsvkh7k" path="res://sonidos/AmbienteGeneral.mp3" id="1_4o2x4"]
+[ext_resource type="Script" uid="uid://c8mrnixwxqrsg" path="res://Codigo/musica_ambiente.gd" id="2_upanf"]
 
-[node name="MusicaAmbiente" type="AudioStreamPlayer2D" unique_id=1374600141]
+[node name="MusicaAmbiente" type="AudioStreamPlayer" unique_id=1126661004]
 stream = ExtResource("1_4o2x4")
 volume_db = -8.0
-autoplay = true
+script = ExtResource("2_upanf")

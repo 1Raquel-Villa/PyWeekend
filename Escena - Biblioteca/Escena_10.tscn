@@ -46,10 +46,10 @@ scale = Vector2(1.1221306, 1.1911447)
 texture = ExtResource("1_503ie")
 
 [node name="Padre" parent="." unique_id=851800650 instance=ExtResource("2_av02d")]
-position = Vector2(514, 683)
+position = Vector2(94, -16)
 
 [node name="Ninuo" parent="." unique_id=1109815488 instance=ExtResource("3_p2gw1")]
-position = Vector2(757, 811)
+position = Vector2(275, 100)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=542421381]
 

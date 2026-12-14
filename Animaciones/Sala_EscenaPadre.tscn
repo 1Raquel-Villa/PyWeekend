@@ -230,6 +230,7 @@ shape = SubResource("RectangleShape2D_s7rlf")
 [node name="SonidoTimbre" type="AudioStreamPlayer2D" parent="Telefono" unique_id=1273627875]
 position = Vector2(6.0153584, -13.247999)
 stream = ExtResource("4_ha1y6")
+volume_db = -12.0
 
 [node name="Label" type="Label" parent="Telefono" unique_id=1523802709]
 anchors_preset = -1

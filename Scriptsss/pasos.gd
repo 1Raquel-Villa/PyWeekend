@@ -7,7 +7,7 @@ extends AudioStreamPlayer2D
 @export var umbral_movimiento: float = 20.0
 
 # Volumen solo para este sonido. Prueba -10, -14 o -18.
-@export var volumen_pasos_db: float = -14.0
+@export var volumen_pasos_db: float = -26.0
 
 @export var variacion_tono: float = 0.05
 

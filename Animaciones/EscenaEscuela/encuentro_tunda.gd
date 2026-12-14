@@ -363,12 +363,14 @@ func jugador_atrapado():
 		CONNECT_ONE_SHOT
 	)
 
+
 	dialogos.iniciar_conversacion([
-		["La Tunda", "¿Creías que podías escapar?"],
-		["José", "¡Déjame regresar a casa!"],
-		["La Tunda", "Ahora nunca podrás escapar..."],
-		["José", "¡NO!"]
+		["La Tunda", "¿Creías que podías escapar?", "tunda/malvada"],
+		["José", "¡Déjame regresar a casa!", "jose/asustado"],
+		["La Tunda", "Ahora nunca podrás escapar...", "tunda/malvada"],
+		["José", "¡NO!", "jose/asustado_2"]
 	])
+
 
 
 func reiniciar_bosque():
@@ -545,12 +547,14 @@ func iniciar_musica_terror():
 	var musica = get_node_or_null("../musicaSuspenso") as AudioStreamPlayer
 
 	if musica == null:
-		push_warning("No se encontró musicaSuspenso")
 		return
 
-	var pista = preload("res://sonidos/Suspenso.mp3").duplicate() as AudioStreamMP3
-	pista.loop = true
-	musica.stream = pista
+	var ruta = "res://sonidos/musica_terror.mp3"
+
+	if ResourceLoader.exists(ruta):
+		var pista = load(ruta).duplicate() as AudioStreamMP3
+		pista.loop = true
+		musica.stream = pista
 
 	var ambiente = get_node_or_null("/root/MusicaAmbiente")
 
@@ -559,11 +563,13 @@ func iniciar_musica_terror():
 			ambiente.stream_paused = true
 			ambiente_pausado = true
 
-	musica.volume_db = -25.0
+	musica.volume_db = -40.0
 	musica.play()
 
 	var transicion = create_tween()
-	transicion.tween_property(musica, "volume_db", -8.0, 2.0)
+	transicion.tween_property(musica, "volume_db", -16.0, 1.5)
+
+
 
 
 func _exit_tree():

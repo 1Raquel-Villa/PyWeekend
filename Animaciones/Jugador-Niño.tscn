@@ -134,3 +134,4 @@ animation = &"De frente"
 
 [node name="SonidoPasos" type="AudioStreamPlayer2D" parent="." unique_id=1786385334]
 stream = ExtResource("3_xvyes")
+volume_db = -24.0

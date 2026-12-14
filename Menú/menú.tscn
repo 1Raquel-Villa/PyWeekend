@@ -50,7 +50,7 @@ offset_right = 97.45599
 offset_bottom = 37.231987
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 54
-text = "Devoradora de sueños"
+text = "MEMORIAS"
 
 [node name="Menú" type="VBoxContainer" parent="." unique_id=1879611282]
 layout_mode = 1

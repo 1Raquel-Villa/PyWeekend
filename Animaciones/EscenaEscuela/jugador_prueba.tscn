@@ -142,4 +142,4 @@ script = ExtResource("4_6m2kp")
 
 [node name="sonidoPasos" type="AudioStreamPlayer" parent="." unique_id=25552725]
 stream = ExtResource("5_8vily")
-volume_db = -18.0
+volume_db = -26.0
