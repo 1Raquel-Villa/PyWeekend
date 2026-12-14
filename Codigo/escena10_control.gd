@@ -177,32 +177,37 @@ func pantalla_final() -> void:
 	await titulo.finished
 
 	
+	
 	# Creditos generales
-	texto.add_theme_font_size_override("font_size", 28)
-	texto.add_theme_color_override("font_color", Color.WHITE)
+	texto.add_theme_font_size_override("font_size", 24)
+	texto.add_theme_color_override("font_color", Color("#e2d4b5"))
 
-	texto.text = "DEVORADORA DE MEMORIAS\n\nESPOL - PyWeekend 19.ª edición\n\nInspirado en la leyenda de La Tunda\nEsmeraldas, Ecuador"
+	texto.text = "DEVORADORA DE MEMORIAS\n\nPROGRAMACIÓN Y DESARROLLO\nAristega Rivera Anahy\nVillafuerte Soriano Raquel Jireth\nCrespín Alava Joel Andrés\nVivar Guerrero Nicolas Luis\n\nARTE E ILUSTRACIÓN\nAristega Rivera Anahy\n\nESPOL - PyWeekend 19.ª edición\nInspirado en la leyenda de La Tunda\nEsmeraldas, Ecuador"
+
 	var creditos = create_tween()
 	creditos.tween_property(texto, "modulate:a", 1.0, 2.0)
-	creditos.tween_interval(6.0)
-	creditos.tween_property(texto, "modulate:a", 0.0, 1.5)
+	creditos.tween_interval(12.0)
+	creditos.tween_property(texto, "modulate:a", 0.0, 2.0)
 
 	await creditos.finished
 
+
 	# Creditos musicales
 	texto.add_theme_font_size_override("font_size", 24)
+	texto.add_theme_color_override("font_color", Color.WHITE)
 
 	texto.text = "BANDA SONORA\n\nKevin MacLeod\n\nEvening Fall (Piano)\nCheery Monday\nHalf Mystery\nDarkest Child\nChase Pulse Faster\nEvening\n\nFuente: incompetech.com\nLicencia: CC BY 4.0\ncreativecommons.org/licenses/by/4.0/\nAjustes de volumen y reproducción"
 
 	var creditos_musica = create_tween()
 	creditos_musica.tween_property(texto, "modulate:a", 1.0, 2.0)
 	creditos_musica.tween_interval(12.0)
-	creditos_musica.tween_property(texto, "modulate:a", 0.0, 1.5)
+	creditos_musica.tween_property(texto, "modulate:a", 0.0, 2.0)
 
 	await creditos_musica.finished
 
 	# Agradecimiento final
 	texto.add_theme_font_size_override("font_size", 32)
+	texto.add_theme_color_override("font_color", Color("#e2d4b5"))
 	texto.text = "Gracias por jugar.\n\nPresiona ENTER para salir."
 
 	var agradecimiento = create_tween()
