@@ -163,7 +163,7 @@ func pantalla_final() -> void:
 	await reflexion.finished
 
 	# Título del videojuego
-	texto.text = "M E M O R I A S\n\nF I N"
+	texto.text = "DEVORADORA DE\nMEMORIAS\n\nF I N"
 	texto.add_theme_font_size_override("font_size", 48)
 	texto.add_theme_color_override(
 		"font_color", Color("#e2d4b5")
@@ -181,8 +181,7 @@ func pantalla_final() -> void:
 	texto.add_theme_font_size_override("font_size", 28)
 	texto.add_theme_color_override("font_color", Color.WHITE)
 
-	texto.text = "MEMORIAS\n\nESPOL - PyWeekend 19.ª edición\n\nInspirado en la leyenda de La Tunda\nEsmeraldas, Ecuador"
-
+	texto.text = "DEVORADORA DE MEMORIAS\n\nESPOL - PyWeekend 19.ª edición\n\nInspirado en la leyenda de La Tunda\nEsmeraldas, Ecuador"
 	var creditos = create_tween()
 	creditos.tween_property(texto, "modulate:a", 1.0, 2.0)
 	creditos.tween_interval(6.0)
